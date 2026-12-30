@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XPENG X9 Challenge</title>
+    <script src="lang.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -87,6 +88,25 @@
         .breakdown-item { padding: 12px 15px; border-radius: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 0.85rem; opacity: 0; }
         .item-correct { background: var(--correct-bg); border: 1px solid rgba(22, 163, 74, 0.3); }
         .item-incorrect { background: var(--wrong-bg); border: 1px solid rgba(239, 68, 68, 0.3); }
+        [data-l=lo] { font-family: 'Noto Sans Lao', sans-serif; letter-spacing: 0; }
+        #home-step { padding: 0 24px; }
+        #home-step h1 + p, [style*="0.65rem"] [data-l=lo], [style*="0.7rem"] [data-l=lo] { line-height: 1.6; }
+        [style*="0.65rem"] [data-l=lo], [style*="0.7rem"] [data-l=lo] { font-size: .9rem; }
+        #home-step h1 [data-l=lo] { font-size: .82em; line-height: 1.4; }
+        .lang-corner { position: absolute; top: 14px; right: 14px; z-index: 20; }
+        #options-container { margin-top: 20px; }
+        .option { text-align: left; gap: 14px; font-size: 1rem; }
+        .radio-circle { flex: none; }
+        @media (max-height: 660px) {
+            .lang-corner { top: 8px; right: 10px; }
+            .hero-container { padding-top: 46px; box-sizing: border-box; }
+            .progress-wrapper { margin-bottom: 10px; }
+            .quiz-card { padding: 18px 20px; border-radius: 22px; max-height: calc(100vh - 76px); overflow-y: auto; }
+            .question-lao { font-size: 1.15rem; }
+            #options-container { margin-top: 10px; }
+            .option { padding: 11px 16px; margin: 8px 0; }
+            #confirm-btn { margin-top: 8px !important; }
+        }
         .hidden { display: none !important; }
         .icon-box-circle { width: 70px; height: 70px; background: var(--primary-lime); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; color: #000; }
     </style>
@@ -94,27 +114,28 @@
 <body>
 
     <div class="hero-container">
+        <button class="lang-corner" data-lang-switch></button>
         <div id="progress-container" class="progress-wrapper hidden">
             <div class="progress-bar-bg"><div id="progress-fill"></div></div>
         </div>
 
         <div id="home-step" style="text-align: center;">
             <div class="animate-title">
-                <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; margin-bottom: 15px; opacity: 0.8;">Limited Time Challenge</p>
-                <h1 style="font-size: clamp(3rem, 10vw, 4.5rem); line-height: 1; margin: 0;">Ready for A<br><span style="color: var(--primary-lime);">REWARD</span></h1>
-                <p class="lao-text" style="margin-top: 30px; font-size: 1.2rem;">ກິດຈະກຳຕອບຄຳຖາມລຸ້ນຮັບລາງວັນຟຣີ</p>
+                <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; margin-bottom: 15px; opacity: 0.8;"><span data-l="lo">ກິດຈະກຳພິເສດ</span><span data-l="en" lang="en">Limited Time Challenge</span></p>
+                <h1 style="font-size: clamp(3rem, 10vw, 4.5rem); line-height: 1; margin: 0;"><span data-l="lo">ຕອບຄຳຖາມ<br><span style="color: var(--primary-lime);">ຮັບລາງວັນ</span></span><span data-l="en" lang="en">Ready for a<br><span style="color: var(--primary-lime);">REWARD</span></span></h1>
+                <p class="lao-text" style="margin-top: 30px; font-size: 1.2rem;"><span data-l="lo">ຕອບ 5 ຄຳຖາມ ລຸ້ນຮັບລາງວັນຟຣີ</span><span data-l="en" lang="en">Answer 5 questions for a chance to win a free prize</span></p>
             </div>
-            <button class="btn-main pulse-btn" style="margin-top: 40px; padding: 18px 60px; font-size: 1.1rem;" onclick="animateToQuiz()">Start the Challenge</button>
+            <button class="btn-main pulse-btn" style="margin-top: 40px; padding: 18px 60px; font-size: 1.1rem;" onclick="animateToQuiz()"><span data-l="lo">ເລີ່ມຫຼິ້ນ</span><span data-l="en" lang="en">Start the challenge</span></button>
         </div>
 
         <div id="quiz-step" class="quiz-card hidden">
             <div id="q-content-wrapper">
-                <div class="question-lao lao-text" id="q-lao"></div>
-                <div style="font-size: 1rem; margin-bottom: 25px; opacity: 0.9; text-align: left;" id="q-en"></div>
+                <div class="question-lao lao-text" id="q-lao" data-l="lo"></div>
+                <div class="question-lao" id="q-en" data-l="en" lang="en"></div>
                 <div id="options-container"></div>
             </div>
             <button id="confirm-btn" class="btn-main" style="margin-top: 20px; float: right;" onclick="confirmAnswer()" disabled>
-                <span>Confirm</span> <i data-lucide="chevron-right" size="18"></i>
+                <span data-l="lo">ຢືນຢັນ</span><span data-l="en" lang="en">Confirm</span> <i data-lucide="chevron-right" size="18"></i>
             </button>
         </div>
 
@@ -124,14 +145,12 @@
             </div>
             
             <div id="perfect-view" class="hidden">
-                <h2 class="lao-text" style="color: var(--primary-lime); font-size: 1.8rem; margin: 0;">ທ່ານໄດ້ຄະແນນເຕັມ!</h2>
-                <h2 class="lao-text" style="color: var(--primary-lime); font-size: 1.8rem; margin: 0;">You get full score!</h2>
-                <p class="lao-text" style="font-weight: bold; margin-top: 20px; font-size: 1.2rem;">ສາມາດຮັບລາງວັນກັບພະນັກງານໄດ້</p>
-                <p style="opacity: 0.8; font-size: 0.9rem;">Please claim your reward at staff.</p>
+                <h2 style="color: var(--primary-lime); font-size: 1.8rem; margin: 0;"><span data-l="lo">ທ່ານໄດ້ຄະແນນເຕັມ!</span><span data-l="en" lang="en">You got full marks!</span></h2>
+                <p style="font-weight: bold; margin-top: 20px; font-size: 1.2rem;"><span data-l="lo">ສາມາດຮັບລາງວັນກັບພະນັກງານໄດ້</span><span data-l="en" lang="en">Please claim your prize from our staff</span></p>
             </div>
 
             <div id="normal-view" class="hidden">
-                <h2 class="lao-text" style="font-size: 1.5rem; margin: 0;">ຂອບໃຈທີ່ຮ່ວມກິດຈະກຳ</h2>
+                <h2 class="lao-text" style="font-size: 1.5rem; margin: 0;"><span data-l="lo">ຂອບໃຈທີ່ຮ່ວມກິດຈະກຳ</span><span data-l="en" lang="en">Thank you for taking part</span></h2>
                 <p id="score-summary" style="font-size: 0.8rem; opacity: 0.6; margin-top: 10px;"></p>
                 <p id="tries-left" class="lao-text" style="font-size: 0.9rem; color: #ffb703;"></p>
             </div>
@@ -140,10 +159,10 @@
                 <div class="icon-box-circle" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border);">
                     <i data-lucide="check-circle-2" style="color: var(--primary-lime);"></i>
                 </div>
-                <h2 class="lao-text" style="font-size: 1.8rem; margin: 0;">ທ່ານໄດ້ຮ່ວມກິດຈະກຳແລ້ວ</h2>
-                <p style="font-size: 0.9rem; margin-bottom: 30px; opacity: 0.8;">You have already completed the quiz or used all attempts.</p>
+                <h2 class="lao-text" style="font-size: 1.8rem; margin: 0;"><span data-l="lo">ທ່ານໄດ້ຮ່ວມກິດຈະກຳແລ້ວ</span><span data-l="en" lang="en">You have already played</span></h2>
+                <p style="font-size: 0.9rem; margin-bottom: 30px; opacity: 0.8;"><span data-l="lo">ທ່ານຕອບຖືກໝົດແລ້ວ ຫຼື ໃຊ້ໂອກາດຄົບແລ້ວ</span><span data-l="en" lang="en">You have completed the quiz or used all your tries</span></p>
                 <div style="background: rgba(190, 255, 85, 0.05); padding: 25px; border-radius: 20px; border: 1px solid rgba(190, 255, 85, 0.2);">
-                    <p class="lao-text" style="font-size: 0.9rem; margin: 0 0 15px 0;">ຕິດຕາມກິດຈະກຳໃໝ່ໆໄດ້ທີ່ເພຈ</p>
+                    <p class="lao-text" style="font-size: 0.9rem; margin: 0 0 15px 0;"><span data-l="lo">ຕິດຕາມກິດຈະກຳໃໝ່ໆໄດ້ທີ່ເພຈ</span><span data-l="en" lang="en">Follow our page for new activities</span></p>
                     <a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" style="text-decoration: none;">
                         <button class="btn-main" style="width: 100%; background: #1877F2; color: white;">
                             <i data-lucide="facebook" size="18"></i> <span>XPENG LAOS</span>
@@ -153,12 +172,12 @@
             </div>
 
             <div style="text-align:left; margin-top:25px;">
-                <div style="font-size:0.65rem; font-weight:bold; text-transform:uppercase; margin-bottom:12px; opacity:0.5; letter-spacing:1px;">Question Breakdown</div>
+                <div style="font-size:0.65rem; font-weight:bold; text-transform:uppercase; margin-bottom:12px; opacity:0.5; letter-spacing:1px;"><span data-l="lo">ຜົນແຕ່ລະຂໍ້</span><span data-l="en" lang="en">Your answers</span></div>
                 <div id="breakdown-list"></div>
             </div>
 
             <button id="restart-btn" class="btn-main" onclick="resetQuiz()" style="margin-top:30px; background:white; width: 100%;">
-                <i data-lucide="refresh-cw" size="18"></i> <span>Play Again</span>
+                <i data-lucide="refresh-cw" size="18"></i> <span data-l="lo">ລອງໃໝ່ອີກຄັ້ງ</span><span data-l="en" lang="en">Try again</span>
             </button>
         </div>
     </div>
@@ -171,8 +190,8 @@
         { qLao: "ລົດຄັນນີ້ມີຊື່ລຸ້ນວ່າຫຍັງ?", qEn: "What is the name of this car?", a: ["XPENG MONA M03", "XPENG G9", "XPENG X9", "XPENG P7"], correct: 2 },
         { qLao: "ລົດຄັນນີ້ລາຄາເທົ່າໃດ?", qEn: "How much is this car?", a: ["27.500 $", "29.800 $", "30.300 $", "69.800 $"], correct: 3 },
         { qLao: "ລົດຄັນນີ້ສາກເຕັມ ແລ່ນໄດ້ເທົ່າໃດ?", qEn: "How far can this car travel on a full charge?", a: ["435 km", "515 km", "665 km", "702 km"], correct: 2 },
-        { qLao: "ອັດຕາການເລັ່ງ 0-100km?", qEn: "Acceleration from 0-100km?", a: ["3.9s", "4.2s", "6.4s", "7.7s"], correct: 3 },
-        { qLao: "ລົດຄັນນີ້ມີແຮງມ້າເທົ່າໃດ?", qEn: "How many horse power dose this car have?", a: ["281", "551", "315", "188"], correct: 2 }
+        { qLao: "ອັດຕາການເລັ່ງ 0-100km?", qEn: "Acceleration from 0-100 km/h?", a: ["3.9s", "4.2s", "6.4s", "7.7s"], correct: 3 },
+        { qLao: "ລົດຄັນນີ້ມີແຮງມ້າເທົ່າໃດ?", qEn: "How much horsepower does this car have?", a: ["281", "551", "315", "188"], correct: 2 }
     ];
 
     let currentIdx = 0, score = 0, selectedAnswer = null, userHistory = [];
@@ -241,7 +260,8 @@
         q.a.forEach((option, i) => {
             const btn = document.createElement("button");
             btn.className = "option";
-            btn.innerHTML = `<span>${option}</span><div class="radio-circle"></div>`;
+            const [lo, en = lo] = option.split(' | ');
+            btn.innerHTML = `${L(lo, en.replace(/(\d)\.(\d{3})\b/, '$1,$2').replace(/^([\d,]+) \$$/, '$$$1'))}<div class="radio-circle"></div>`;
             btn.onclick = () => {
                 document.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
                 btn.classList.add("selected");
@@ -294,12 +314,12 @@
                 iconEl.setAttribute('data-lucide', 'trophy');
             } else {
                 document.getElementById("normal-view").classList.remove("hidden");
-                document.getElementById("score-summary").innerText = `Total Score: ${score} / ${quizData.length}`;
+                document.getElementById("score-summary").innerHTML = L(`ຄະແນນ: ${score} / ${quizData.length}`, `Score: ${score} / ${quizData.length}`);
                 iconEl.setAttribute('data-lucide', 'zap');
                 const triesLeft = maxAttemptsAllowed - attempts;
-                document.getElementById("tries-left").innerText = triesLeft > 0
-                    ? `ທ່ານຍັງມີໂອກາດແກ້ໂຕອີກ ${triesLeft} ຄັ້ງ! / Tries left: ${triesLeft}`
-                    : 'ໝົດໂອກາດຫຼິ້ນແລ້ວ / No tries left';
+                document.getElementById("tries-left").innerHTML = triesLeft > 0
+                    ? L(`ທ່ານຍັງມີໂອກາດແກ້ໂຕອີກ ${triesLeft} ຄັ້ງ!`, `Tries left: ${triesLeft}`)
+                    : L('ໝົດໂອກາດຫຼິ້ນແລ້ວ', 'No tries left');
                 if (triesLeft <= 0) {
                     localStorage.setItem('xpeng_quiz_won_time', new Date().getTime());
                     document.getElementById("restart-btn").classList.add("hidden");
@@ -313,7 +333,7 @@
                 const div = document.createElement("div");
                 div.className = `breakdown-item ${correct ? 'item-correct' : 'item-incorrect'}`;
                 div.style.animation = `slideInRight 0.5s forwards ${i * 0.1 + 0.4}s ease-out`;
-                div.innerHTML = `<b>${correct ? '✓' : '✕'}</b> <span>Question ${i+1}</span>`;
+                div.innerHTML = `<b>${correct ? '✓' : '✕'}</b> ${L(`ຂໍ້ ${i+1}`, `Question ${i+1}`)}`;
                 list.appendChild(div);
             });
         }, 500);

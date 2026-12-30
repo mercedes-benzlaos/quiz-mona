@@ -22,7 +22,7 @@ nav { display:flex; gap:8px; }
 nav button { padding:14px 16px; border:0; background:none; color:var(--ink); font:inherit; cursor:pointer; white-space:nowrap; }
 nav button span { padding-bottom:5px; border-bottom:2px solid transparent; transition:border-color .2s; }
 nav button:hover span, nav button[aria-expanded=true] span, nav button[data-here] span { border-color:currentColor; }
-#panel { position:absolute; left:0; right:0; top:100%; background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); max-height:calc(100vh - 110px); overflow-y:auto; }
+#panel { position:absolute; left:0; right:0; top:100%; background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); max-height:calc(100vh - 110px); overflow-y:auto; overscroll-behavior:contain; }
 #panel[hidden] { display:none; }
 #panel ul { max-width:1160px; margin:0 auto; padding:20px 24px 28px; list-style:none; display:flex; justify-content:center; gap:12px; }
 #panel li { flex:0 1 270px; }
@@ -395,7 +395,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   const groups = [[t('ມາໃໝ່', 'New'), data.models.filter(m => m.banner)], ...types].filter(g => g[1].length);
   const header = document.querySelector('header'), panel = document.getElementById('panel');
   const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-  let timer;
+  let timer, openedAt = 0;
 
   function menuItem(m) {
     const v = m.versions.find(x => x.colors.length) || m.versions[0];
@@ -408,6 +408,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     clearTimeout(timer);
     tabs.forEach(t => t.setAttribute('aria-expanded', t === tab));
     panel.replaceChildren(el('ul', {}, ...models.map(menuItem)));
+    if (panel.hidden) openedAt = scrollY;
     panel.hidden = false;
   }
   function close() {
@@ -428,6 +429,8 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   header.addEventListener('mouseleave', () => { if (mouse.matches) timer = setTimeout(close, 200); });
   header.addEventListener('mouseenter', () => clearTimeout(timer));
   document.addEventListener('click', e => { if (!header.contains(e.target)) close(); });
+  // Scrolling the page puts the menu away; a few pixels of finger wobble do not.
+  addEventListener('scroll', () => { if (!panel.hidden && Math.abs(scrollY - openedAt) > 16) close(); }, { passive: true });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || panel.hidden) return;
     const tab = tabs.find(t => t.getAttribute('aria-expanded') === 'true');

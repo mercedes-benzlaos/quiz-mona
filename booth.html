@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>ລົງທະບຽນຮ່ວມກິດຈະກຳ</title>
+<script src="lang.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
@@ -13,6 +14,8 @@
 body { margin:0; min-height:100vh; min-height:100svh; display:grid; grid-template-rows:auto 1fr; background:#f5f6f1; color:#0e0e0c; font:18px/1.6 'Figtree','Noto Sans Lao',sans-serif; }
 header { display:flex; align-items:center; gap:28px; padding:16px 32px; background:#0e0e0c; }
 header img { height:22px; width:auto; }
+header [data-lang-switch] { margin-left:auto; color:#fff; }
+@media (max-width:480px) { header { gap:12px; } header:has(img + img) img { height:13px; } }
 form { width:100%; max-width:1160px; margin:0 auto; padding:clamp(20px,3.5vw,40px) 32px; display:grid; grid-template-columns:1.15fr 1fr; gap:clamp(28px,4vw,56px); align-content:center; }
 h1 { grid-column:1/-1; margin:0; font-size:clamp(1.8rem,3.6vw,2.6rem); line-height:1.35; font-weight:600; }
 h1 small { display:block; font-size:1.05rem; font-weight:400; color:#5c5c56; }
@@ -50,11 +53,12 @@ button:disabled { opacity:.6; cursor:wait; }
 <header>
   <img src="xpeng-logo-white.svg" alt="XPENG" data-for="xpeng">
   <img src="mercedes-name.svg" alt="Mercedes-Benz" data-for="mercedes">
+  <button type="button" data-lang-switch></button>
 </header>
 <form novalidate autocomplete="off">
-  <h1>ລົງທະບຽນ ແລ້ວຕອບຄຳຖາມ ລຸ້ນຮັບລາງວັນ<small>Register, answer 5 questions and win a prize</small></h1>
+  <h1><span data-l="lo">ລົງທະບຽນ ແລ້ວຕອບຄຳຖາມ ລຸ້ນຮັບລາງວັນ</span><span data-l="en" lang="en">Register and answer 5 questions for a chance to win</span></h1>
   <fieldset>
-    <legend>ເລືອກເກມ / Choose a quiz</legend>
+    <legend><span data-l="lo">ເລືອກເກມ</span><span data-l="en" lang="en">Choose a quiz</span></legend>
     <div class="cars">
       <label class="car"><img src="thumbs/l03.jpg" alt=""><span>L03</span><input type="radio" name="game" value="l03.html" data-brand="xpeng" data-quiz="L03"></label>
       <label class="car"><img src="thumbs/gx.jpg" alt=""><span>GX</span><input type="radio" name="game" value="gx.html" data-brand="xpeng" data-quiz="GX"></label>
@@ -68,24 +72,24 @@ button:disabled { opacity:.6; cursor:wait; }
     </div>
   </fieldset>
   <div>
-    <label class="field">ຊື່ / Name<input name="name" maxlength="80"></label>
-    <label class="field">ເບີໂທ / Phone<input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="020 XXXX XXXX"></label>
-    <label class="check"><input type="checkbox" name="consent"><span>ຂ້ອຍຍິນຍອມໃຫ້ <span id="company"></span> ເກັບຊື່, ເບີໂທ ແລະ ຄະແນນ ເພື່ອຈັດກິດຈະກຳ ແລະ ມອບລາງວັນ (ຈຳເປັນ)</span></label>
-    <label class="check"><input type="checkbox" name="contact"><span>ໃຫ້ຕິດຕໍ່ກັບເລື່ອງລົດ ແລະ ໂປຣໂມຊັນໄດ້ (ບໍ່ບັງຄັບ)</span></label>
+    <label class="field"><span data-l="lo">ຊື່</span><span data-l="en" lang="en">Name</span><input name="name" maxlength="80"></label>
+    <label class="field"><span data-l="lo">ເບີໂທ</span><span data-l="en" lang="en">Phone</span><input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="020 XXXX XXXX"></label>
+    <label class="check"><input type="checkbox" name="consent"><span><span data-l="lo">ຂ້ອຍຍິນຍອມໃຫ້ <span class="company"></span> ເກັບຊື່, ເບີໂທ ແລະ ຄະແນນ ເພື່ອຈັດກິດຈະກຳ ແລະ ມອບລາງວັນ (ຈຳເປັນ)</span><span data-l="en" lang="en">I agree that <span class="company"></span> may keep my name, phone number and score to run this activity and award prizes (required)</span></span></label>
+    <label class="check"><input type="checkbox" name="contact"><span><span data-l="lo">ໃຫ້ຕິດຕໍ່ກັບເລື່ອງລົດ ແລະ ໂປຣໂມຊັນໄດ້ (ບໍ່ບັງຄັບ)</span><span data-l="en" lang="en">You may contact me about cars and promotions (optional)</span></span></label>
     <p class="error" role="alert"></p>
-    <button type="submit">ລົງທະບຽນ / Register</button>
+    <button type="submit"><span data-l="lo">ລົງທະບຽນ</span><span data-l="en" lang="en">Register</span></button>
   </div>
 </form>
 <section id="follow" hidden>
-  <h1>ລົງທະບຽນແລ້ວ<small>You are registered</small></h1>
-  <p>ຢາກຮູ້ຂ່າວ ແລະ ໂປຣໂມຊັນໃໝ່? ເຊີນກົດ Like ເພຈ <b class="page"></b><br><span class="note">ບໍ່ບັງຄັບ ແລະ ບໍ່ມີຜົນຕໍ່ລາງວັນ / Optional, does not affect your prize</span></p>
-  <a class="fb" target="_blank" rel="noopener">ເປີດເພຈ Facebook</a>
-  <button type="button" id="play">ເລີ່ມຫຼິ້ນ / Start the quiz</button>
+  <h1><span data-l="lo">ລົງທະບຽນແລ້ວ</span><span data-l="en" lang="en">You are registered</span></h1>
+  <p><span data-l="lo">ຢາກຮູ້ຂ່າວ ແລະ ໂປຣໂມຊັນໃໝ່? ເຊີນກົດ Like ເພຈ</span><span data-l="en" lang="en">Want news and promotions? Like our page,</span> <b class="page"></b><br><span class="note"><span data-l="lo">ບໍ່ບັງຄັບ ແລະ ບໍ່ມີຜົນຕໍ່ລາງວັນ</span><span data-l="en" lang="en">Optional, it does not affect your prize</span></span></p>
+  <a class="fb" target="_blank" rel="noopener"><span data-l="lo">ເປີດເພຈ Facebook</span><span data-l="en" lang="en">Open the Facebook page</span></a>
+  <button type="button" id="play"><span data-l="lo">ເລີ່ມຫຼິ້ນ</span><span data-l="en" lang="en">Start the quiz</span></button>
 </section>
 <section id="played" hidden>
-  <h1>ທ່ານໄດ້ຮ່ວມກິດຈະກຳແລ້ວ<small>You have already played</small></h1>
-  <p>ຖ້າຍັງບໍ່ໄດ້ຮັບລາງວັນ, ກະລຸນາແຈ້ງພະນັກງານຢູ່ບູດ.</p>
-  <a class="fb" target="_blank" rel="noopener">ເປີດເພຈ Facebook</a>
+  <h1><span data-l="lo">ທ່ານໄດ້ຮ່ວມກິດຈະກຳແລ້ວ</span><span data-l="en" lang="en">You have already played</span></h1>
+  <p><span data-l="lo">ຖ້າຍັງບໍ່ໄດ້ຮັບລາງວັນ, ກະລຸນາແຈ້ງພະນັກງານຢູ່ບູດ.</span><span data-l="en" lang="en">If you have not received your prize, please tell our staff at the booth.</span></p>
+  <a class="fb" target="_blank" rel="noopener"><span data-l="lo">ເປີດເພຈ Facebook</span><span data-l="en" lang="en">Open the Facebook page</span></a>
 </section>
 <script src="register-config.js"></script>
 <script src="register-core.js"></script>
@@ -93,8 +97,7 @@ button:disabled { opacity:.6; cursor:wait; }
   // QR codes open booth.html?brand=xpeng or ?brand=mercedes-benz. Without a brand it shows both.
   const form = document.querySelector('form');
   const error = document.querySelector('.error');
-  const button = form.querySelector('button');
-  const company = document.getElementById('company');
+  const button = form.querySelector('[type=submit]');
   const names = { xpeng: 'XPENG Laos', mercedes: 'Mercedes-Benz Laos' };
   const only = (new URLSearchParams(location.search).get('brand') || '').replace('mercedes-benz', 'mercedes');
   const brands = names[only] ? [only] : Object.keys(names);
@@ -136,7 +139,7 @@ button:disabled { opacity:.6; cursor:wait; }
   }
   function showCompany() {
     const game = chosen();
-    company.textContent = game ? names[game.dataset.brand] : brands.map(b => names[b]).join(' ຫຼື ');
+    document.querySelectorAll('.company').forEach(c => { c.innerHTML = game ? names[game.dataset.brand] : brands.map(b => names[b]).join(L(' ຫຼື ', ' or ')); });
   }
   form.addEventListener('change', showCompany);
   // Phones may reload this tab when people come back from Facebook, so pick up at the same step.
@@ -150,22 +153,22 @@ button:disabled { opacity:.6; cursor:wait; }
     const f = form.elements, game = chosen();
     const name = f.name.value.trim(), phone = Registration.cleanPhone(f.phone.value);
     error.textContent = '';
-    if (!game) { error.textContent = 'ກະລຸນາເລືອກເກມກ່ອນ / Please choose a quiz'; return; }
+    if (!game) { error.innerHTML = L('ກະລຸນາເລືອກເກມກ່ອນ', 'Please choose a quiz'); return; }
     if (locked(game.dataset.brand)) return show('played', game.dataset.brand);
-    if (!name) { error.textContent = 'ກະລຸນາໃສ່ຊື່ / Please enter your name'; return f.name.focus(); }
-    if (!phone) { error.textContent = 'ເບີໂທບໍ່ຖືກຕ້ອງ / Please check your phone number'; return f.phone.focus(); }
-    if (!f.consent.checked) { error.textContent = 'ກະລຸນາກົດຍິນຍອມກ່ອນ / Please tick the consent box'; return; }
+    if (!name) { error.innerHTML = L('ກະລຸນາໃສ່ຊື່', 'Please enter your name'); return f.name.focus(); }
+    if (!phone) { error.innerHTML = L('ເບີໂທບໍ່ຖືກຕ້ອງ', 'Please check your phone number'); return f.phone.focus(); }
+    if (!f.consent.checked) { error.innerHTML = L('ກະລຸນາກົດຍິນຍອມກ່ອນ', 'Please tick the consent box'); return; }
     button.disabled = true;
-    button.textContent = 'ກຳລັງບັນທຶກ...';
+    button.innerHTML = L('ກຳລັງບັນທຶກ...', 'Saving...');
     try {
       const { brand, quiz } = game.dataset;
       const { id } = await Registration.send({ action: 'register', brand, quiz, name, phone, model: '', consent: true, contact: f.contact.checked });
       sessionStorage.setItem('booth_player', JSON.stringify({ id, brand, quizPage: game.value }));
       follow();
     } catch {
-      error.textContent = 'ບັນທຶກບໍ່ໄດ້. ກະລຸນາກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່ / Could not save, please try again';
+      error.innerHTML = L('ບັນທຶກບໍ່ໄດ້. ກະລຸນາກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່', 'Could not save, please try again');
       button.disabled = false;
-      button.textContent = 'ລົງທະບຽນ / Register';
+      button.innerHTML = L('ລົງທະບຽນ', 'Register');
     }
   };
 </script>
