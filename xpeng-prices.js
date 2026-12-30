@@ -6,6 +6,7 @@
 //   wheels    ຂະໜາດລໍ້ (ນິ້ວ), ໃສ່ເມື່ອຢາກໃຫ້ສະແດງ
 //   extraColors   ສີທີ່ຕ້ອງຈ່າຍເພີ່ມ: ຊື່ ແລະ ລາຄາເພີ່ມ
 //   wheelOptions  ລໍ້ໃຫ້ເລືອກ: ຊື່, ລາຄາເພີ່ມ (0 = ລວມແລ້ວ) ແລະ ຊຸດຮູບ. ອັນທຳອິດແມ່ນອັນທີ່ມາກັບລົດ
+//   addOns        ອຸປະກອນເສີມທີ່ເລືອກເພີ່ມໄດ້: ຊື່ ແລະ ລາຄາ
 //   includes      ອຸປະກອນທີ່ລວມໃນລາຄາ
 //   type      ໝວດໃນເມນູ: SUV, Sedan ຫຼື MPV
 //   banner    ຮູບໃຫຍ່ຂ້າງເທິງໜ້າ. ໃສ່ໃຫ້ລຸ້ນໃດ ລຸ້ນນັ້ນຈະຂຶ້ນປ້າຍ "ມາໃໝ່". ລຶບອອກເມື່ອບໍ່ໃໝ່ແລ້ວ
@@ -52,7 +53,29 @@ window.XPENG_PRICES = {
           { name: 'Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'] }
         ] },
         { name: 'GX', type: 'SUV', photos: 'gx', banner: 'cars/new-gx.jpg', versions: [
-          { name: 'Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'] },
+          { name: 'Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'],
+            extraColors: [
+              { name: 'Danxiahong', price: 1500 },
+              { name: 'Fjord Gray', price: 1500 },
+              { name: 'Cloud Desert Gold (Matte)', price: 2000 },
+              { name: 'Kunlun Cloud Realm', price: 4000 }
+            ],
+            wheelOptions: [
+              { name: '21 ນິ້ວ Moonblade', price: 0, photos: 'gx' },
+              { name: '22 ນິ້ວ Corona', price: 2000, photos: 'gx-ultra' }
+            ],
+            addOns: [
+              { name: 'ຂັ້ນໄດໄຟຟ້າອັດສະລິຍະ', price: 2000 }
+            ],
+            includes: [
+              '6 ບ່ອນນັ່ງ (2+2+2)',
+              'ໄລຍະທາງໄຟຟ້າລ້ວນ 430 km (CLTC)',
+              'ສາກໄວ 10-80% ໃນ 11.7 ນາທີ',
+              'ສີພາຍໃນ: Lin Wuzi, Dawn White, Platinum Brown',
+              'ຊິບ Turing AI 1 ໂຕ',
+              'ຈໍບ່ອນນັ່ງຫຼັງ 21.4 ນິ້ວ',
+              'ລຳໂພງ HiFi 23 ໜ່ວຍ'
+            ] },
           { name: 'Ultra Flagship Edition', price: 88800, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black', 'Danxiahong', 'Fjord Gray'],
             extraColors: [
               { name: 'Cloud Desert Gold (Matte)', price: 2000 },
