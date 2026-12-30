@@ -11,7 +11,7 @@
   const accentText = mercedes ? '#fff' : '#0e0e0c';
   const models = mercedes
     ? ['ລົດນ້ຳມັນ', 'ລົດໄຟຟ້າ', 'ຍັງບໍ່ແນ່ໃຈ']
-    : ['MONA M03', 'L03', 'G6', 'G9', 'P7', 'X9', 'GX', 'ຍັງບໍ່ແນ່ໃຈ'];
+    : ['MONA M03', 'L03', 'G6', 'G9', 'The Next P7', 'P7', 'X9', 'GX', 'ຍັງບໍ່ແນ່ໃຈ'];
   let playerId = null; // kept in memory only, so the next person on a shared phone never sees it
 
   const style = document.createElement('style');
