@@ -79,6 +79,7 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .picks button { display:flex; align-items:center; gap:10px; padding:10px 12px; min-height:62px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; font-size:.95rem; line-height:1.4; text-align:left; cursor:pointer; }
 .picks button:hover { border-color:#9a9a92; }
 .picks button[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.picks.one { grid-template-columns:1fr; }
 .picks i { flex:none; width:28px; height:28px; border-radius:50%; border:1px solid rgba(0,0,0,.25); background:var(--c); }
 .picks b { display:block; font-weight:600; }
 .sum { margin:0; border-top:1px solid var(--line); padding-top:10px; font-variant-numeric:tabular-nums; }
@@ -160,6 +161,7 @@ footer { background:var(--ink); color:#fff; }
     const colors = el('div', { className: 'colors' });
     const ask = el('a', { className: 'ask', target: '_blank', rel: 'noopener' }, 'ສອບຖາມລຸ້ນນີ້ທາງ WhatsApp');
     const options = el('div', { className: 'options', hidden: true });
+    const chosen = new Set(); // names of add-ons the visitor has ticked
     let color, wheel;
 
     function paint(version) {
@@ -167,15 +169,16 @@ footer { background:var(--ink); color:#fff; }
       // A version without confirmed colours borrows the model's photo and says so.
       const known = version.colors.length > 0;
       const list = known ? version.colors : firstWithPhoto.colors;
-      const extras = version.extraColors || [], wheels = version.wheelOptions || [];
+      const extras = version.extraColors || [], wheels = version.wheelOptions || [], addOns = version.addOns || [];
       if (!list.includes(color) && !extras.some(c => c.name === color)) color = list[0];
-      if (!wheels.includes(wheel)) wheel = wheels[0];
+      if (!wheels.includes(wheel)) wheel = wheels.find(w => w.name === wheel?.name) || wheels[0];
       const extra = extras.find(c => c.name === color);
 
-      const added = [extra, wheel].filter(o => o && o.price);
+      const picked = addOns.filter(o => chosen.has(o.name));
+      const added = [extra, wheel, ...picked].filter(o => o && o.price);
       const total = added.reduce((sum, o) => sum + o.price, version.price);
-      ask.href = chat(`ສະບາຍດີ, ສົນໃຈ XPENG ${full}` + (extras.length || wheels.length
-        ? `\nສີ: ${color}${wheel ? `\nລໍ້: ${wheel.name}` : ''}\nລາຄາລວມ: ${usd(total)}`
+      ask.href = chat(`ສະບາຍດີ, ສົນໃຈ XPENG ${full}` + (extras.length || wheels.length || addOns.length
+        ? `\nສີ: ${color}${wheel ? `\nລໍ້: ${wheel.name}` : ''}${picked.length ? `\nອຸປະກອນເສີມ: ${picked.map(o => o.name).join(', ')}` : ''}\nລາຄາລວມ: ${usd(total)}`
         : ` ລາຄາ ${usd(version.price)}`));
       paintOptions(version, extras, wheels, full, added, total);
 
@@ -194,7 +197,8 @@ footer { background:var(--ink); color:#fff; }
     }
 
     function paintOptions(version, extras, wheels, full, added, total) {
-      options.hidden = !extras.length && !wheels.length;
+      const addOns = version.addOns || [];
+      options.hidden = !extras.length && !wheels.length && !addOns.length;
       if (options.hidden) return;
       const open = options.querySelector('details')?.open;
       const focused = [...options.querySelectorAll('.picks button')].indexOf(document.activeElement);
@@ -212,6 +216,8 @@ footer { background:var(--ink); color:#fff; }
         return pick(c, c.name === color, [dot], () => { color = c.name === color ? version.colors[0] : c.name; });
       })));
       if (wheels.length) parts.push(el('h4', {}, 'ລໍ້'), el('div', { className: 'picks' }, ...wheels.map(w => pick(w, w === wheel, [], () => { wheel = w; }))));
+      if (addOns.length) parts.push(el('h4', {}, 'ອຸປະກອນເສີມ'), el('div', { className: 'picks one' }, ...addOns.map(o =>
+        pick(o, chosen.has(o.name), [], () => { if (!chosen.delete(o.name)) chosen.add(o.name); }))));
       const line = (name, price, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, price));
       const sum = el('dl', { className: 'sum' }, line(full, usd(version.price)), ...added.map(o => line(o === wheel ? `ລໍ້ ${o.name}` : o.name, `+${usd(o.price)}`)), line('ລາຄາລວມ', usd(total), 'total'));
       sum.setAttribute('aria-live', 'polite');
@@ -223,7 +229,7 @@ footer { background:var(--ink); color:#fff; }
 
     const rows = model.versions.map(v => {
       const row = el(many ? 'button' : 'div', { className: 'version' },
-        el('b', {}, v.name || model.name), el('span', { className: 'price' }, ...(v.extraColors || v.wheelOptions ? [el('small', {}, 'ເລີ່ມຕົ້ນ ')] : []), usd(v.price)));
+        el('b', {}, v.name || model.name), el('span', { className: 'price' }, ...(v.extraColors || v.wheelOptions || v.addOns ? [el('small', {}, 'ເລີ່ມຕົ້ນ ')] : []), usd(v.price)));
       if (v.oldPrice) row.append(el('span', { className: 'sale' }, 'Flash Sale ', el('s', {}, usd(v.oldPrice)), ` ຫຼຸດ ${usd(v.oldPrice - v.price)}`));
       row.append(el('span', { className: 'spec' }, `${v.range.toLocaleString('en-US')} km (${v.test}), ຫົວສາກ ${v.plug}${v.erev ? ', EREV' : ''}${v.wheels ? `, ລໍ້\u00a0${v.wheels}\u00a0ນິ້ວ` : ''}`));
       if (many) { row.type = 'button'; row.onclick = () => choose(v); }
