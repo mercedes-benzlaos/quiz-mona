@@ -127,7 +127,7 @@ footer { background:var(--ink); color:#fff; }
     'Midnight Black': '#17191c', 'Jet Black': '#101113', 'Polar Black': '#17191c', 'Black Edition': '#101113',
     'Stellar Purple': '#8d7a92', 'Phantom Purple': '#54466b', 'Star Beige': '#c4aa9c', 'Yingluo Pink': '#c17f96',
     'Avocado Green': '#b3c069', 'Fiery Orange': '#e0592a', 'Star Knight Red': '#c4141f', 'Matte Gray': '#54575c',
-    'Rock Gray': '#a39a97', 'Fjord Gray': '#4a4e59', 'Danxiahong': '#5b3c48'
+    'Rock Gray': '#a39a97', 'Fjord Gray': '#4a4e59', 'Danxiahong': '#5a2f50'
   };
   const usd = n => '$' + n.toLocaleString('en-US');
   const slug = s => s.toLowerCase().replace(/ /g, '-');
@@ -167,7 +167,7 @@ footer { background:var(--ink); color:#fff; }
       const row = el(many ? 'button' : 'div', { className: 'version' },
         el('b', {}, v.name || model.name), el('span', { className: 'price' }, usd(v.price)));
       if (v.oldPrice) row.append(el('span', { className: 'sale' }, 'Flash Sale ', el('s', {}, usd(v.oldPrice)), ` ຫຼຸດ ${usd(v.oldPrice - v.price)}`));
-      row.append(el('span', { className: 'spec' }, `${v.range.toLocaleString('en-US')} km (${v.test}), ຫົວສາກ ${v.plug}${v.erev ? ', EREV' : ''}`));
+      row.append(el('span', { className: 'spec' }, `${v.range.toLocaleString('en-US')} km (${v.test}), ຫົວສາກ ${v.plug}${v.erev ? ', EREV' : ''}${v.wheels ? `, ລໍ້\u00a0${v.wheels}\u00a0ນິ້ວ` : ''}`));
       if (many) { row.type = 'button'; row.onclick = () => choose(v); }
       return row;
     });
