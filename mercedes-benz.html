@@ -97,6 +97,8 @@
         [style*="0.65rem"] [data-l=lo], [style*="0.7rem"] [data-l=lo] { font-size: .9rem; }
         #home-step h1 [data-l=lo] { font-size: .82em; line-height: 1.4; }
         .lang-corner { position: absolute; top: 14px; right: 14px; z-index: 20; }
+        /* The language is chosen on the first screen only. */
+        .hero-container:has(#home-step.animate-out, #home-step.hidden) .lang-corner { display: none; }
         #options-container { margin-top: 20px; }
         .option { text-align: left; gap: 14px; font-size: 1rem; }
         .radio-circle { flex: none; }
