@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ລົງທະບຽນຫຼິ້ນເກມຢູ່ບູດ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; min-height:100svh; display:grid; grid-template-rows:auto 1fr; background:#f5f6f1; color:#0e0e0c; font:18px/1.6 'Figtree','Noto Sans Lao',sans-serif; }
+header { display:flex; align-items:center; gap:28px; padding:16px 32px; background:#0e0e0c; }
+header img { height:22px; width:auto; }
+form { width:100%; max-width:1160px; margin:0 auto; padding:clamp(20px,3.5vw,40px) 32px; display:grid; grid-template-columns:1.15fr 1fr; gap:clamp(28px,4vw,56px); align-content:center; }
+h1 { grid-column:1/-1; margin:0; font-size:clamp(1.8rem,3.6vw,2.6rem); line-height:1.35; font-weight:600; }
+h1 small { display:block; font-size:1.05rem; font-weight:400; color:#5c5c56; }
+fieldset { margin:0; padding:0; border:0; min-width:0; }
+legend, .field { font-weight:600; }
+legend { padding:0; margin-bottom:8px; }
+.cars { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.car { position:relative; cursor:pointer; border-radius:6px; overflow:hidden; background:#fff; border:3px solid #dcdcd6; }
+.car.wide { grid-column:1/-1; }
+.car img { display:block; width:100%; aspect-ratio:2.5/1; object-fit:cover; object-position:center 78%; }
+.car.wide img { aspect-ratio:5.6/1; object-position:center 84%; }
+.car span { display:block; padding:6px 12px; font-weight:600; }
+.car input { position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
+.car:has(input:checked) { border-color:#0e0e0c; }
+.car:has(input:checked) span { background:#0e0e0c; color:#fff; }
+.car:has(input:focus-visible) { outline:3px solid #4b8bd8; outline-offset:2px; }
+.field { display:block; margin-bottom:14px; }
+.field input { display:block; width:100%; margin-top:4px; padding:13px 14px; border:1px solid #8a8a84; border-radius:4px; background:#fff; font:inherit; font-weight:400; }
+.check { display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; font-size:1rem; cursor:pointer; }
+.check input { flex:none; width:26px; height:26px; margin:1px 0 0; }
+.error { margin:0 0 12px; color:#b3261e; font-weight:600; }
+.error:empty { display:none; }
+button { width:100%; padding:16px; border:0; border-radius:4px; background:#0e0e0c; color:#fff; font:inherit; font-size:1.25rem; font-weight:600; cursor:pointer; }
+button:disabled { opacity:.6; cursor:wait; }
+:focus-visible { outline:3px solid #4b8bd8; outline-offset:2px; }
+@media (max-width:820px) and (orientation:portrait), (max-width:700px) { form { grid-template-columns:1fr; align-content:start; } header { padding:14px 20px; } form { padding-left:20px; padding-right:20px; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="xpeng-logo-white.svg" alt="XPENG" data-for="xpeng">
+  <img src="mercedes-name.svg" alt="Mercedes-Benz" data-for="mercedes">
+</header>
+<form novalidate autocomplete="off">
+  <h1>ລົງທະບຽນ ແລ້ວຕອບຄຳຖາມ ລຸ້ນຮັບລາງວັນ<small>Register, answer 5 questions and win a prize</small></h1>
+  <fieldset>
+    <legend>ເລືອກເກມ / Choose a quiz</legend>
+    <div class="cars">
+      <label class="car"><img src="thumbs/mona.jpg" alt=""><span>MONA M03</span><input type="radio" name="game" value="mona.html" data-brand="xpeng" data-quiz="MONA M03"></label>
+      <label class="car"><img src="thumbs/g6.jpg" alt=""><span>G6</span><input type="radio" name="game" value="g6.html" data-brand="xpeng" data-quiz="G6"></label>
+      <label class="car"><img src="thumbs/g9.jpg" alt=""><span>G9</span><input type="radio" name="game" value="g9.html" data-brand="xpeng" data-quiz="G9"></label>
+      <label class="car"><img src="thumbs/x9.jpg" alt=""><span>X9</span><input type="radio" name="game" value="x9.html" data-brand="xpeng" data-quiz="X9"></label>
+      <label class="car wide"><img src="thumbs/brand-mercedes.jpg" alt=""><span>Mercedes-Benz</span><input type="radio" name="game" value="mercedes-benz.html" data-brand="mercedes" data-quiz="Mercedes-Benz"></label>
+    </div>
+  </fieldset>
+  <div>
+    <label class="field">ຊື່ / Name<input name="name" maxlength="80"></label>
+    <label class="field">ເບີໂທ / Phone<input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="020 XXXX XXXX"></label>
+    <label class="check"><input type="checkbox" name="consent"><span>ຂ້ອຍຍິນຍອມໃຫ້ <span id="company"></span> ເກັບຊື່, ເບີໂທ ແລະ ຄະແນນ ເພື່ອຈັດກິດຈະກຳ ແລະ ມອບລາງວັນ (ຈຳເປັນ)</span></label>
+    <label class="check"><input type="checkbox" name="contact"><span>ໃຫ້ຕິດຕໍ່ກັບເລື່ອງລົດ ແລະ ໂປຣໂມຊັນໄດ້ (ບໍ່ບັງຄັບ)</span></label>
+    <p class="error" role="alert"></p>
+    <button type="submit">ເລີ່ມຫຼິ້ນ / Start</button>
+  </div>
+</form>
+<script src="register-config.js"></script>
+<script src="register-core.js"></script>
+<script>
+  // booth.html shows both brands. booth.html?brand=xpeng or ?brand=mercedes shows one.
+  const form = document.querySelector('form');
+  const error = document.querySelector('.error');
+  const button = document.querySelector('button');
+  const company = document.getElementById('company');
+  const names = { xpeng: 'XPENG Laos', mercedes: 'Mercedes-Benz Laos' };
+  const only = new URLSearchParams(location.search).get('brand');
+  const brands = names[only] ? [only] : Object.keys(names);
+
+  if (brands.length === 1) sessionStorage.setItem('booth_brand', only);
+  else sessionStorage.removeItem('booth_brand');
+  sessionStorage.removeItem('booth_player');
+  document.querySelectorAll('[data-for]').forEach(el => { if (!brands.includes(el.dataset.for)) el.remove(); });
+  form.querySelectorAll('[name=game]').forEach(el => { if (!brands.includes(el.dataset.brand)) el.closest('.car').remove(); });
+
+  const chosen = () => form.querySelector('[name=game]:checked');
+  function reset() {
+    form.reset();
+    error.textContent = '';
+    const games = form.querySelectorAll('[name=game]');
+    if (games.length === 1) games[0].checked = true;
+    showCompany();
+  }
+  function showCompany() {
+    const game = chosen();
+    company.textContent = game ? names[game.dataset.brand] : brands.map(b => names[b]).join(' ຫຼື ');
+  }
+  form.addEventListener('change', showCompany);
+  window.addEventListener('pageshow', reset);
+
+  // Clears a half-filled form when someone walks away.
+  let idle;
+  const wake = () => { clearTimeout(idle); idle = setTimeout(() => { if (!button.disabled) { reset(); scrollTo(0, 0); } }, 60000); };
+  ['pointerdown', 'input', 'keydown'].forEach(type => document.addEventListener(type, wake));
+
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const f = form.elements, game = chosen();
+    const name = f.name.value.trim(), phone = Registration.cleanPhone(f.phone.value);
+    error.textContent = '';
+    if (!game) { error.textContent = 'ກະລຸນາເລືອກເກມກ່ອນ / Please choose a quiz'; return; }
+    if (!name) { error.textContent = 'ກະລຸນາໃສ່ຊື່ / Please enter your name'; return f.name.focus(); }
+    if (!phone) { error.textContent = 'ເບີໂທບໍ່ຖືກຕ້ອງ / Please check your phone number'; return f.phone.focus(); }
+    if (!f.consent.checked) { error.textContent = 'ກະລຸນາກົດຍິນຍອມກ່ອນ / Please tick the consent box'; return; }
+    button.disabled = true;
+    button.textContent = 'ກຳລັງບັນທຶກ...';
+    try {
+      const { brand, quiz } = game.dataset;
+      const { id } = await Registration.send({ action: 'register', brand, quiz, name, phone, model: '', consent: true, contact: f.contact.checked });
+      sessionStorage.setItem('booth_player', JSON.stringify({ id, brand, name }));
+      location.replace(game.value + '?booth=1');
+    } catch {
+      error.textContent = 'ບັນທຶກບໍ່ໄດ້. ກະລຸນາກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່ / Could not save, please try again';
+      button.disabled = false;
+      button.textContent = 'ເລີ່ມຫຼິ້ນ / Start';
+    }
+  };
+</script>
+</body>
+</html>

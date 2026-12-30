@@ -1,8 +1,8 @@
 // Registration form shown before each quiz.
 // The web app URL lives in register-config.js. While it is empty the form is off.
 (() => {
-  const ENDPOINT = window.REGISTER_ENDPOINT || '';
-  if (!ENDPOINT) return;
+  if (!window.REGISTER_ENDPOINT) return;
+  const { cleanPhone, send } = window.Registration;
 
   const { brand, quiz } = document.currentScript.dataset;
   const mercedes = brand === 'mercedes';
@@ -13,6 +13,7 @@
     ? ['ລົດນ້ຳມັນ', 'ລົດໄຟຟ້າ', 'ຍັງບໍ່ແນ່ໃຈ']
     : ['MONA M03', 'L03', 'G6', 'G9', 'P7', 'X9', 'GX', 'ຍັງບໍ່ແນ່ໃຈ'];
   let playerId = null; // kept in memory only, so a shared tablet never shows the last player
+  let resultSaved = Promise.resolve();
 
   const style = document.createElement('style');
   style.textContent = `
@@ -52,24 +53,6 @@
   const submit = dialog.querySelector('[type=submit]');
   dialog.querySelector('[type=button]').onclick = () => dialog.close();
 
-  // Returns 020XXXXXXXX or 030XXXXXXX for Lao numbers, +<digits> for foreign ones, or null.
-  function cleanPhone(raw) {
-    const plus = /^\s*(\+|00)/.test(raw);
-    let d = raw.replace(/\D/g, '').replace(/^00/, '');
-    if (d.startsWith('856')) d = d.slice(3);
-    else if (plus) return /^\d{8,15}$/.test(d) ? '+' + d : null;
-    d = '0' + d.replace(/^0/, '');
-    return /^0(20\d{8}|30\d{7})$/.test(d) ? d : null;
-  }
-
-  // text/plain avoids a CORS preflight, which Apps Script does not answer.
-  async function send(data) {
-    const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
-    const out = await res.json();
-    if (!out.ok) throw new Error(out.error);
-    return out;
-  }
-
   const startQuiz = window.animateToQuiz;
   window.animateToQuiz = () => {
     if (playerId) return startQuiz();
@@ -103,12 +86,79 @@
     }
   };
 
-  const showQuizResults = window.showResults;
-  window.showResults = async () => {
-    const result = { action: 'result', brand, id: playerId, score };
-    showQuizResults();
+  async function saveResult(result) {
     for (let i = 0; i < 3; i++) {
       try { return await send(result); } catch { await new Promise(r => setTimeout(r, 1500)); }
     }
+  }
+
+  const showQuizResults = window.showResults;
+  window.showResults = () => {
+    resultSaved = saveResult({ action: 'result', brand, id: playerId, score });
+    showQuizResults();
+    if (booth) booth.showNext(score === quizData.length);
   };
+
+  // Booth mode: opened by booth.html after it has registered the player.
+  // No device lock, and the page goes back to booth.html for the next person.
+  const booth = new URLSearchParams(location.search).has('booth') ? startBooth() : null;
+
+  function startBooth() {
+    const home = 'booth.html' + (sessionStorage.getItem('booth_brand') ? '?brand=' + sessionStorage.getItem('booth_brand') : '');
+    const player = JSON.parse(sessionStorage.getItem('booth_player') || 'null');
+    sessionStorage.removeItem('booth_player');
+    if (!player || player.brand !== brand) { location.replace(home); return null; }
+    playerId = player.id;
+    ['xpeng_quiz_won_time', 'mercedes_quiz_lock_time', 'mercedes_quiz_attempts'].forEach(key => localStorage.removeItem(key));
+    window.addEventListener('load', () => startQuiz());
+
+    const bar = document.createElement('div');
+    bar.className = 'booth-bar';
+    bar.hidden = true;
+    bar.innerHTML = '<span></span><button type="button"></button>';
+    document.body.append(bar);
+    style.textContent += `
+      .booth-bar { position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 20px; background:#fff; color:#0e0e0c; font:700 1.1rem/1.5 'Noto Sans Lao','Segoe UI',sans-serif; }
+      .booth-bar[hidden] { display:none; }
+      .booth-bar span { overflow-wrap:anywhere; }
+      .booth-bar button { flex:none; padding:14px 24px; border:0; border-radius:4px; background:${accent}; color:${accentText}; font:inherit; cursor:pointer; }
+      .booth-on .quiz-card { max-height:calc(100vh - 130px); overflow-y:auto; box-sizing:border-box; margin-bottom:70px; }`;
+    const [label, next] = bar.children;
+
+    let timer;
+    async function leave() {
+      clearInterval(timer);
+      next.disabled = true;
+      next.textContent = 'ກຳລັງບັນທຶກ...';
+      await Promise.race([resultSaved, new Promise(r => setTimeout(r, 6000))]);
+      location.replace(home);
+    }
+    next.onclick = leave;
+
+    // Leaves after the given seconds; the button counts down once the result is showing.
+    function countdown(seconds) {
+      clearInterval(timer);
+      const draw = () => { next.textContent = `ຄົນຕໍ່ໄປ (${seconds})`; };
+      draw();
+      timer = setInterval(() => { seconds--; draw(); if (seconds <= 0) leave(); }, 1000);
+    }
+    const playing = () => { bar.hidden = true; document.body.classList.remove('booth-on'); countdown(90); };
+    document.addEventListener('pointerdown', () => { if (bar.hidden) countdown(90); });
+    ['resetQuiz', 'restartQuiz'].forEach(name => {
+      const original = window[name];
+      if (original) window[name] = () => { playing(); original(); };
+    });
+    playing();
+
+    return {
+      showNext(won) {
+        setTimeout(() => {
+          label.textContent = won ? `${player.name}: ຄະແນນເຕັມ, ໃຫ້ພະນັກງານກວດ` : player.name;
+          bar.hidden = false;
+          document.body.classList.add('booth-on');
+          countdown(won ? 60 : 30);
+        }, 600);
+      }
+    };
+  }
 })();
