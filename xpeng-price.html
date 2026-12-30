@@ -81,6 +81,7 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .picks button[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
 .picks.one { grid-template-columns:1fr; }
 .picks i { flex:none; width:28px; height:28px; border-radius:50%; border:1px solid rgba(0,0,0,.25); background:var(--c); }
+.picks small { display:block; color:var(--muted); font-size:.85rem; }
 .picks b { display:block; font-weight:600; }
 .sum { margin:0; border-top:1px solid var(--line); padding-top:10px; font-variant-numeric:tabular-nums; }
 .sum div { display:flex; justify-content:space-between; gap:12px; color:var(--muted); }
@@ -204,7 +205,7 @@ footer { background:var(--ink); color:#fff; }
       const focused = [...options.querySelectorAll('.picks button')].indexOf(document.activeElement);
       const pick = (o, on, dot, choose) => {
         const b = el('button', { type: 'button', onclick: () => { choose(); paint(version); } }, ...dot,
-          el('span', {}, o.name, el('b', {}, o.price ? `+${usd(o.price)}` : 'ລວມແລ້ວ')));
+          el('span', {}, o.name, ...(o.note ? [el('small', {}, o.note)] : []), el('b', {}, o.price ? `+${usd(o.price)}` : 'ລວມແລ້ວ')));
         b.setAttribute('aria-pressed', on);
         return b;
       };
