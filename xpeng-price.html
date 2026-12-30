@@ -329,7 +329,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       const row = el(many ? 'button' : 'div', { className: 'version' },
         el('b', {}, v.name || model.name), el('span', { className: 'price' }, ...(v.extraColors || v.wheelOptions || v.addOns ? [el('small', {}, t('ເລີ່ມຕົ້ນ ', 'From '))] : []), usd(v.price)));
       if (v.oldPrice) row.append(el('span', { className: 'sale' }, 'Flash Sale ', el('s', {}, usd(v.oldPrice)), ` ${t('ຫຼຸດ', 'save')} ${usd(v.oldPrice - v.price)}${v.saleNote ? `, ${tr(v.saleNote)}` : ''}`));
-      row.append(el('span', { className: 'spec' }, `${v.range.toLocaleString('en-US')} km (${v.test}), ${t(`ຫົວສາກ ${v.plug}`, `${v.plug} charging port`)}${v.erev ? ', EREV' : ''}${v.wheels ? t(`, ລໍ້\u00a0${v.wheels}\u00a0ນິ້ວ`, `, ${v.wheels}-inch\u00a0wheels`) : ''}`));
+      row.append(el('span', { className: 'spec' }, `${v.range.toLocaleString('en-US')} km (${v.test}), ${t(`ຫົວສາກ ${v.plug}`, `${v.plug} port`)}${v.erev ? ', EREV' : ''}${v.wheels ? t(`, ລໍ້\u00a0${v.wheels}\u00a0ນິ້ວ`, `, ${v.wheels}-inch\u00a0wheels`) : ''}`));
       if (many) { row.type = 'button'; row.onclick = () => choose(v); }
       return row;
     });
