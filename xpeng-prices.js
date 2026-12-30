@@ -1,6 +1,6 @@
 // ລາຄາ XPENG ທັງໝົດຢູ່ໄຟລ໌ນີ້ໄຟລ໌ດຽວ. ແກ້ບ່ອນນີ້ ແລ້ວໜ້າ xpeng-price.html ແລະ xpeng-installment.html ຈະປ່ຽນຕາມ.
 //   price     ລາຄາຂາຍ (USD)          oldPrice  ລາຄາກ່ອນຫຼຸດ (ໃສ່ສະເພາະລຸ້ນທີ່ມີ Flash Sale)
-//   saleNote  ໄລຍະເວລາຂອງ Flash Sale, ສະແດງຕໍ່ຈາກສ່ວນຫຼຸດ
+//   saleNote  ໄລຍະເວລາຂອງ Flash Sale, ສະແດງຕໍ່ຈາກສ່ວນຫຼຸດ (ບໍ່ໃສ່ກໍໄດ້)
 //   range     ໄລຍະທາງ (km)           test      ມາດຕະຖານ WLTP ຫຼື CLTC
 //   plug      ຫົວສາກ                 erev      true ຖ້າເປັນ Extended Range (ມີເຄື່ອງປັ່ນໄຟ)
 //   photos    ໃສ່ໃນລຸ້ນຍ່ອຍ ຖ້າລໍ້ຂອງ Spec ນັ້ນຕ່າງຈາກລຸ້ນຍ່ອຍອື່ນ (ໃຊ້ຮູບຄົນລະຊຸດ)
@@ -47,7 +47,6 @@ window.XPENG_PRICES = {
   loan: { rate: 0.71, downs: [20, 30, 40, 50, 60, 70, 80, 90], months: [12, 24, 36, 48, 60] },
   // ຄຳແປອັງກິດຂອງຂໍ້ຄວາມລາວໃນໄຟລ໌ນີ້ (ໜ້າ ?lang=en). ເພີ່ມຂໍ້ຄວາມລາວໃໝ່ ໃຫ້ເພີ່ມຄຳແປບ່ອນນີ້ນຳ
   english: {
-    'ຈົນກວ່າລົດຈະໝົດ': 'while stock lasts',
     'ພ້ອມລໍ້ສີບົວ': 'with pink wheels',
     'ຂັ້ນໄດໄຟຟ້າອັດສະລິຍະ': 'Smart electric side steps',
     'ປະຕູໄຟຟ້າອັດສະລິຍະ': 'Smart electric doors',
@@ -141,7 +140,7 @@ window.XPENG_PRICES = {
       { name: '', price: 48600, range: 702, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
     ] },
     { name: 'P7', type: 'Sedan', ready: true, photos: 'p7', side: 'side-p7', versions: [
-      { name: 'Long Range', price: 52300, oldPrice: 57500, saleNote: 'ຈົນກວ່າລົດຈະໝົດ', range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'] }
+      { name: 'Long Range', price: 52300, oldPrice: 57500, range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'] }
     ] },
 
     // MPV

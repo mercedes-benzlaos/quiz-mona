@@ -1,7 +1,7 @@
 // ລາຄາ Mercedes-Benz ທັງໝົດຢູ່ໄຟລ໌ນີ້ໄຟລ໌ດຽວ. ແກ້ບ່ອນນີ້ ແລ້ວໜ້າ mercedes-price.html ແລະ mercedes-installment.html ຈະປ່ຽນຕາມ.
 //   id        ຊື່ໄຟລ໌ຮູບ: benz/<id>.jpg (1920×1080) ແລະ benz/name-<id>.svg (ຊື່ລຸ້ນ)
 //   year      ປີຜະລິດ              price     ລາຄາຂາຍ (USD)
-//   oldPrice  ລາຄາກ່ອນຫຼຸດ         deal      ຊື່ໂປຣ, ສະແດງຄຳວ່າ "ຈົນກວ່າລົດຈະໝົດ" ໃຫ້ນຳ
+//   oldPrice  ລາຄາກ່ອນຫຼຸດ         deal      ຊື່ໂປຣ
 //   status    ready = ພ້ອມສົ່ງ, order = ເປີດຈອງ
 //   hp, accel (0-100 km/h ວິນາທີ), top (km/h), range (km, ສະເພາະລົດໄຟຟ້າ)
 //   type      ໝວດ: SUV, Sedan, Electric, AMG ຫຼື MPV        brand  ໃສ່ເມື່ອບໍ່ແມ່ນ Mercedes-Benz ທຳມະດາ
