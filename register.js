@@ -44,7 +44,7 @@
       <h2 id="reg-title">${L('ລົງທະບຽນກ່ອນຫຼິ້ນ', 'Register to play')}</h2>
       <label>${L('ຊື່', 'Name')}<input name="name" maxlength="80" required></label>
       <label>${L('ເບີໂທ', 'Phone')}<input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="020 XXXX XXXX" required></label>
-      <label>${L('ຊື່ງານ', 'Event name')}<input name="event" maxlength="60" required></label>
+      <label>${L('ດຽວນີ້ທ່ານຢູ່ງານໃດ?', 'Which event are you at now?')}<input name="event" placeholder="Motor Show" maxlength="60" required></label>
       <label>${L('ສົນໃຈລຸ້ນໃດ (ບໍ່ບັງຄັບ)', 'Which model interests you? (optional)')}<select name="model"></select></label>
       <label class="check"><input type="checkbox" name="consent"><span>${L(`ຂ້ອຍຍິນຍອມໃຫ້ ${company} ເກັບຊື່, ເບີໂທ ແລະ ຄະແນນ ເພື່ອຈັດກິດຈະກຳ ແລະ ມອບລາງວັນ (ຈຳເປັນ)`, `I agree that ${company} may keep my name, phone number and score to run this activity and award prizes (required)`)}</span></label>
       <label class="check"><input type="checkbox" name="contact"><span>${L('ໃຫ້ຕິດຕໍ່ກັບເລື່ອງລົດ ແລະ ໂປຣໂມຊັນໄດ້ (ບໍ່ບັງຄັບ)', 'You may contact me about cars and promotions (optional)')}</span></label>
@@ -83,7 +83,7 @@
     error.textContent = '';
     if (!name) { error.innerHTML = L('ກະລຸນາໃສ່ຊື່', 'Please enter your name'); return f.name.focus(); }
     if (!phone) { error.innerHTML = f.phone.value.trim() ? L('ເບີໂທບໍ່ຖືກຕ້ອງ', 'Please check your phone number') : L('ກະລຸນາໃສ່ເບີໂທ', 'Please enter your phone number'); return f.phone.focus(); }
-    if (!event) { error.innerHTML = L('ກະລຸນາໃສ່ຊື່ງານ', 'Please enter the event name'); return f.event.focus(); }
+    if (!event) { error.innerHTML = L('ກະລຸນາໃສ່ຊື່ງານທີ່ທ່ານຢູ່ດຽວນີ້', 'Please enter the event you are at now'); return f.event.focus(); }
     if (!f.consent.checked) { error.innerHTML = L('ກະລຸນາກົດຍິນຍອມກ່ອນ', 'Please tick the consent box'); return f.consent.focus(); }
     submit.disabled = true;
     submit.innerHTML = L('ກຳລັງບັນທຶກ...', 'Saving...');
