@@ -4,6 +4,9 @@
 //   plug      ຫົວສາກ                 erev      true ຖ້າເປັນ Extended Range (ມີເຄື່ອງປັ່ນໄຟ)
 //   photos    ໃສ່ໃນລຸ້ນຍ່ອຍ ຖ້າລໍ້ຂອງ Spec ນັ້ນຕ່າງຈາກລຸ້ນຍ່ອຍອື່ນ (ໃຊ້ຮູບຄົນລະຊຸດ)
 //   wheels    ຂະໜາດລໍ້ (ນິ້ວ), ໃສ່ເມື່ອຢາກໃຫ້ສະແດງ
+//   extraColors   ສີທີ່ຕ້ອງຈ່າຍເພີ່ມ: ຊື່ ແລະ ລາຄາເພີ່ມ
+//   wheelOptions  ລໍ້ໃຫ້ເລືອກ: ຊື່, ລາຄາເພີ່ມ (0 = ລວມແລ້ວ) ແລະ ຊຸດຮູບ. ອັນທຳອິດແມ່ນອັນທີ່ມາກັບລົດ
+//   includes      ອຸປະກອນທີ່ລວມໃນລາຄາ
 //   type      ໝວດໃນເມນູ: SUV, Sedan ຫຼື MPV
 //   banner    ຮູບໃຫຍ່ຂ້າງເທິງໜ້າ. ໃສ່ໃຫ້ລຸ້ນໃດ ລຸ້ນນັ້ນຈະຂຶ້ນປ້າຍ "ມາໃໝ່". ລຶບອອກເມື່ອບໍ່ໃໝ່ແລ້ວ
 //   colors    ຊື່ໄຟລ໌ໃນ cars/<photos>-<ສີ>.jpg. ປ່ອຍ [] ຖ້າຍັງບໍ່ຢືນຢັນສີ
@@ -50,7 +53,29 @@ window.XPENG_PRICES = {
         ] },
         { name: 'GX', type: 'SUV', photos: 'gx', banner: 'cars/new-gx.jpg', versions: [
           { name: 'Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'] },
-          { name: 'Ultra Flagship Edition', photos: 'gx-ultra', wheels: 22, price: 88800, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black', 'Danxiahong', 'Fjord Gray'] }
+          { name: 'Ultra Flagship Edition', price: 88800, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black', 'Danxiahong', 'Fjord Gray'],
+            extraColors: [
+              { name: 'Cloud Desert Gold (Matte)', price: 2000 },
+              { name: 'Kunlun Cloud Realm', price: 4000 }
+            ],
+            wheelOptions: [
+              { name: '21 ນິ້ວ Star Chaser', price: 0, photos: 'gx-ultra-21' },
+              { name: '22 ນິ້ວ Corona', price: 2000, photos: 'gx-ultra' }
+            ],
+            includes: [
+              '6 ບ່ອນນັ່ງ (2+2+2)',
+              'ໄລຍະທາງໄຟຟ້າລ້ວນ 430 km (CLTC)',
+              'ສາກໄວ 10-80% ໃນ 11.7 ນາທີ',
+              'ສີພາຍໃນ: Lin Wuzi, Dawn White, Platinum Brown',
+              'ຊິບ Turing AI 3 ໂຕ',
+              'ຈໍບ່ອນນັ່ງຫຼັງ 21.4 ນິ້ວ',
+              'ລຳໂພງ HiFi 33 ໜ່ວຍ',
+              'ຂັ້ນໄດໄຟຟ້າອັດສະລິຍະ',
+              'ປະຕູໄຟຟ້າອັດສະລິຍະ',
+              'Steer-by-wire',
+              'ແກ້ວ AI ປັບຄວາມມືດ',
+              'ໄຟໜ້າ AI Digital Projection'
+            ] }
         ] }
       ]
     }

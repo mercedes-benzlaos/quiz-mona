@@ -68,9 +68,27 @@ button.version:hover { border-color:#9a9a92; }
 button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
 .version b { font-weight:600; }
 .version .price { font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+.version .price small { font-size:.85rem; font-weight:400; color:var(--muted); }
 .version .spec { grid-column:1/-1; color:var(--muted); font-size:.95rem; }
 .sale { grid-column:1/-1; color:#b3261e; font-weight:600; font-size:.95rem; }
 .sale s { color:var(--muted); font-weight:400; }
+.options { margin-top:16px; }
+.options[hidden] { display:none; }
+.options h4 { margin:0 0 6px; font-size:1rem; font-weight:600; }
+.picks { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.picks button { display:flex; align-items:center; gap:10px; padding:10px 12px; min-height:62px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; font-size:.95rem; line-height:1.4; text-align:left; cursor:pointer; }
+.picks button:hover { border-color:#9a9a92; }
+.picks button[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.picks i { flex:none; width:28px; height:28px; border-radius:50%; border:1px solid rgba(0,0,0,.25); background:var(--c); }
+.picks b { display:block; font-weight:600; }
+.sum { margin:0; border-top:1px solid var(--line); padding-top:10px; font-variant-numeric:tabular-nums; }
+.sum div { display:flex; justify-content:space-between; gap:12px; color:var(--muted); }
+.sum dd { margin:0; white-space:nowrap; }
+.sum .total { margin-top:4px; align-items:baseline; color:var(--ink); font-weight:600; }
+.sum .total dd { font-size:1.6rem; }
+.options details { margin-top:10px; }
+.options summary { padding:8px 0; cursor:pointer; font-weight:600; }
+.options ul { margin:0 0 6px; padding-left:20px; color:var(--muted); font-size:.95rem; }
 .ask { display:inline-block; margin-top:14px; padding:8px 0; color:var(--green); font-weight:600; text-underline-offset:4px; }
 .info { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:8px 40px; margin-top:44px; padding-top:24px; border-top:1px solid var(--line); }
 .info h2 { margin:0 0 6px; font-size:1.15rem; }
@@ -127,10 +145,11 @@ footer { background:var(--ink); color:#fff; }
     'Midnight Black': '#17191c', 'Jet Black': '#101113', 'Polar Black': '#17191c', 'Black Edition': '#101113',
     'Stellar Purple': '#8d7a92', 'Phantom Purple': '#54466b', 'Star Beige': '#c4aa9c', 'Yingluo Pink': '#c17f96',
     'Avocado Green': '#b3c069', 'Fiery Orange': '#e0592a', 'Star Knight Red': '#c4141f', 'Matte Gray': '#54575c',
-    'Rock Gray': '#a39a97', 'Fjord Gray': '#4a4e59', 'Danxiahong': '#5f4155'
+    'Rock Gray': '#a39a97', 'Fjord Gray': '#4a4e59', 'Danxiahong': '#5f4155',
+    'Cloud Desert Gold (Matte)': '#8f857a', 'Kunlun Cloud Realm': 'linear-gradient(155deg,#d5d8dc 45%,#2c3044 46%)'
   };
   const usd = n => '$' + n.toLocaleString('en-US');
-  const slug = s => s.toLowerCase().replace(/ /g, '-');
+  const slug = s => s.toLowerCase().replace(/[()]/g, '').replace(/ /g, '-');
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const chat = text => `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -140,16 +159,27 @@ footer { background:var(--ink); color:#fff; }
     const photo = el('img', { className: 'photo', loading: 'lazy', width: 1100, height: 480 });
     const colors = el('div', { className: 'colors' });
     const ask = el('a', { className: 'ask', target: '_blank', rel: 'noopener' }, 'ສອບຖາມລຸ້ນນີ້ທາງ WhatsApp');
-    let color;
+    const options = el('div', { className: 'options', hidden: true });
+    let color, wheel;
 
     function paint(version) {
       const full = [model.name, version.name].filter(Boolean).join(' ');
-      ask.href = chat(`ສະບາຍດີ, ສົນໃຈ XPENG ${full} ລາຄາ ${usd(version.price)}`);
       // A version without confirmed colours borrows the model's photo and says so.
       const known = version.colors.length > 0;
       const list = known ? version.colors : firstWithPhoto.colors;
-      if (!list.includes(color)) color = list[0];
-      photo.src = `cars/${version.photos || model.photos}-${slug(color)}.jpg`;
+      const extras = version.extraColors || [], wheels = version.wheelOptions || [];
+      if (!list.includes(color) && !extras.some(c => c.name === color)) color = list[0];
+      if (!wheels.includes(wheel)) wheel = wheels[0];
+      const extra = extras.find(c => c.name === color);
+
+      const added = [extra, wheel].filter(o => o && o.price);
+      const total = added.reduce((sum, o) => sum + o.price, version.price);
+      ask.href = chat(`ສະບາຍດີ, ສົນໃຈ XPENG ${full}` + (extras.length || wheels.length
+        ? `\nສີ: ${color}${wheel ? `\nລໍ້: ${wheel.name}` : ''}\nລາຄາລວມ: ${usd(total)}`
+        : ` ລາຄາ ${usd(version.price)}`));
+      paintOptions(version, extras, wheels, full, added, total);
+
+      photo.src = `cars/${wheel ? wheel.photos : version.photos || model.photos}-${slug(color)}.jpg`;
       photo.alt = known ? `XPENG ${full} ສີ ${color}` : `XPENG ${model.name}`;
       colors.replaceChildren();
       if (!known) return colors.append(el('span', {}, 'ສອບຖາມສີທີ່ມີກັບພະນັກງານ'));
@@ -163,9 +193,37 @@ footer { background:var(--ink); color:#fff; }
       colors.append(el('span', {}, color));
     }
 
+    function paintOptions(version, extras, wheels, full, added, total) {
+      options.hidden = !extras.length && !wheels.length;
+      if (options.hidden) return;
+      const open = options.querySelector('details')?.open;
+      const focused = [...options.querySelectorAll('.picks button')].indexOf(document.activeElement);
+      const pick = (o, on, dot, choose) => {
+        const b = el('button', { type: 'button', onclick: () => { choose(); paint(version); } }, ...dot,
+          el('span', {}, o.name, el('b', {}, o.price ? `+${usd(o.price)}` : 'ລວມແລ້ວ')));
+        b.setAttribute('aria-pressed', on);
+        return b;
+      };
+      const parts = [];
+      if (extras.length) parts.push(el('h4', {}, 'ສີພິເສດ'), el('div', { className: 'picks' }, ...extras.map(c => {
+        const dot = el('i');
+        dot.style.setProperty('--c', swatch[c.name] || '#999');
+        // Tapping a chosen extra colour again goes back to an included one.
+        return pick(c, c.name === color, [dot], () => { color = c.name === color ? version.colors[0] : c.name; });
+      })));
+      if (wheels.length) parts.push(el('h4', {}, 'ລໍ້'), el('div', { className: 'picks' }, ...wheels.map(w => pick(w, w === wheel, [], () => { wheel = w; }))));
+      const line = (name, price, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, price));
+      const sum = el('dl', { className: 'sum' }, line(full, usd(version.price)), ...added.map(o => line(o === wheel ? `ລໍ້ ${o.name}` : o.name, `+${usd(o.price)}`)), line('ລາຄາລວມ', usd(total), 'total'));
+      sum.setAttribute('aria-live', 'polite');
+      parts.push(sum);
+      if (version.includes) parts.push(el('details', { open: !!open }, el('summary', {}, 'ເບິ່ງອຸປະກອນທີ່ລວມໃນລາຄາ'), el('ul', {}, ...version.includes.map(t => el('li', {}, t)))));
+      options.replaceChildren(...parts);
+      if (focused >= 0) options.querySelectorAll('.picks button')[focused]?.focus({ preventScroll: true });
+    }
+
     const rows = model.versions.map(v => {
       const row = el(many ? 'button' : 'div', { className: 'version' },
-        el('b', {}, v.name || model.name), el('span', { className: 'price' }, usd(v.price)));
+        el('b', {}, v.name || model.name), el('span', { className: 'price' }, ...(v.extraColors || v.wheelOptions ? [el('small', {}, 'ເລີ່ມຕົ້ນ ')] : []), usd(v.price)));
       if (v.oldPrice) row.append(el('span', { className: 'sale' }, 'Flash Sale ', el('s', {}, usd(v.oldPrice)), ` ຫຼຸດ ${usd(v.oldPrice - v.price)}`));
       row.append(el('span', { className: 'spec' }, `${v.range.toLocaleString('en-US')} km (${v.test}), ຫົວສາກ ${v.plug}${v.erev ? ', EREV' : ''}${v.wheels ? `, ລໍ້\u00a0${v.wheels}\u00a0ນິ້ວ` : ''}`));
       if (many) { row.type = 'button'; row.onclick = () => choose(v); }
@@ -176,7 +234,7 @@ footer { background:var(--ink); color:#fff; }
       paint(v);
     }
     choose(firstWithPhoto);
-    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, 'ມາໃໝ່')] : [])), photo, colors, ...rows, ask);
+    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, 'ມາໃໝ່')] : [])), photo, colors, ...rows, options, ask);
   }
 
   document.getElementById('lead').textContent = `ລາຄາເປັນ USD, ອັບເດດ ${data.updated}`;
