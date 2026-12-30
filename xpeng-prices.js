@@ -6,7 +6,7 @@
 window.XPENG_PRICES = {
   updated: '30/12/2026',
   whatsapp: '8562059977422',
-  finance: ['ຈ່າຍກ່ອນ 20%', 'ໄລຍະ 5 ປີ (60 ເດືອນ)', 'ດອກເບ້ຍ 0.71%'],
+  finance: ['ຈ່າຍກ່ອນ 20%', 'ໄລຍະ 5 ປີ (60 ເດືອນ)', 'ດອກເບ້ຍ 0.71% ຕໍ່ເດືອນ'],
   sections: [
     {
       title: 'ມີໃນສາງ', titleEn: 'In stock',
@@ -20,14 +20,13 @@ window.XPENG_PRICES = {
           { name: 'Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'] }
         ] },
         { name: 'G9', photos: 'g9', versions: [
-          { name: 'Long Range', price: 66300, range: 570, test: 'WLTP', plug: 'CCS2', colors: [] },
-          { name: 'Performance', price: 74300, range: 540, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'] }
+          { name: 'Performance', price: 74300, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'] }
         ] },
         { name: 'P7', photos: 'p7', versions: [
           { name: 'Long Range', price: 52300, oldPrice: 57500, range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'] }
         ] },
         { name: 'The Next P7', photos: 'next-p7', versions: [
-          { name: '', price: 48000, range: 702, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
+          { name: '', price: 48600, range: 720, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
         ] },
         { name: 'New X9', photos: 'x9', versions: [
           { name: 'Long Range Max', price: 69800, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'] },
@@ -42,7 +41,7 @@ window.XPENG_PRICES = {
         { name: 'L03', photos: 'l03', versions: [
           { name: 'Standard Range', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
           { name: 'REEV Long Range', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
-          { name: 'Long Range Ultra', price: 43800, range: 480, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'] }
+          { name: 'Long Range Ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'] }
         ] },
         { name: 'GX', photos: 'gx', versions: [
           { name: 'Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'] },
