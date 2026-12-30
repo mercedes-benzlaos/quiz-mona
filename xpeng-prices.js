@@ -3,6 +3,7 @@
 //   range     ໄລຍະທາງ (km)           test      ມາດຕະຖານ WLTP ຫຼື CLTC
 //   plug      ຫົວສາກ                 erev      true ຖ້າເປັນ Extended Range (ມີເຄື່ອງປັ່ນໄຟ)
 //   photos    ໃສ່ໃນລຸ້ນຍ່ອຍ ຖ້າລໍ້ຂອງ Spec ນັ້ນຕ່າງຈາກລຸ້ນຍ່ອຍອື່ນ (ໃຊ້ຮູບຄົນລະຊຸດ)
+//   type      ໝວດໃນເມນູ: SUV, Sedan ຫຼື MPV
 //   banner    ຮູບໃຫຍ່ຂ້າງເທິງໜ້າ. ໃສ່ໃຫ້ລຸ້ນໃດ ລຸ້ນນັ້ນຈະຂຶ້ນປ້າຍ "ມາໃໝ່". ລຶບອອກເມື່ອບໍ່ໃໝ່ແລ້ວ
 //   colors    ຊື່ໄຟລ໌ໃນ cars/<photos>-<ສີ>.jpg. ປ່ອຍ [] ຖ້າຍັງບໍ່ຢືນຢັນສີ
 window.XPENG_PRICES = {
@@ -14,24 +15,24 @@ window.XPENG_PRICES = {
     {
       title: 'ພ້ອມສົ່ງ', titleEn: 'Ready for delivery',
       models: [
-        { name: 'MONA M03', photos: 'm03', versions: [
+        { name: 'MONA M03', type: 'Sedan', photos: 'm03', versions: [
           { name: 'Long Range Plus', price: 29800, range: 540, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black', 'Stellar Purple', 'Star Beige', 'Yingluo Pink', 'Avocado Green'] }
         ] },
-        { name: 'G6', photos: 'g6', versions: [
+        { name: 'G6', type: 'SUV', photos: 'g6', versions: [
           { name: 'Standard', price: 49500, range: 435, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Midnight Black'] },
           { name: 'Long Range', price: 53900, range: 570, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Fiery Orange'] },
           { name: 'Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'] }
         ] },
-        { name: 'G9', photos: 'g9', versions: [
+        { name: 'G9', type: 'SUV', photos: 'g9', versions: [
           { name: 'Performance', price: 74300, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'] }
         ] },
-        { name: 'P7', photos: 'p7', versions: [
+        { name: 'P7', type: 'Sedan', photos: 'p7', versions: [
           { name: 'Long Range', price: 52300, oldPrice: 57500, range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'] }
         ] },
-        { name: 'The Next P7', photos: 'next-p7', versions: [
+        { name: 'The Next P7', type: 'Sedan', photos: 'next-p7', versions: [
           { name: '', price: 48600, range: 720, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
         ] },
-        { name: 'New X9', photos: 'x9', versions: [
+        { name: 'New X9', type: 'MPV', photos: 'x9', versions: [
           { name: 'Long Range Max', price: 69800, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'] },
           { name: 'Super Long Range', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Matte Gray', 'Midnight Black'] },
           { name: 'EREV', price: 77600, range: 1602, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Nebula White', 'Matte Gray', 'Midnight Black'] }
@@ -41,12 +42,12 @@ window.XPENG_PRICES = {
     {
       title: 'ມາໃໝ່ 12/2026', titleEn: 'New arrival',
       models: [
-        { name: 'L03', photos: 'l03', banner: 'cars/new-l03.jpg', versions: [
+        { name: 'L03', type: 'SUV', photos: 'l03', banner: 'cars/new-l03.jpg', versions: [
           { name: 'Standard Range', photos: 'l03-aero', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
           { name: 'REEV Long Range', photos: 'l03-aero', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
           { name: 'Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'] }
         ] },
-        { name: 'GX', photos: 'gx', banner: 'cars/new-gx.jpg', versions: [
+        { name: 'GX', type: 'SUV', photos: 'gx', banner: 'cars/new-gx.jpg', versions: [
           { name: 'Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'] },
           { name: 'Ultra Flagship Edition', price: 88800, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black', 'Danxiahong', 'Fjord Gray'] }
         ] }
