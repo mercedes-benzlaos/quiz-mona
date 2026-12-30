@@ -24,7 +24,7 @@ header { background:#fff; border-bottom:1px solid var(--line); }
 main { max-width:1080px; margin:0 auto; padding:28px 20px 48px; }
 h1 { margin:0; font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.35; font-weight:600; }
 .lead { margin:4px 0 24px; color:var(--muted); }
-.cols { display:grid; gap:16px; }
+.cols { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
 .box { background:#fff; border:1px solid var(--line); border-radius:4px; padding:18px; }
 .photo { display:block; width:100%; height:auto; aspect-ratio:1100/480; object-fit:contain; }
 .fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
@@ -34,10 +34,16 @@ select { display:block; width:100%; min-height:50px; margin-top:4px; padding:8px
 .check { display:flex !important; align-items:center; gap:12px; min-height:50px; padding:8px 14px; border:1px solid var(--line); border-radius:3px; cursor:pointer; }
 .check input { width:22px; height:22px; margin:0; accent-color:var(--ink); }
 .check b { margin-left:auto; white-space:nowrap; }
-fieldset { margin:22px 0 0; padding:0; border:0; }
-legend { display:flex; justify-content:space-between; gap:12px; width:100%; margin-bottom:8px; padding:0; font-weight:600; }
+fieldset { min-width:0; margin:22px 0 0; padding:0; border:0; }
+legend { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 12px; width:100%; margin-bottom:8px; padding:0; font-weight:600; }
 legend output { font-variant-numeric:tabular-nums; }
 .downs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.own { display:block; margin-top:14px; font-weight:600; font-size:.95rem; }
+.own span.money { display:flex; align-items:center; min-height:50px; margin-top:4px; padding-left:14px; border:1px solid #9a9a92; border-radius:3px; background:#fff; font-weight:400; }
+.own.on span.money { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.own input { flex:1; min-width:0; min-height:48px; padding:0 14px 0 6px; border:0; border-radius:3px; background:none; color:inherit; font:inherit; font-size:1.05rem; font-variant-numeric:tabular-nums; }
+#hint { margin:6px 0 0; color:var(--muted); font-size:.95rem; }
+#hint.low { color:#b3261e; font-weight:600; }
 .terms { display:grid; gap:8px; }
 .downs button, .terms button { min-height:48px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; font-variant-numeric:tabular-nums; cursor:pointer; }
 .terms button { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 14px; }
@@ -62,7 +68,8 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
 .note { margin:14px 0 0; color:#d8d8d2; font-size:.95rem; }
 #peek { position:fixed; left:0; right:0; bottom:0; z-index:4; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px calc(12px + env(safe-area-inset-bottom)); background:var(--ink); color:#fff; text-decoration:none; }
 #peek b { font-size:1.45rem; line-height:1.2; font-weight:600; color:#beff55; font-variant-numeric:tabular-nums; white-space:nowrap; }
-:focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
+:focus-visible, .money:focus-within { outline:3px solid #6d9427; outline-offset:2px; }
+.own input:focus { outline:none; }
 @media (min-width:900px) {
   .cols { grid-template-columns:1.15fr 1fr; align-items:start; }
   #result { position:sticky; top:20px; padding:32px; }
@@ -83,7 +90,9 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     <div class="box">
       <img class="photo" id="photo" alt="" width="1100" height="480">
       <div class="fields" id="car"></div>
-      <fieldset><legend><span><span data-l="lo">ເງິນຈ່າຍກ່ອນ</span><span data-l="en" lang="en">Down payment</span></span><output id="down"></output></legend><div class="downs" id="downs"></div></fieldset>
+      <fieldset><legend><span><span data-l="lo">ເງິນຈ່າຍກ່ອນ</span><span data-l="en" lang="en">Down payment</span></span><output id="down"></output></legend><div class="downs" id="downs"></div>
+        <label class="own" id="own"><span data-l="lo">ຫຼື ໃສ່ຈຳນວນເງິນເອງ (USD)</span><span data-l="en" lang="en">Or enter your own amount (USD)</span><span class="money">$<input id="amount" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="hint"></span></label>
+        <p id="hint" aria-live="polite"></p></fieldset>
       <fieldset><legend><span data-l="lo">ໄລຍະຜ່ອນ ແລະ ຄ່າງວດຕໍ່ເດືອນ</span><span data-l="en" lang="en">Term and monthly payment</span></legend><div class="terms" id="terms"></div></fieldset>
     </div>
     <section id="result">
@@ -118,6 +127,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
   const s = {
     model: model0, version: model0.versions[ask.get('version')] || model0.versions[0], color: ask.get('color'), wheel: +ask.get('wheel') || 0,
     extras: new Set((ask.get('extras') || '').split('-').filter(Boolean).map(Number)),
+    amount: +ask.get('amount') || null, // typed by the customer; null while one of the % buttons is in use
     down: loan.downs.includes(+ask.get('down')) ? +ask.get('down') : loan.downs[0],
     months: loan.months.includes(+ask.get('months')) ? +ask.get('months') : Math.max(...loan.months)
   };
@@ -139,7 +149,10 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     const full = ['XPENG', model.name, version.name].filter(Boolean).join(' ');
     const added = [color, wheel, ...picked].filter(o => o && o.price);
     const price = added.reduce((sum, o) => sum + o.price, version.price);
-    const down = Math.round(price * s.down) / 100, financed = Math.round((price - down) * 100) / 100;
+    const lowest = Math.min(...loan.downs), least = Math.ceil(price * lowest / 100);
+    const own = s.amount !== null, low = own && s.amount < least, enough = own && s.amount >= price;
+    const down = own ? Math.min(Math.max(s.amount, least), price) : Math.round(price * s.down) / 100;
+    const share = own ? +(down / price * 100).toFixed(1) : s.down, financed = Math.round((price - down) * 100) / 100;
     const pay = monthly(financed, s.months), interest = Math.round(financed * loan.rate * s.months) / 100;
 
     $('photo').src = `cars/${wheel ? wheel.photos : version.photos || model.photos}-${slug(color.name)}.jpg`;
@@ -159,12 +172,19 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
         return el('label', { className: 'wide check' }, box, tr(o.name), el('b', {}, `+${usd(o.price)}`));
       }));
 
-    $('down').textContent = usd(down);
+    $('down').textContent = `${usd(down)} (${share}%)`;
+    $('own').classList.toggle('on', own);
+    if (document.activeElement !== $('amount')) $('amount').value = own ? s.amount.toLocaleString('en-US') : '';
+    $('amount').setAttribute('aria-invalid', low);
+    $('hint').className = low ? 'low' : '';
+    $('hint').textContent = low ? t(`ຕ້ອງຈ່າຍກ່ອນຢ່າງໜ້ອຍ ${usd(least)} (${lowest}%). ຄ່າງວດລຸ່ມນີ້ຄິດໄລ່ຕາມຂັ້ນຕ່ຳ.`, `The minimum is ${usd(least)} (${lowest}%). The payments below use the minimum.`)
+      : enough ? t('ເທົ່າກັບຈ່າຍເຕັມລາຄາ, ບໍ່ຕ້ອງຜ່ອນ.', 'This covers the full price, no financing needed.')
+      : t(`ຂັ້ນຕ່ຳ ${usd(least)} (${lowest}%)`, `Minimum ${usd(least)} (${lowest}%)`);
     const chip = (box, i, on, kids, go) => {
       const b = box.children[i] || box.appendChild(el('button', { type: 'button' }));
       b.replaceChildren(...kids); b.setAttribute('aria-pressed', on); b.onclick = () => { go(); paint(); };
     };
-    loan.downs.forEach((d, i) => chip($('downs'), i, d === s.down, [`${d}%`], () => { s.down = d; }));
+    loan.downs.forEach((d, i) => chip($('downs'), i, !own && d === s.down, [`${d}%`], () => { s.down = d; s.amount = null; }));
     loan.months.forEach((m, i) => chip($('terms'), i, m === s.months, [
       el('span', {}, t(`${m} ເດືອນ `, `${m} months `), el('small', {}, t(`(${m / 12} ປີ)`, `(${m / 12} ${m === 12 ? 'year' : 'years'})`))), el('b', {}, cents(monthly(financed, m)))
     ], () => { s.months = m; }));
@@ -174,7 +194,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     const line = (name, value, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, value));
     $('sums').replaceChildren(
       line(t('ລາຄາລົດ', 'Car price') + (added.length ? t(' (ລວມ option)', ' (with options)') : ''), usd(price)),
-      line(t(`ເງິນຈ່າຍກ່ອນ ${s.down}%`, `Down payment ${s.down}%`), usd(down)),
+      line(t(`ເງິນຈ່າຍກ່ອນ ${share}%`, `Down payment ${share}%`), usd(down)),
       line(t('ຍອດຈັດໄຟແນນ', 'Amount financed'), usd(financed)),
       line(t(`ດອກເບ້ຍ ${loan.rate}% ຕໍ່ເດືອນ (ຄົງທີ່)`, `Interest, ${loan.rate}% flat per month`), cents(interest)),
       line(t('ຈ່າຍລວມທັງໝົດ', 'Total to pay'), cents(price + interest), 'all'));
@@ -183,7 +203,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     $('chat').href = `https://wa.me/${data.whatsapp}?text=` + encodeURIComponent([
       t(`ສະບາຍດີ, ສົນໃຈຜ່ອນ ${full}`, `Hello, I am interested in financing the ${full}`), ...wants,
       t('ລາຄາ', 'Price') + ': ' + usd(price),
-      t(`ຈ່າຍກ່ອນ ${s.down}%`, `Down payment ${s.down}%`) + ': ' + usd(down),
+      t(`ຈ່າຍກ່ອນ ${share}%`, `Down payment ${share}%`) + ': ' + usd(down),
       t('ໄລຍະຜ່ອນ', 'Term') + ': ' + t(`${s.months} ເດືອນ`, `${s.months} months`),
       t('ຄ່າງວດຕໍ່ເດືອນ', 'Monthly payment') + ': ' + cents(pay)
     ].join('\n'));
@@ -191,8 +211,15 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     document.title = t('ຄິດໄລ່ຄ່າງວດ XPENG Laos', 'XPENG Laos monthly payment');
     document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html${t('', '?lang=en')}#${model.photos}`; });
     // Keep the choice in the address, so a refresh or a shared link shows the same result.
-    history.replaceState(null, '', '?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color: color.name, ...(wheel ? { wheel: wheels.indexOf(wheel) } : {}), ...(s.extras.size ? { extras: [...s.extras].join('-') } : {}), down: s.down, months: s.months }));
+    history.replaceState(null, '', '?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color: color.name, ...(wheel ? { wheel: wheels.indexOf(wheel) } : {}), ...(s.extras.size ? { extras: [...s.extras].join('-') } : {}), ...(own ? { amount: s.amount } : { down: s.down }), months: s.months }));
   }
+  $('amount').oninput = e => {
+    const digits = e.target.value.split('.')[0].replace(/\D/g, '');
+    s.amount = digits ? +digits : null;
+    paint();
+  };
+  $('amount').onblur = () => setTimeout(paint);
+  $('amount').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   paint();
   document.addEventListener('langchange', paint);
   // The bar at the bottom of phones steps aside once the full result is on screen.
