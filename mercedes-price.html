@@ -115,13 +115,16 @@ footer p { margin:14px 0 0; color:#8d9296; font-size:.9rem; }
 <section class="visit"><img src="thumbs/brand-mercedes.jpg" alt="" width="1708" height="1231" loading="lazy"><div>
   <h2 class="serif"><span data-l="lo">ມາສຳຜັດດ້ວຍໂຕເອງ</span><span data-l="en" lang="en">Experience it yourself</span></h2>
   <p><span data-l="lo">ນັດເບິ່ງລົດ ຫຼື ທົດລອງຂັບ ທີ່ໂຊວ໌ຣູມຂອງພວກເຮົາ</span><span data-l="en" lang="en">Book a viewing or a test drive at our showroom</span></p>
-  <div class="calls"><a class="btn main" id="chat" target="_blank" rel="noopener"><span data-l="lo">ນັດໝາຍທາງ WhatsApp</span><span data-l="en" lang="en">Book on WhatsApp</span></a><a class="quiet" id="call"></a></div>
+  <div class="calls"><a class="btn main" id="chat" data-lead='{"from":"ປຸ່ມນັດໝາຍ"}' target="_blank" rel="noopener"><span data-l="lo">ນັດໝາຍທາງ WhatsApp</span><span data-l="en" lang="en">Book on WhatsApp</span></a><a class="quiet" id="call"></a></div>
 </div></section>
 <footer><img src="mercedes.png" alt="">
   <div class="links"><a href="https://www.facebook.com/MercedesBenzLaos" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/mercedesbenzlaos" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@mercedesbenz.laos" target="_blank" rel="noopener">TikTok</a></div>
   <p><span data-l="lo">Mercedes-Benz Laos, ຖະໜົນທ່າເດື່ອ, ວຽງຈັນ</span><span data-l="en" lang="en">Mercedes-Benz Laos, Thadeua Road, Vientiane</span></p>
 </footer>
 <script src="mercedes-prices.js"></script>
+<script src="register-config.js"></script>
+<script src="register-core.js"></script>
+<script src="leads.js" data-brand="mercedes"></script>
 <script>
   const data = window.BENZ_PRICES, $ = id => document.getElementById(id);
   const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
@@ -145,7 +148,7 @@ footer p { margin:14px 0 0; color:#8d9296; font-size:.9rem; }
       ${m.color ? `<p class="deal">${t(...m.color)}</p>` : ''}
       <dl class="facts">${facts.map(([v, u, n]) => `<div><dt>${n}</dt><dd class="serif">${v} <small>${u}</small></dd></div>`).join('')}</dl>
       <details><summary>${t('ລາຍລະອຽດເພີ່ມ', 'More details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><dl>${m.details.map(([k, v]) => `<div><dt>${t(...label[k])}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
-      <div class="go"><a class="btn" href="${calc(m)}">${icon.calc}${t('ຄິດໄລ່ຄ່າງວດ', 'Payments')}</a><a class="btn main" href="${chat(ask)}" target="_blank" rel="noopener">${icon.chat}${t('ສອບຖາມ', 'Ask us')}</a></div></div></article>`;
+      <div class="go"><a class="btn" href="${calc(m)}">${icon.calc}${t('ຄິດໄລ່ຄ່າງວດ', 'Payments')}</a><a class="btn main" data-lead='${JSON.stringify({ from: 'ໜ້າລາຄາ', model: full(m), price: m.price })}' href="${chat(ask)}" target="_blank" rel="noopener">${icon.chat}${t('ສອບຖາມ', 'Ask us')}</a></div></div></article>`;
   }
 
   function paint() {

@@ -63,6 +63,12 @@ dl { margin:0; padding-top:12px; border-top:1px solid #d5d7d9; font-variant-nume
 dl div { display:flex; justify-content:space-between; gap:16px; padding:4px 0; color:#4a4e52; }
 dd { margin:0; white-space:nowrap; color:#000; }
 dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:#000; font-weight:600; }
+.who { display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; margin-top:16px; padding-top:16px; border-top:1px solid #d5d7d9; }
+.who p { grid-column:1/-1; margin:0; }
+.who label { min-width:0; font-size:.95rem; color:#4a4e52; }
+.who input { display:block; width:100%; min-height:50px; margin-top:4px; padding:8px 12px; border:1px solid #858a8e; border-radius:3px; background:#fff; color:#000; font:inherit; font-size:1rem; }
+.who input::placeholder { color:#4a4e52; opacity:.75; }
+.who #lead-warn { color:#b3261e; font-size:.95rem; }
 .chat { display:flex; align-items:center; justify-content:center; gap:10px; min-height:56px; margin-top:20px; padding:8px 18px; border-radius:3px; background:#0078d6; color:#fff; font-weight:600; line-height:1.4; text-decoration:none; }
 .chat:hover { background:#000; }
 .chat svg { flex:none; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
@@ -83,7 +89,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
   #peek { display:none; }
 }
 @media (max-width:480px) { .bar img { height:17px; } }
-@media (max-width:374px) { .bar img { height:14px; } .bar, .bar div { gap:10px; } .fields { grid-template-columns:1fr; } .terms small { display:none; } }
+@media (max-width:374px) { .who { grid-template-columns:1fr; } .bar img { height:14px; } .bar, .bar div { gap:10px; } .fields { grid-template-columns:1fr; } .terms small { display:none; } }
 </style>
 </head>
 <body>
@@ -108,6 +114,12 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
       <output id="pay"></output>
       <p id="what"></p>
       <dl id="sums"></dl>
+      <div class="who">
+        <p><span data-l="lo">ຢາກໃຫ້ທີມຂາຍຕິດຕໍ່ຫາບໍ່? (ຂ້າມໄດ້)</span><span data-l="en" lang="en">Would you like us to contact you? (optional)</span></p>
+        <label><span data-l="lo">ຊື່</span><span data-l="en" lang="en">Name</span><input id="lead-name" autocomplete="name" maxlength="80"></label>
+        <label><span data-l="lo">ເບີໂທ</span><span data-l="en" lang="en">Phone</span><input id="lead-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="020 XXXX XXXX" aria-describedby="lead-warn"></label>
+        <p id="lead-warn" role="status" hidden><span data-l="lo">ກະລຸນາກວດເບີໂທອີກຄັ້ງ</span><span data-l="en" lang="en">Please check your phone number</span></p>
+      </div>
       <a class="chat" id="chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.200-4A8 8 0 1 1 8.300 19z"/><path d="M8.500 10.500h7M8.500 13.500h4.500"/></svg><span data-l="lo">ສົ່ງຜົນໃຫ້ທີມຂາຍ</span><span data-l="en" lang="en">Send this to our sales team</span></a>
       <p class="note"><span data-l="lo">ເປັນການຄິດໄລ່ເບື້ອງຕົ້ນ. ເງື່ອນໄຂອາດປ່ຽນແປງ, ກະລຸນາຢືນຢັນກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">Estimate only. Terms may change, please confirm with our sales team.</span></p>
     </section>
@@ -115,6 +127,9 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
 </main>
 <a id="peek" href="#result"><span><span data-l="lo">ຄ່າງວດຕໍ່ເດືອນ</span><span data-l="en" lang="en">Monthly payment</span></span><b></b></a>
 <script src="mercedes-prices.js"></script>
+<script src="register-config.js"></script>
+<script src="register-core.js"></script>
+<script src="leads.js" data-brand="mercedes"></script>
 <script>
   // Cars, prices and loan terms all come from mercedes-prices.js; nothing is typed in here.
   const data = window.BENZ_PRICES, loan = data.credit;
@@ -195,6 +210,8 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
       t('ດອກເບ້ຍ', 'Interest') + ': ' + t(`${rate}% ຕໍ່ເດືອນ`, `${rate}% per month`),
       t('ຄ່າງວດຕໍ່ເດືອນ', 'Monthly payment') + ': ' + cents(pay)
     ].join('\n'));
+
+    $('chat').dataset.lead = JSON.stringify({ from: 'ໜ້າຄິດໄລ່ຄ່າງວດ', model: full, price, down, share, months: s.months, pay });
 
     document.title = t('ຄິດໄລ່ຄ່າງວດ Mercedes-Benz Laos', 'Mercedes-Benz Laos monthly payment');
     document.querySelectorAll('[data-home]').forEach(a => { a.href = `mercedes-price.html${t('', '?lang=en')}#${model.id}`; });
