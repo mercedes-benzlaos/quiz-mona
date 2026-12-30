@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ຄິດໄລ່ຄ່າງວດ Mercedes-Benz Laos</title>
+<meta name="description" content="ຄິດໄລ່ຄ່າງວດຕໍ່ເດືອນຂອງລົດ Mercedes-Benz ໃນລາວ">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600\&family=Noto+Sans+Lao:wght@400;600\&family=Noto+Serif+Display:wdth,wght@75,400\&family=Noto+Serif+Lao:wdth,wght@85,400\&display=swap" rel="stylesheet">
+<script src="lang.js"></script>
+<style>
+:root { --ink:#fff; --muted:#b4b8bb; --line:#3a3d40; --bg:#000; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 'Figtree','Noto Sans Lao',sans-serif; }
+header { background:#000; border-bottom:1px solid var(--line); }
+.bar { max-width:1080px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.bar img { display:block; height:21px; }
+.bar div { display:flex; align-items:center; gap:16px; }
+.back { white-space:nowrap; color:var(--ink); text-underline-offset:4px; }
+main { max-width:1080px; margin:0 auto; padding:28px 20px 48px; }
+h1 { margin:0; font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.35; font-weight:400; }
+.lead { margin:4px 0 24px; color:var(--muted); }
+.cols { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.box { background:#121314; padding:0 0 22px; }
+.box > :not(.photo) { margin-left:22px; margin-right:22px; }
+h1, #pay { font-family:'Noto Serif Display','Noto Serif Lao',serif; font-stretch:80%; }
+.photo { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+.fields label { display:block; min-width:0; font-weight:600; font-size:.95rem; }
+.fields label:only-child, .fields .wide { grid-column:1/-1; }
+select { display:block; width:100%; min-height:50px; margin-top:4px; padding:8px 38px 8px 14px; border:1px solid #6b7075; border-radius:3px; background:#1c1e20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/20px; color:inherit; font:inherit; font-size:1rem; font-weight:400; appearance:none; text-overflow:ellipsis; }
+.check { display:flex !important; align-items:center; gap:12px; min-height:50px; padding:8px 14px; border:1px solid var(--line); border-radius:3px; cursor:pointer; }
+.check input { width:22px; height:22px; margin:0; accent-color:var(--ink); }
+.check b { margin-left:auto; white-space:nowrap; }
+fieldset { min-width:0; margin-top:22px; margin-bottom:0; padding:0; border:0; }
+legend { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 12px; width:100%; margin-bottom:8px; padding:0; font-weight:600; }
+legend output { font-variant-numeric:tabular-nums; }
+.downs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.own { display:block; margin-top:14px; font-weight:600; font-size:.95rem; }
+.own span.money { display:flex; align-items:center; min-height:50px; margin-top:4px; padding-left:14px; border:1px solid #6b7075; border-radius:3px; background:#1c1e20; font-weight:400; }
+.own.on span.money { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.own input { flex:1; min-width:0; min-height:48px; padding:0 14px 0 6px; border:0; border-radius:3px; background:none; color:inherit; font:inherit; font-size:1.05rem; font-variant-numeric:tabular-nums; }
+#hint { margin:6px 0 0; color:var(--muted); font-size:.95rem; }
+#hint.low { color:#ff8080; font-weight:600; }
+.terms { display:grid; gap:8px; }
+.downs button, .terms button { min-height:48px; border:1px solid var(--line); border-radius:3px; background:#1c1e20; color:inherit; font:inherit; font-variant-numeric:tabular-nums; cursor:pointer; }
+.terms button { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 14px; }
+.terms span { text-align:left; }
+.terms small { display:inline-block; white-space:nowrap; color:var(--muted); font-size:.9rem; }
+.terms b { font-weight:600; }
+button:hover { border-color:#9a9a92; }
+button[aria-pressed=true] { border-color:#fff; background:#fff; color:#000; }
+option { background:#1c1e20; }
+.terms button[aria-pressed=true] small { color:#4a4e52; }
+#result { padding:24px 22px; background:#fff; color:#000; }
+#result h2 { margin:0; font-size:1.05rem; font-weight:400; color:#4a4e52; }
+#pay { display:block; font-size:clamp(2.7rem,12vw,3.8rem); line-height:1.2; font-weight:400; font-variant-numeric:tabular-nums; }
+#what { margin:4px 0 18px; }
+dl { margin:0; padding-top:12px; border-top:1px solid #d5d7d9; font-variant-numeric:tabular-nums; }
+dl div { display:flex; justify-content:space-between; gap:16px; padding:4px 0; color:#4a4e52; }
+dd { margin:0; white-space:nowrap; color:#000; }
+dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:#000; font-weight:600; }
+.chat { display:flex; align-items:center; justify-content:center; gap:10px; min-height:56px; margin-top:20px; padding:8px 18px; border-radius:3px; background:#0078d6; color:#fff; font-weight:600; line-height:1.4; text-decoration:none; }
+.chat:hover { background:#000; }
+.chat svg { flex:none; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.note { margin:14px 0 0; color:#4a4e52; font-size:.95rem; }
+#peek { position:fixed; left:0; right:0; bottom:0; z-index:4; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px calc(12px + env(safe-area-inset-bottom)); background:#fff; color:#000; text-decoration:none; }
+#peek b { font-size:1.45rem; line-height:1.2; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+:focus-visible, .money:focus-within { outline:3px solid #4aa8ff; outline-offset:2px; }
+.own input:focus { outline:none; }
+@media (min-width:900px) {
+  .cols { grid-template-columns:1.15fr 1fr; align-items:start; }
+  #result { position:sticky; top:20px; padding:32px; }
+  #peek { display:none; }
+}
+@media (max-width:480px) { .bar img { height:17px; } }
+@media (max-width:374px) { .bar img { height:14px; } .bar, .bar div { gap:10px; } .fields { grid-template-columns:1fr; } .terms small { display:none; } }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a href="mercedes-price.html" data-home><img src="mercedes-name.svg" alt="Mercedes-Benz"></a>
+  <div><a class="back" href="mercedes-price.html" data-home><span data-l="lo">ລາຄາລົດ</span><span data-l="en" lang="en">Prices</span></a><button data-lang-switch></button></div>
+</div></header>
+<main>
+  <h1><span data-l="lo">ຄິດໄລ່ຄ່າງວດ</span><span data-l="en" lang="en">Monthly payment</span></h1>
+  <p class="lead"><span data-l="lo">ເລືອກລົດ, ເງິນຈ່າຍກ່ອນ ແລະ ໄລຍະຜ່ອນ</span><span data-l="en" lang="en">Choose a car, down payment and term</span></p>
+  <div class="cols">
+    <div class="box">
+      <img class="photo" id="photo" alt="" width="1920" height="1080">
+      <div class="fields" id="car"></div>
+      <fieldset><legend><span><span data-l="lo">ເງິນຈ່າຍກ່ອນ</span><span data-l="en" lang="en">Down payment</span></span><output id="down"></output></legend><div class="downs" id="downs"></div>
+        <label class="own" id="own"><span data-l="lo">ຫຼື ໃສ່ຈຳນວນເງິນເອງ (USD)</span><span data-l="en" lang="en">Or enter your own amount (USD)</span><span class="money">$<input id="amount" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="hint"></span></label>
+        <p id="hint" aria-live="polite"></p></fieldset>
+      <fieldset><legend><span data-l="lo">ໄລຍະຜ່ອນ ແລະ ຄ່າງວດຕໍ່ເດືອນ</span><span data-l="en" lang="en">Term and monthly payment</span></legend><div class="terms" id="terms"></div></fieldset>
+    </div>
+    <section id="result">
+      <h2><span data-l="lo">ຄ່າງວດຕໍ່ເດືອນ</span><span data-l="en" lang="en">Monthly payment</span></h2>
+      <output id="pay"></output>
+      <p id="what"></p>
+      <dl id="sums"></dl>
+      <a class="chat" id="chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.200-4A8 8 0 1 1 8.300 19z"/><path d="M8.500 10.500h7M8.500 13.500h4.500"/></svg><span data-l="lo">ສົ່ງຜົນໃຫ້ທີມຂາຍ</span><span data-l="en" lang="en">Send this to our sales team</span></a>
+      <p class="note"><span data-l="lo">ເປັນການຄິດໄລ່ເບື້ອງຕົ້ນ. ເງື່ອນໄຂອາດປ່ຽນແປງ, ກະລຸນາຢືນຢັນກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">This is an estimate. Terms may change, please confirm with our sales team.</span></p>
+    </section>
+  </div>
+</main>
+<a id="peek" href="#result"><span><span data-l="lo">ຄ່າງວດຕໍ່ເດືອນ</span><span data-l="en" lang="en">Monthly payment</span></span><b></b></a>
+<script src="mercedes-prices.js"></script>
+<script>
+  // Cars, prices and loan terms all come from mercedes-prices.js; nothing is typed in here.
+  const data = window.BENZ_PRICES, loan = data.credit;
+  const $ = id => document.getElementById(id);
+  const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
+  const usd = n => '$' + n.toLocaleString('en-US');
+  const cents = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+  // Same rule as the sales team's table: flat interest on the financed amount every month.
+  // Worked out in whole numbers so a half cent always rounds the same way.
+  const monthly = (financed, months, rate) => Math.round(financed * (10000 + Math.round(rate * 100) * months) / (100 * months)) / 100;
+  // The rate depends on the term and on the highest down payment step that has been reached.
+  const rateFor = (price, down, months) => {
+    const step = Math.max(...Object.keys(loan.rates).map(Number).filter(d => down * 100 >= price * d));
+    return loan.rates[step][loan.months.indexOf(months)];
+  };
+
+  const ask = new URLSearchParams(location.search);
+  const model0 = data.models.find(m => m.id === ask.get('model')) || data.models[0];
+  const s = {
+    model: model0,
+    amount: +ask.get('amount') || null, // typed by the customer; null while one of the % buttons is in use
+    down: loan.downs.includes(+ask.get('down')) ? +ask.get('down') : loan.downs[0],
+    months: loan.months.includes(+ask.get('months')) ? +ask.get('months') : loan.usual
+  };
+
+  function pick(id, title, items, value, change, wide) {
+    const list = el('select', { id }, ...items.map(([v, text]) => el('option', { value: v, selected: v === value }, text)));
+    list.onchange = () => { change(list.value); paint(); $(id)?.focus({ preventScroll: true }); };
+    return el('label', { className: wide ? 'wide' : '' }, title, list);
+  }
+
+  function paint() {
+    const { model } = s, full = 'Mercedes-Benz ' + model.name, price = model.price;
+    const lowest = Math.min(...loan.downs), least = Math.ceil(price * lowest / 100);
+    const own = s.amount !== null, low = own && s.amount < least, enough = own && s.amount >= price;
+    const down = own ? Math.min(Math.max(s.amount, least), price) : Math.round(price * s.down) / 100;
+    const share = own ? Math.floor(down * 1000 / price) / 10 : s.down, financed = Math.round((price - down) * 100) / 100;
+    const rate = rateFor(price, down, s.months), pay = monthly(financed, s.months, rate), interest = Math.round(financed * Math.round(rate * 100) * s.months / 100) / 100;
+
+    $('photo').src = `benz/${model.id}.jpg`;
+    $('photo').alt = full;
+    $('car').replaceChildren(pick('model', t('ລຸ້ນລົດ', 'Model'), data.models.map(m => [m.id, `${m.name}, ${usd(m.price)}`]), model.id, v => { s.model = data.models.find(m => m.id === v); }, true));
+
+    $('down').textContent = `${usd(down)} (${share}%)`;
+    $('own').classList.toggle('on', own);
+    if (document.activeElement !== $('amount')) $('amount').value = own ? s.amount.toLocaleString('en-US') : '';
+    $('amount').setAttribute('aria-invalid', low);
+    $('hint').className = low ? 'low' : '';
+    $('hint').textContent = low ? t(`ຕ້ອງຈ່າຍກ່ອນຢ່າງໜ້ອຍ ${usd(least)} (${lowest}%). ຄ່າງວດລຸ່ມນີ້ຄິດໄລ່ຕາມຂັ້ນຕ່ຳ.`, `The minimum is ${usd(least)} (${lowest}%). The payments below use the minimum.`)
+      : enough ? t('ເທົ່າກັບຈ່າຍເຕັມລາຄາ, ບໍ່ຕ້ອງຜ່ອນ.', 'This covers the full price, no financing needed.')
+      : t(`ຂັ້ນຕ່ຳ ${usd(least)} (${lowest}%)`, `Minimum ${usd(least)} (${lowest}%)`);
+    const chip = (box, i, on, kids, go) => {
+      const b = box.children[i] || box.appendChild(el('button', { type: 'button' }));
+      b.replaceChildren(...kids); b.setAttribute('aria-pressed', on); b.onclick = () => { go(); paint(); };
+    };
+    loan.downs.forEach((d, i) => chip($('downs'), i, !own && d === s.down, [`${d}%`], () => { s.down = d; s.amount = null; }));
+    loan.months.forEach((m, i) => chip($('terms'), i, m === s.months, [
+      el('span', {}, t(`${m} ເດືອນ `, `${m} months `), el('small', {}, t(`(${m / 12} ປີ)`, `(${m / 12} ${m === 12 ? 'year' : 'years'})`))), el('b', {}, cents(monthly(financed, m, rateFor(price, down, m))))
+    ], () => { s.months = m; }));
+
+    $('pay').textContent = $('peek').lastElementChild.textContent = cents(pay);
+    $('what').textContent = `${full}, ${t(`${s.months} ເດືອນ`, `${s.months} months`)}`;
+    const line = (name, value, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, value));
+    $('sums').replaceChildren(
+      line(t('ລາຄາລົດ', 'Car price'), usd(price)),
+      line(t(`ເງິນຈ່າຍກ່ອນ ${share}%`, `Down payment ${share}%`), usd(down)),
+      line(t('ຍອດຈັດໄຟແນນ', 'Amount financed'), usd(financed)),
+      line(t(`ດອກເບ້ຍ ${rate}% ຕໍ່ເດືອນ (ຄົງທີ່)`, `Interest, ${rate}% flat per month`), cents(interest)),
+      line(t('ຈ່າຍລວມທັງໝົດ', 'Total to pay'), cents(price + interest), 'all'));
+
+    $('chat').href = `https://wa.me/${data.whatsapp}?text=` + encodeURIComponent([
+      t(`ສະບາຍດີ, ສົນໃຈຜ່ອນ ${full}`, `Hello, I am interested in financing the ${full}`),
+      t('ລາຄາ', 'Price') + ': ' + usd(price),
+      t(`ຈ່າຍກ່ອນ ${share}%`, `Down payment ${share}%`) + ': ' + usd(down),
+      t('ໄລຍະຜ່ອນ', 'Term') + ': ' + t(`${s.months} ເດືອນ`, `${s.months} months`),
+      t('ດອກເບ້ຍ', 'Interest') + ': ' + t(`${rate}% ຕໍ່ເດືອນ`, `${rate}% per month`),
+      t('ຄ່າງວດຕໍ່ເດືອນ', 'Monthly payment') + ': ' + cents(pay)
+    ].join('\n'));
+
+    document.title = t('ຄິດໄລ່ຄ່າງວດ Mercedes-Benz Laos', 'Mercedes-Benz Laos monthly payment');
+    document.querySelectorAll('[data-home]').forEach(a => { a.href = `mercedes-price.html${t('', '?lang=en')}#${model.id}`; });
+    // Keep the choice in the address, so a refresh or a shared link shows the same result.
+    history.replaceState(null, '', '?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.id, ...(own ? { amount: s.amount } : { down: s.down }), months: s.months }));
+  }
+  $('amount').oninput = e => {
+    const digits = e.target.value.split('.')[0].replace(/\D/g, '');
+    s.amount = digits ? +digits : null;
+    paint();
+  };
+  $('amount').onblur = () => setTimeout(paint);
+  $('amount').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+  paint();
+  document.addEventListener('langchange', paint);
+  // The bar at the bottom of phones steps aside once the full result is on screen.
+  new IntersectionObserver(([e]) => { $('peek').hidden = e.isIntersecting; }).observe($('pay'));
+</script>
+</body>
+</html>
