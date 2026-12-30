@@ -141,7 +141,7 @@ footer p { margin:14px 0 0; color:#8d9296; font-size:.9rem; }
       <div class="say"><div class="tags"><b class="${m.status}">${m.status === 'ready' ? t('ພ້ອມສົ່ງ', 'In stock') : t('ເປີດຈອງ', 'Order now')}</b>${m.year ? `<span>${t('ປີ', 'Model year')} ${m.year}</span>` : ''}</div>
       ${m.brand ? `<p class="brand serif">${m.brand}</p>` : ''}<h2><img src="benz/name-${m.id}.svg" alt="${m.name}"></h2>
       <p class="price serif">${usd(m.price)}${m.oldPrice ? `<s>${usd(m.oldPrice)}</s>` : ''}</p>
-      ${m.oldPrice ? `<p class="deal"><b>${m.deal}</b> ${t('ຫຼຸດ', 'save')} ${usd(m.oldPrice - m.price)}, ${t('ຈົນກວ່າລົດຈະໝົດ', 'while stock lasts')}</p>` : ''}
+      ${m.oldPrice ? `<p class="deal"><b>${m.deal}</b> ${t('ຫຼຸດ', 'save')} ${usd(m.oldPrice - m.price)}</p>` : ''}
       ${m.color ? `<p class="deal">${t(...m.color)}</p>` : ''}
       <dl class="facts">${facts.map(([v, u, n]) => `<div><dt>${n}</dt><dd class="serif">${v} <small>${u}</small></dd></div>`).join('')}</dl>
       <details><summary>${t('ລາຍລະອຽດເພີ່ມ', 'More details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><dl>${m.details.map(([k, v]) => `<div><dt>${t(...label[k])}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
