@@ -10,7 +10,7 @@ window.XPENG_PRICES = {
   updated: '30/12/2026',
   whatsapp: '8562059977422',
   phone: '020 5997 7422',
-  finance: ['ຈ່າຍກ່ອນ 20%', 'ໄລຍະ 5 ປີ (60 ເດືອນ)', 'ດອກເບ້ຍ 0.71% ຕໍ່ເດືອນ'],
+  finance: ['ຈ່າຍກ່ອນ 20%', 'ໄລຍະ 5 ປີ (60 ເດືອນ)', 'ດອກເບ້ຍ 0.71%'],
   sections: [
     {
       title: 'ພ້ອມສົ່ງ', titleEn: 'Ready for delivery',
