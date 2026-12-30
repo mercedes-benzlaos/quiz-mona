@@ -167,7 +167,7 @@ footer p { margin:14px 0 0; color:#8d9296; font-size:.9rem; }
     $('types').hidden = types.length < 2;
     $('types').innerHTML = ['', ...types].map(x => `<button type="button" aria-pressed="${x === type}" data-type="${x}">${named[x] || x || t('ທັງໝົດ', 'All')}</button>`).join('');
     $('list').innerHTML = data.models.filter(m => !type || m.type === type).map(car).join('');
-    $('lead').textContent = t(`ລາຄາເປັນ USD, ອັບເດດ ${data.updated}`, `Prices in USD, updated ${data.updated}`);
+    $('lead').textContent = t('ລາຄາເປັນ USD', 'Prices in USD');
     const { downs, months, rates } = data.credit, long = Math.max(...months), all = Object.values(rates).flat();
     $('finance').innerHTML = [t(`ຈ່າຍກ່ອນເລີ່ມຕົ້ນ ${Math.min(...downs)}%`, `Down payment from ${Math.min(...downs)}%`), t(`ຜ່ອນໄດ້ສູງສຸດ ${long / 12} ປີ (${long} ເດືອນ)`, `Up to ${long / 12} years (${long} months)`),
       t(`ດອກເບ້ຍຄົງທີ່ ${Math.min(...all)}% ຫາ ${Math.max(...all)}% ຕໍ່ເດືອນ, ຕາມເງິນດາວ ແລະ ໄລຍະຜ່ອນ`, `Flat interest of ${Math.min(...all)}% to ${Math.max(...all)}% per month, depending on down payment and term`)].map(x => `<li>${x}</li>`).join('');
