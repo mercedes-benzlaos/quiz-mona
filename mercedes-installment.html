@@ -67,6 +67,12 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
 .chat:hover { background:#000; }
 .chat svg { flex:none; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .note { margin:14px 0 0; color:#4a4e52; font-size:.95rem; }
+/* Always one line: the text shrinks with the box. --em is a little more than the sentence's width in ems. */
+@supports (width:1cqw) {
+  .note { container-type:inline-size; margin:14px -14px 0; text-align:center; }
+  .note span { --em:29.4; font-size:min(.95rem, calc(100cqw / var(--em))); white-space:nowrap; }
+  .note span[lang=en] { --em:31.6; }
+}
 #peek { position:fixed; left:0; right:0; bottom:0; z-index:4; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px calc(12px + env(safe-area-inset-bottom)); background:#fff; color:#000; text-decoration:none; }
 #peek b { font-size:1.45rem; line-height:1.2; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
 :focus-visible, .money:focus-within { outline:3px solid #4aa8ff; outline-offset:2px; }
@@ -103,7 +109,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
       <p id="what"></p>
       <dl id="sums"></dl>
       <a class="chat" id="chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.200-4A8 8 0 1 1 8.300 19z"/><path d="M8.500 10.500h7M8.500 13.500h4.500"/></svg><span data-l="lo">ສົ່ງຜົນໃຫ້ທີມຂາຍ</span><span data-l="en" lang="en">Send this to our sales team</span></a>
-      <p class="note"><span data-l="lo">ເປັນການຄິດໄລ່ເບື້ອງຕົ້ນ. ເງື່ອນໄຂອາດປ່ຽນແປງ, ກະລຸນາຢືນຢັນກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">This is an estimate. Terms may change, please confirm with our sales team.</span></p>
+      <p class="note"><span data-l="lo">ເປັນການຄິດໄລ່ເບື້ອງຕົ້ນ. ເງື່ອນໄຂອາດປ່ຽນແປງ, ກະລຸນາຢືນຢັນກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">Estimate only. Terms may change, please confirm with our sales team.</span></p>
     </section>
   </div>
 </main>
