@@ -28,7 +28,7 @@
         .hero-container {
             position: relative; width: 100%; height: 100vh;
             background: linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
-                        url('140y.png') no-repeat center center;
+                        url('thumbs/brand-mercedes.jpg') no-repeat center center;
             background-size: cover;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
         }
@@ -184,6 +184,7 @@
     ];
 
     let currentIdx = 0, score = 0, selectedAnswer = null, userHistory = [];
+    let isAdvancing = false; // blocks repeat taps on Confirm between questions
 
     // 2. ONLOAD CHECK
     window.onload = () => {
@@ -231,6 +232,7 @@
     }
 
     function loadQuestion() {
+        isAdvancing = false;
         selectedAnswer = null;
         const q = quizData[currentIdx];
         document.getElementById("progress-fill").style.width = (currentIdx / quizData.length * 100) + "%";
@@ -260,6 +262,8 @@
     }
 
     function confirmAnswer() {
+        if (isAdvancing) return;
+        isAdvancing = true;
         const isCorrect = (selectedAnswer === quizData[currentIdx].correct);
         if (isCorrect) score++;
         userHistory.push(isCorrect);
