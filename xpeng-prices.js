@@ -84,13 +84,13 @@ window.XPENG_PRICES = {
           'ໄຟໜ້າ AI Digital Projection'
         ] }
     ] },
-    { name: 'G9', type: 'SUV', ready: true, photos: 'g9', side: 'side-g9', versions: [
-      { name: 'Performance', price: 74300, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'] }
-    ] },
     { name: 'G6', type: 'SUV', ready: true, photos: 'g6', side: 'side-g6', versions: [
       { name: 'Standard', price: 49500, range: 435, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Midnight Black'] },
       { name: 'Long Range', price: 53900, range: 570, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Fiery Orange'] },
       { name: 'Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'] }
+    ] },
+    { name: 'G9', type: 'SUV', ready: true, photos: 'g9', side: 'side-g9', versions: [
+      { name: 'Performance', price: 74300, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'] }
     ] },
 
     // Sedan
