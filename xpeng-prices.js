@@ -4,7 +4,7 @@
 //   plug      ຫົວສາກ                 erev      true ຖ້າເປັນ Extended Range (ມີເຄື່ອງປັ່ນໄຟ)
 //   photos    ໃສ່ໃນລຸ້ນຍ່ອຍ ຖ້າລໍ້ຂອງ Spec ນັ້ນຕ່າງຈາກລຸ້ນຍ່ອຍອື່ນ (ໃຊ້ຮູບຄົນລະຊຸດ)
 //   wheels    ຂະໜາດລໍ້ (ນິ້ວ), ໃສ່ເມື່ອຢາກໃຫ້ສະແດງ
-//   extraColors   ສີທີ່ຕ້ອງຈ່າຍເພີ່ມ: ຊື່ ແລະ ລາຄາເພີ່ມ
+//   extraColors   ສີທີ່ຕ້ອງຈ່າຍເພີ່ມ: ຊື່, ລາຄາເພີ່ມ ແລະ note (ຄຳອະທິບາຍ, ບໍ່ໃສ່ກໍໄດ້)
 //   wheelOptions  ລໍ້ໃຫ້ເລືອກ: ຊື່, ລາຄາເພີ່ມ (0 = ລວມແລ້ວ) ແລະ ຊຸດຮູບ. ອັນທຳອິດແມ່ນອັນທີ່ມາກັບລົດ
 //   addOns        ອຸປະກອນເສີມທີ່ເລືອກເພີ່ມໄດ້: ຊື່ ແລະ ລາຄາ
 //   includes      ອຸປະກອນທີ່ລວມໃນລາຄາ
@@ -31,7 +31,12 @@ window.XPENG_PRICES = {
       title: 'ພ້ອມສົ່ງ', titleEn: 'Ready for delivery',
       models: [
         { name: 'MONA M03', type: 'Sedan', photos: 'm03', versions: [
-          { name: 'Long Range Plus', price: 29800, range: 540, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black', 'Stellar Purple', 'Star Beige', 'Yingluo Pink', 'Avocado Green'] }
+          { name: 'Long Range Plus', price: 29800, range: 540, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black', 'Star Beige'],
+            extraColors: [
+              { name: 'Avocado Green', price: 1000 },
+              { name: 'Stellar Purple', price: 1000 },
+              { name: 'Yingluo Pink', note: 'ພ້ອມລໍ້ສີບົວ', price: 2000 }
+            ] }
         ] },
         { name: 'G6', type: 'SUV', photos: 'g6', versions: [
           { name: 'Standard', price: 49500, range: 435, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Midnight Black'] },
