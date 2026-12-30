@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ລາຄາລົດ Mercedes-Benz Laos</title>
+<meta name="description" content="ລາຄາ ແລະ ສະເປັກລົດ Mercedes-Benz ໃນລາວ">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600\&family=Noto+Sans+Lao:wght@400;600\&family=Noto+Serif+Display:wdth,wght@75,400\\&display=swap" rel="stylesheet">
+<script src="lang.js"></script>
+<style>
+:root { --bg:#000; --panel:#121314; --line:#2c2e30; --soft:#b4b8bb; --blue:#0078d6; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { scroll-behavior:smooth; scroll-padding-top:122px; }
+body { margin:0; background:var(--bg); color:#fff; font:17px/1.6 'Figtree','Noto Sans Lao',sans-serif; }
+.serif { font-family:'Noto Serif Display','Noto Sans Lao',serif; font-stretch:80%; font-weight:400; }
+header { position:sticky; top:0; z-index:5; background:#000; border-bottom:1px solid var(--line); }
+.bar { max-width:1320px; margin:0 auto; padding:0 24px; min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.bar img { display:block; height:21px; }
+#types { display:flex; gap:4px; max-width:1320px; margin:0 auto; padding:0 12px; overflow-x:auto; scrollbar-width:none; }
+#types::-webkit-scrollbar { display:none; }
+#types button { padding:12px; border:0; border-bottom:2px solid transparent; background:none; color:var(--soft); font:inherit; white-space:nowrap; cursor:pointer; }
+#types button:hover { color:#fff; }
+#types button[aria-pressed=true] { border-color:#fff; color:#fff; }
+main { max-width:1320px; margin:0 auto; padding:44px 24px 80px; }
+h1 { margin:0; font-size:clamp(2.3rem,5vw,3.8rem); line-height:1.3; }
+.lead { margin:6px 0 36px; color:var(--soft); }
+.car { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); background:var(--panel); }
+.car + .car { margin-top:28px; }
+.car > img { display:block; width:100%; height:100%; min-height:100%; aspect-ratio:16/9; object-fit:cover; }
+.say { display:flex; flex-direction:column; padding:34px 36px; }
+.tags { display:flex; flex-wrap:wrap; gap:6px 18px; color:var(--soft); font-size:.95rem; }
+.tags b { display:flex; align-items:center; gap:8px; color:#fff; font-weight:600; }
+.tags b::before { content:''; width:8px; height:8px; border-radius:50%; background:#35b16a; }
+.tags b.order::before { background:#0c8bf0; }
+.car h2 { margin:10px 0 0; }
+.car h2 img { display:block; height:62px; max-width:100%; object-fit:contain; object-position:left; }
+.brand { margin:12px 0 -8px; color:var(--soft); font-size:1.25rem; line-height:1.4; }
+.price { margin:8px 0 0; font-size:2.3rem; line-height:1.25; font-variant-numeric:tabular-nums; }
+.price s { margin-left:10px; color:var(--soft); font-size:1.25rem; }
+.deal { margin:4px 0 0; color:var(--soft); }
+.deal b { color:#ff6b6b; font-weight:600; }
+.facts { display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; gap:12px; margin:24px 0 0; padding:18px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.facts div { display:flex; flex-direction:column-reverse; }
+.facts dt { color:var(--soft); font-size:.9rem; line-height:1.4; }
+.facts dd { margin:0; font-size:1.45rem; line-height:1.3; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.facts dd small { font:.95rem 'Figtree',sans-serif; }
+details { border-bottom:1px solid var(--line); }
+summary { display:flex; justify-content:space-between; align-items:center; min-height:52px; cursor:pointer; list-style:none; }
+summary::-webkit-details-marker { display:none; }
+summary svg { transition:transform .2s; }
+details[open] summary svg { transform:rotate(180deg); }
+details dl { margin:0; padding:0 0 14px; }
+details dl div { display:flex; justify-content:space-between; gap:16px; padding:4px 0; }
+details dt { color:var(--soft); }
+details dd { margin:0; text-align:right; }
+svg { flex:none; width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.go { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:auto; padding-top:24px; }
+.btn { display:flex; align-items:center; justify-content:center; gap:9px; min-height:54px; padding:8px 12px; border:1px solid #fff; border-radius:3px; color:#fff; font-weight:600; line-height:1.4; text-align:center; text-decoration:none; transition:background .2s,color .2s,border-color .2s; }
+.btn:hover { background:#fff; color:#000; }
+.btn.main { border-color:var(--blue); background:var(--blue); }
+.btn.main:hover { border-color:#fff; background:#fff; }
+.info { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:36px 60px; margin-top:64px; }
+.info h2 { margin:0 0 8px; font-size:1.7rem; line-height:1.4; }
+.info ul { margin:0 0 18px; padding-left:20px; }
+.info p { margin:0; color:var(--soft); }
+.info .btn { max-width:340px; }
+footer { background:#fff; color:#000; }
+.end { max-width:1320px; margin:0 auto; padding:64px 24px calc(36px + env(safe-area-inset-bottom)); }
+.end h2 { margin:0; font-size:clamp(2.1rem,4.4vw,3.2rem); line-height:1.3; }
+.end .btn { border-color:#000; color:#000; }
+.end .btn:hover { background:#000; color:#fff; }
+.end .btn.main { border-color:var(--blue); color:#fff; }
+.calls { display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 48px; }
+.calls .btn { min-width:210px; }
+.links { display:flex; flex-wrap:wrap; gap:4px 26px; padding-top:18px; border-top:1px solid #d5d7d9; }
+.links a { padding:8px 0; color:#000; text-underline-offset:4px; }
+:focus-visible { outline:3px solid #4aa8ff; outline-offset:2px; }
+@media (max-width:900px) {
+  .bar { padding:0 20px; min-height:60px; } #types { padding:0 10px; gap:0; } #types button { padding:12px 10px; }
+  main { padding:30px 0 56px; } h1, .lead { margin-left:20px; margin-right:20px; } .lead { margin-bottom:24px; }
+  .car { display:block; } .say { padding:22px 20px 26px; } .car > img { height:auto; min-height:0; }
+  .car h2 img { height:52px; } .info { margin:52px 20px 0; } .calls .btn { flex:1 1 100%; } .end { padding-left:20px; padding-right:20px; }
+}
+@media (max-width:374px) { .bar img { height:17px; } .btn { padding:8px 6px; gap:6px; font-size:.95rem; } .facts dd { font-size:1.25rem; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><a href="#top"><img src="mercedes-name.svg" alt="Mercedes-Benz"></a><button data-lang-switch></button></div><div id="types"></div></header>
+<main>
+  <h1 class="serif"><span data-l="lo">ລາຄາລົດ</span><span data-l="en" lang="en">Our cars and prices</span></h1>
+  <p class="lead" id="lead"></p>
+  <div id="list"></div>
+  <div class="info">
+    <section><h2 class="serif"><span data-l="lo">ຜ່ອນຊຳລະ</span><span data-l="en" lang="en">Financing</span></h2><ul id="finance"></ul>
+      <a class="btn" data-calc><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span data-l="lo">ຄິດໄລ່ຄ່າງວດ</span><span data-l="en" lang="en">Monthly payment</span></a></section>
+    <section><h2 class="serif"><span data-l="lo">ໝາຍເຫດ</span><span data-l="en" lang="en">Notes</span></h2><p><span data-l="lo">ຮູບໃຊ້ເພື່ອອ້າງອີງ. ສີ ແລະ ອຸປະກອນຂອງລົດຕົວຈິງ ກະລຸນາສອບຖາມທີມຂາຍ.</span><span data-l="en" lang="en">Photos are for reference. Please ask our sales team about the colour and equipment of the car itself.</span></p></section>
+  </div>
+</main>
+<footer><div class="end">
+  <h2 class="serif"><span data-l="lo">ນັດເບິ່ງລົດ ຫຼື ທົດລອງຂັບ</span><span data-l="en" lang="en">See it, or take a test drive</span></h2>
+  <div class="calls"><a class="btn main" id="chat" target="_blank" rel="noopener"><span data-l="lo">ແຊັດທາງ WhatsApp</span><span data-l="en" lang="en">Chat on WhatsApp</span></a><a class="btn" id="call"></a></div>
+  <div class="links"><a href="https://www.facebook.com/MercedesBenzLaos" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/mercedesbenzlaos" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@mercedesbenz.laos" target="_blank" rel="noopener">TikTok</a></div>
+</div></footer>
+<script src="mercedes-prices.js"></script>
+<script>
+  const data = window.BENZ_PRICES, $ = id => document.getElementById(id);
+  const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
+  const usd = n => '$' + n.toLocaleString('en-US');
+  const chat = text => `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(text)}`;
+  const calc = m => `mercedes-installment.html?${new URLSearchParams({ lang: t('lo', 'en'), ...(m ? { model: m.id } : {}) })}`;
+  const icon = { calc: document.querySelector('[data-calc] svg').outerHTML,
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>' };
+  const label = { engine: ['ເຄື່ອງຈັກ', 'Engine'], gearbox: ['ເກຍ', 'Transmission'], use: ['ອັດຕາກິນນ້ຳມັນ', 'Consumption'], fuel: ['ນ້ຳມັນ', 'Fuel'], ev: ['ແລ່ນດ້ວຍໄຟຟ້າ', 'Electric range'], top: ['ໄວສຸດ', 'Top speed'], motors: ['ຈຳນວນມໍເຕີໄຟຟ້າ', 'Electric motors'] };
+  const full = m => `${m.brand || 'Mercedes-Benz'} ${m.name}`;
+  let type = '';
+
+  function car(m) {
+    const facts = [...(m.range ? [[m.range, 'km', t('ໄລຍະທາງ WLTP', 'WLTP range')]] : []), [m.hp, 'hp', t('ແຮງມ້າ', 'Power')], [m.accel, 's', '0-100 km/h'], ...(m.range ? [] : [[m.top, 'km/h', t('ໄວສຸດ', 'Top speed')]])];
+    const ask = t(`ສະບາຍດີ, ສົນໃຈ ${full(m)} ລາຄາ ${usd(m.price)}`, `Hello, I am interested in the ${full(m)}, price ${usd(m.price)}`);
+    return `<article class="car" id="${m.id}"><img src="benz/${m.id}.jpg" alt="${full(m)}" width="1920" height="1080" loading="lazy">
+      <div class="say"><div class="tags"><b class="${m.status}">${m.status === 'ready' ? t('ພ້ອມສົ່ງ', 'In stock') : t('ເປີດຈອງ', 'Order now')}</b>${m.year ? `<span>${t('ປີ', 'Model year')} ${m.year}</span>` : ''}</div>
+      ${m.brand ? `<p class="brand serif">${m.brand}</p>` : ''}<h2><img src="benz/name-${m.id}.svg" alt="${m.name}"></h2>
+      <p class="price serif">${usd(m.price)}${m.oldPrice ? `<s>${usd(m.oldPrice)}</s>` : ''}</p>
+      ${m.oldPrice ? `<p class="deal"><b>${m.deal}</b> ${t('ຫຼຸດ', 'save')} ${usd(m.oldPrice - m.price)}, ${t('ຈົນກວ່າລົດຈະໝົດ', 'while stock lasts')}</p>` : ''}
+      ${m.color ? `<p class="deal">${t(...m.color)}</p>` : ''}
+      <dl class="facts">${facts.map(([v, u, n]) => `<div><dt>${n}</dt><dd class="serif">${v} <small>${u}</small></dd></div>`).join('')}</dl>
+      <details><summary>${t('ລາຍລະອຽດເພີ່ມ', 'More details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><dl>${m.details.map(([k, v]) => `<div><dt>${t(...label[k])}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
+      <div class="go"><a class="btn" href="${calc(m)}">${icon.calc}${t('ຄິດໄລ່ຄ່າງວດ', 'Payments')}</a><a class="btn main" href="${chat(ask)}" target="_blank" rel="noopener">${icon.chat}${t('ສອບຖາມ', 'Ask us')}</a></div></div></article>`;
+  }
+
+  function paint() {
+    const types = ['SUV', 'Sedan', 'Electric', 'AMG', 'MPV'].filter(x => data.models.some(m => m.type === x)), named = { Electric: t('ໄຟຟ້າ', 'Electric') };
+    $('types').hidden = types.length < 2;
+    $('types').innerHTML = ['', ...types].map(x => `<button type="button" aria-pressed="${x === type}" data-type="${x}">${named[x] || x || t('ທັງໝົດ', 'All')}</button>`).join('');
+    $('list').innerHTML = data.models.filter(m => !type || m.type === type).map(car).join('');
+    $('lead').textContent = t(`ລາຄາເປັນ USD, ອັບເດດ ${data.updated}`, `Prices in USD, updated ${data.updated}`);
+    const { downs, months, rates } = data.credit, long = Math.max(...months), all = Object.values(rates).flat();
+    $('finance').innerHTML = [t(`ຈ່າຍກ່ອນເລີ່ມຕົ້ນ ${Math.min(...downs)}%`, `Down payment from ${Math.min(...downs)}%`), t(`ຜ່ອນໄດ້ສູງສຸດ ${long / 12} ປີ (${long} ເດືອນ)`, `Up to ${long / 12} years (${long} months)`),
+      t(`ດອກເບ້ຍຄົງທີ່ ${Math.min(...all)}% ຫາ ${Math.max(...all)}% ຕໍ່ເດືອນ, ຕາມເງິນດາວ ແລະ ໄລຍະຜ່ອນ`, `Flat interest of ${Math.min(...all)}% to ${Math.max(...all)}% per month, depending on down payment and term`)].map(x => `<li>${x}</li>`).join('');
+    document.querySelector('[data-calc]').href = calc();
+    $('chat').href = chat(t('ສະບາຍດີ, ຂໍສອບຖາມລົດ Mercedes-Benz', 'Hello, I would like to ask about Mercedes-Benz cars'));
+    $('call').href = 'tel:+856' + data.phone.replace(/\D/g, '').replace(/^0/, '');
+    $('call').textContent = `${t('ໂທ', 'Call')} ${data.phone}`;
+    document.title = t('ລາຄາລົດ Mercedes-Benz Laos', 'Mercedes-Benz Laos prices');
+  }
+  $('types').onclick = e => { const b = e.target.closest('button'); if (b) { type = b.dataset.type; paint(); document.querySelector('main').scrollIntoView(); } };
+  paint();
+  // The cars are drawn by script, so jump to the one in the address (#g63) once they exist.
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  document.addEventListener('langchange', paint);
+</script>
+</body>
+</html>
