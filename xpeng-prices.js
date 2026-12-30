@@ -2,6 +2,7 @@
 //   price     ລາຄາຂາຍ (USD)          oldPrice  ລາຄາກ່ອນຫຼຸດ (ໃສ່ສະເພາະລຸ້ນທີ່ມີ Flash Sale)
 //   range     ໄລຍະທາງ (km)           test      ມາດຕະຖານ WLTP ຫຼື CLTC
 //   plug      ຫົວສາກ                 erev      true ຖ້າເປັນ Extended Range (ມີເຄື່ອງປັ່ນໄຟ)
+//   photos    ໃສ່ໃນລຸ້ນຍ່ອຍ ຖ້າລໍ້ຂອງ Spec ນັ້ນຕ່າງຈາກລຸ້ນຍ່ອຍອື່ນ (ໃຊ້ຮູບຄົນລະຊຸດ)
 //   banner    ຮູບໃຫຍ່ຂ້າງເທິງໜ້າ. ໃສ່ໃຫ້ລຸ້ນໃດ ລຸ້ນນັ້ນຈະຂຶ້ນປ້າຍ "ມາໃໝ່". ລຶບອອກເມື່ອບໍ່ໃໝ່ແລ້ວ
 //   colors    ຊື່ໄຟລ໌ໃນ cars/<photos>-<ສີ>.jpg. ປ່ອຍ [] ຖ້າຍັງບໍ່ຢືນຢັນສີ
 window.XPENG_PRICES = {
@@ -41,9 +42,9 @@ window.XPENG_PRICES = {
       title: 'ມາໃໝ່ 12/2026', titleEn: 'New arrival',
       models: [
         { name: 'L03', photos: 'l03', banner: 'cars/new-l03.jpg', versions: [
-          { name: 'Standard Range', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
-          { name: 'REEV Long Range', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
-          { name: 'Long Range Ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'] }
+          { name: 'Standard Range', photos: 'l03-aero', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
+          { name: 'REEV Long Range', photos: 'l03-aero', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
+          { name: 'Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'] }
         ] },
         { name: 'GX', photos: 'gx', banner: 'cars/new-gx.jpg', versions: [
           { name: 'Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'] },
