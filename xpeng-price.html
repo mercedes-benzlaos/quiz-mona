@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ລາຄາລົດ XPENG Laos</title>
+<meta name="description" content="ລາຄາ, ໄລຍະທາງ ແລະ ສີຂອງລົດໄຟຟ້າ XPENG ທຸກລຸ້ນໃນລາວ">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="XPENG-Logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0e0e0c; --muted:#5c5c56; --line:#e2e2dc; --bg:#f5f6f1; --green:#4f6d17; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:76px; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 'Figtree','Noto Sans Lao',sans-serif; }
+header { background:#fff; }
+.bar, main, footer > div { max-width:1080px; margin:0 auto; padding-left:20px; padding-right:20px; }
+.bar { padding-top:14px; padding-bottom:14px; }
+.bar img { display:block; height:20px; }
+nav { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
+nav div { max-width:1080px; margin:0 auto; padding:8px 20px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
+nav a { flex:none; padding:7px 14px; border:1px solid var(--line); border-radius:3px; color:var(--ink); text-decoration:none; font-size:.95rem; }
+nav a:hover { border-color:var(--ink); }
+main { padding-top:32px; padding-bottom:48px; }
+h1 { margin:0; font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.35; font-weight:600; }
+.lead { margin:4px 0 0; color:var(--muted); }
+h2 { margin:40px 0 14px; font-size:1.35rem; line-height:1.4; font-weight:600; }
+h2 small { font-size:1rem; font-weight:400; color:var(--muted); margin-left:8px; }
+.models { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr)); gap:16px; align-items:start; }
+.model { background:#fff; border:1px solid var(--line); border-radius:4px; padding:18px; }
+.model h3 { margin:0; font-size:1.5rem; line-height:1.3; font-weight:600; }
+.photo { display:block; width:100%; height:auto; aspect-ratio:2/1; object-fit:contain; }
+.colors { display:flex; align-items:center; gap:4px; margin:0 0 12px -8px; min-height:44px; flex-wrap:wrap; }
+.colors button { width:44px; height:44px; padding:8px; border:0; background:none; cursor:pointer; }
+.colors button::before { content:""; display:block; width:28px; height:28px; border-radius:50%; background:var(--c); border:1px solid rgba(0,0,0,.25); }
+.colors button[aria-pressed=true]::before { outline:2px solid var(--ink); outline-offset:2px; }
+.colors span { margin-left:8px; color:var(--muted); font-size:.95rem; }
+.version { display:grid; grid-template-columns:1fr auto; gap:0 12px; width:100%; margin:0; padding:12px 14px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; text-align:left; }
+.version + .version { margin-top:8px; }
+button.version { cursor:pointer; }
+button.version:hover { border-color:#9a9a92; }
+button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.version b { font-weight:600; }
+.version .price { font-size:1.2rem; font-weight:600; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+.version .spec { grid-column:1/-1; color:var(--muted); font-size:.95rem; }
+.sale { grid-column:1/-1; color:#b3261e; font-weight:600; font-size:.95rem; }
+.sale s { color:var(--muted); font-weight:400; }
+.ask { display:inline-block; margin-top:14px; padding:8px 0; color:var(--green); font-weight:600; text-underline-offset:4px; }
+.info { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:8px 40px; margin-top:44px; padding-top:24px; border-top:1px solid var(--line); }
+.info h2 { margin:0 0 6px; font-size:1.15rem; }
+.info ul { margin:0; padding-left:20px; }
+.info p { margin:0 0 8px; color:var(--muted); font-size:.95rem; }
+footer { background:var(--ink); color:#fff; }
+footer > div { padding-top:22px; padding-bottom:22px; display:flex; flex-wrap:wrap; gap:4px 28px; }
+footer a { color:#fff; padding:8px 0; text-underline-offset:4px; }
+:focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<header><div class="bar"><img src="xpeng-logo-black.svg" alt="XPENG"></div></header>
+<nav aria-label="ລຸ້ນລົດ"><div id="jump"></div></nav>
+<main>
+  <h1>ລາຄາລົດ XPENG</h1>
+  <p class="lead" id="lead"></p>
+  <div id="list"></div>
+  <div class="info">
+    <section><h2>ຜ່ອນຊຳລະ</h2><ul id="finance"></ul><p>ສອບຖາມເງື່ອນໄຂກັບພະນັກງານຂາຍ.</p></section>
+    <section><h2>ໝາຍເຫດ</h2><p>ໄລຍະທາງແມ່ນຄ່າສູງສຸດຕໍ່ການສາກເຕັມຕາມມາດຕະຖານ WLTP ຫຼື CLTC. ຕົວຈິງຂຶ້ນກັບການຂັບຂີ່ ແລະ ສະພາບອາກາດ.</p><p>EREV ແລະ REEV ມີເຄື່ອງປັ່ນໄຟໃນລົດ, ໄລຍະທາງລວມທັງໄຟຟ້າ ແລະ ນ້ຳມັນ.</p></section>
+  </div>
+</main>
+<footer><div>
+  <a id="wa" target="_blank" rel="noopener">WhatsApp 020 5997 7422</a>
+  <a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" rel="noopener">Facebook XPENG Laos</a>
+</div></footer>
+<script src="xpeng-prices.js"></script>
+<script>
+  const data = window.XPENG_PRICES;
+  const swatch = {
+    'Nebula White': '#eceef0', 'Arctic White': '#f1f2f3', 'Mount Everest White': '#f1f2f3',
+    'Midnight Black': '#17191c', 'Jet Black': '#101113', 'Polar Black': '#17191c', 'Black Edition': '#101113',
+    'Stellar Purple': '#8d7a92', 'Phantom Purple': '#54466b', 'Star Beige': '#c4aa9c', 'Yingluo Pink': '#c17f96',
+    'Avocado Green': '#b3c069', 'Fiery Orange': '#e0592a', 'Star Knight Red': '#c4141f', 'Matte Gray': '#54575c',
+    'Rock Gray': '#a39a97', 'Fjord Gray': '#4a4e59', 'Danxiahong': '#5b3c48'
+  };
+  const usd = n => '$' + n.toLocaleString('en-US');
+  const slug = s => s.toLowerCase().replace(/ /g, '-');
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const chat = text => `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(text)}`;
+
+  function card(model) {
+    const many = model.versions.length > 1;
+    const firstWithPhoto = model.versions.find(v => v.colors.length) || model.versions[0];
+    const photo = el('img', { className: 'photo', loading: 'lazy', width: 760, height: 380 });
+    const colors = el('div', { className: 'colors' });
+    const ask = el('a', { className: 'ask', target: '_blank', rel: 'noopener' }, 'ສອບຖາມລຸ້ນນີ້ທາງ WhatsApp');
+    let color;
+
+    function paint(version) {
+      const full = [model.name, version.name].filter(Boolean).join(' ');
+      ask.href = chat(`ສະບາຍດີ, ສົນໃຈ XPENG ${full} ລາຄາ ${usd(version.price)}`);
+      // A version without confirmed colours borrows the model's photo and says so.
+      const known = version.colors.length > 0;
+      const list = known ? version.colors : firstWithPhoto.colors;
+      if (!list.includes(color)) color = list[0];
+      photo.src = `cars/${model.photos}-${slug(color)}.jpg`;
+      photo.alt = known ? `XPENG ${full} ສີ ${color}` : `XPENG ${model.name}`;
+      colors.replaceChildren();
+      if (!known) return colors.append(el('span', {}, 'ສອບຖາມສີທີ່ມີກັບພະນັກງານ'));
+      list.forEach(c => {
+        const b = el('button', { type: 'button', title: c, onclick: () => { color = c; paint(version); } });
+        b.setAttribute('aria-label', c);
+        b.setAttribute('aria-pressed', c === color);
+        b.style.setProperty('--c', swatch[c] || '#999');
+        colors.append(b);
+      });
+      colors.append(el('span', {}, color));
+    }
+
+    const rows = model.versions.map(v => {
+      const row = el(many ? 'button' : 'div', { className: 'version' },
+        el('b', {}, v.name || model.name), el('span', { className: 'price' }, usd(v.price)));
+      if (v.oldPrice) row.append(el('span', { className: 'sale' }, 'Flash Sale ', el('s', {}, usd(v.oldPrice)), ` ຫຼຸດ ${usd(v.oldPrice - v.price)}`));
+      row.append(el('span', { className: 'spec' }, `${v.range.toLocaleString('en-US')} km (${v.test}), ຫົວສາກ ${v.plug}${v.erev ? ', EREV' : ''}`));
+      if (many) { row.type = 'button'; row.onclick = () => choose(v); }
+      return row;
+    });
+    function choose(v) {
+      if (many) rows.forEach((r, i) => r.setAttribute('aria-pressed', model.versions[i] === v));
+      paint(v);
+    }
+    choose(firstWithPhoto);
+    return el('article', { className: 'model', id: model.photos }, el('h3', {}, model.name), photo, colors, ...rows, ask);
+  }
+
+  document.getElementById('lead').textContent = `ລາຄາເປັນ USD, ອັບເດດ ${data.updated}`;
+  document.getElementById('wa').href = chat('ສະບາຍດີ, ຂໍສອບຖາມລົດ XPENG');
+  data.finance.forEach(t => document.getElementById('finance').append(el('li', {}, t)));
+  data.sections.forEach(s => {
+    document.getElementById('list').append(el('section', {}, el('h2', {}, s.title, el('small', {}, s.titleEn)), el('div', { className: 'models' }, ...s.models.map(card))));
+    s.models.forEach(m => document.getElementById('jump').append(el('a', { href: '#' + m.photos }, m.name)));
+  });
+</script>
+</body>
+</html>
