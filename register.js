@@ -88,7 +88,7 @@
     submit.disabled = true;
     submit.innerHTML = L('ກຳລັງບັນທຶກ...', 'Saving...');
     try {
-      const out = await send({ action: 'register', brand, quiz, name, phone, event, model: f.model.value, consent: true, contact: f.contact.checked });
+      const out = await send({ action: 'register', source: 'web', brand, quiz, name, phone, event, model: f.model.value, consent: true, contact: f.contact.checked });
       playerId = out.id;
       form.reset();
       dialog.close();

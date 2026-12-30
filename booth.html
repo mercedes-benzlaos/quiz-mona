@@ -165,7 +165,7 @@ button:disabled { opacity:.6; cursor:wait; }
     button.innerHTML = L('ກຳລັງບັນທຶກ...', 'Saving...');
     try {
       const { brand, quiz } = game.dataset;
-      const { id } = await Registration.send({ action: 'register', brand, quiz, name, phone, event, model: '', consent: true, contact: f.contact.checked });
+      const { id } = await Registration.send({ action: 'register', source: 'booth', brand, quiz, name, phone, event, model: '', consent: true, contact: f.contact.checked });
       sessionStorage.setItem('booth_player', JSON.stringify({ id, brand, quizPage: game.value }));
       follow();
     } catch {
