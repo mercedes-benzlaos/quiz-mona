@@ -12,8 +12,7 @@
   const models = mercedes
     ? ['ລົດນ້ຳມັນ', 'ລົດໄຟຟ້າ', 'ຍັງບໍ່ແນ່ໃຈ']
     : ['MONA M03', 'L03', 'G6', 'G9', 'P7', 'X9', 'GX', 'ຍັງບໍ່ແນ່ໃຈ'];
-  let playerId = null; // kept in memory only, so a shared tablet never shows the last player
-  let resultSaved = Promise.resolve();
+  let playerId = null; // kept in memory only, so the next person on a shared phone never sees it
 
   const style = document.createElement('style');
   style.textContent = `
@@ -94,71 +93,17 @@
 
   const showQuizResults = window.showResults;
   window.showResults = () => {
-    resultSaved = saveResult({ action: 'result', brand, id: playerId, score });
+    saveResult({ action: 'result', brand, id: playerId, score });
     showQuizResults();
-    if (booth) booth.showNext(score === quizData.length);
   };
 
-  // Booth mode: opened by booth.html after it has registered the player.
-  // No device lock, and the page goes back to booth.html for the next person.
-  const booth = new URLSearchParams(location.search).has('booth') ? startBooth() : null;
-
-  function startBooth() {
-    const home = 'booth.html' + (sessionStorage.getItem('booth_brand') ? '?brand=' + sessionStorage.getItem('booth_brand') : '');
-    const player = JSON.parse(sessionStorage.getItem('booth_player') || 'null');
+  // booth.html has already registered this player, so go straight to the first question.
+  const player = JSON.parse(sessionStorage.getItem('booth_player') || 'null');
+  if (player && player.brand === brand) {
     sessionStorage.removeItem('booth_player');
-    if (!player || player.brand !== brand) { location.replace(home); return null; }
     playerId = player.id;
-    ['xpeng_quiz_won_time', 'mercedes_quiz_lock_time', 'mercedes_quiz_attempts'].forEach(key => localStorage.removeItem(key));
-    window.addEventListener('load', () => startQuiz());
-
-    const bar = document.createElement('div');
-    bar.className = 'booth-bar';
-    bar.hidden = true;
-    bar.innerHTML = '<span></span><button type="button"></button>';
-    document.body.append(bar);
-    style.textContent += `
-      .booth-bar { position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 20px; background:#fff; color:#0e0e0c; font:700 1.1rem/1.5 'Noto Sans Lao','Segoe UI',sans-serif; }
-      .booth-bar[hidden] { display:none; }
-      .booth-bar span { overflow-wrap:anywhere; }
-      .booth-bar button { flex:none; padding:14px 24px; border:0; border-radius:4px; background:${accent}; color:${accentText}; font:inherit; cursor:pointer; }
-      .booth-on .quiz-card { max-height:calc(100vh - 130px); overflow-y:auto; box-sizing:border-box; margin-bottom:70px; }`;
-    const [label, next] = bar.children;
-
-    let timer;
-    async function leave() {
-      clearInterval(timer);
-      next.disabled = true;
-      next.textContent = 'ກຳລັງບັນທຶກ...';
-      await Promise.race([resultSaved, new Promise(r => setTimeout(r, 6000))]);
-      location.replace(home);
-    }
-    next.onclick = leave;
-
-    // Leaves after the given seconds; the button counts down once the result is showing.
-    function countdown(seconds) {
-      clearInterval(timer);
-      const draw = () => { next.textContent = `ຄົນຕໍ່ໄປ (${seconds})`; };
-      draw();
-      timer = setInterval(() => { seconds--; draw(); if (seconds <= 0) leave(); }, 1000);
-    }
-    const playing = () => { bar.hidden = true; document.body.classList.remove('booth-on'); countdown(90); };
-    document.addEventListener('pointerdown', () => { if (bar.hidden) countdown(90); });
-    ['resetQuiz', 'restartQuiz'].forEach(name => {
-      const original = window[name];
-      if (original) window[name] = () => { playing(); original(); };
+    window.addEventListener('load', () => {
+      if (!document.getElementById('home-step').classList.contains('hidden')) startQuiz();
     });
-    playing();
-
-    return {
-      showNext(won) {
-        setTimeout(() => {
-          label.textContent = won ? `${player.name}: ຄະແນນເຕັມ, ໃຫ້ພະນັກງານກວດ` : player.name;
-          bar.hidden = false;
-          document.body.classList.add('booth-on');
-          countdown(won ? 60 : 30);
-        }, 600);
-      }
-    };
   }
 })();

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ລົງທະບຽນຫຼິ້ນເກມຢູ່ບູດ</title>
+<title>ລົງທະບຽນຮ່ວມກິດຈະກຳ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
@@ -36,6 +36,11 @@ legend { padding:0; margin-bottom:8px; }
 .error { margin:0 0 12px; color:#b3261e; font-weight:600; }
 .error:empty { display:none; }
 button { width:100%; padding:16px; border:0; border-radius:4px; background:#0e0e0c; color:#fff; font:inherit; font-size:1.25rem; font-weight:600; cursor:pointer; }
+section { width:100%; max-width:520px; margin:0 auto; padding:40px 20px; align-self:center; }
+section p { margin:16px 0 24px; }
+.note { font-size:.95rem; color:#5c5c56; }
+.fb { display:block; margin-bottom:12px; padding:15px; border-radius:4px; background:#1467d8; color:#fff; text-align:center; text-decoration:none; font-size:1.15rem; font-weight:600; }
+[hidden] { display:none !important; }
 button:disabled { opacity:.6; cursor:wait; }
 :focus-visible { outline:3px solid #4b8bd8; outline-offset:2px; }
 @media (max-width:820px) and (orientation:portrait), (max-width:700px) { form { grid-template-columns:1fr; align-content:start; } header { padding:14px 20px; } form { padding-left:20px; padding-right:20px; } }
@@ -64,26 +69,58 @@ button:disabled { opacity:.6; cursor:wait; }
     <label class="check"><input type="checkbox" name="consent"><span>ຂ້ອຍຍິນຍອມໃຫ້ <span id="company"></span> ເກັບຊື່, ເບີໂທ ແລະ ຄະແນນ ເພື່ອຈັດກິດຈະກຳ ແລະ ມອບລາງວັນ (ຈຳເປັນ)</span></label>
     <label class="check"><input type="checkbox" name="contact"><span>ໃຫ້ຕິດຕໍ່ກັບເລື່ອງລົດ ແລະ ໂປຣໂມຊັນໄດ້ (ບໍ່ບັງຄັບ)</span></label>
     <p class="error" role="alert"></p>
-    <button type="submit">ເລີ່ມຫຼິ້ນ / Start</button>
+    <button type="submit">ລົງທະບຽນ / Register</button>
   </div>
 </form>
+<section id="follow" hidden>
+  <h1>ລົງທະບຽນແລ້ວ<small>You are registered</small></h1>
+  <p>ຢາກຮູ້ຂ່າວ ແລະ ໂປຣໂມຊັນໃໝ່? ເຊີນກົດ Like ເພຈ <b class="page"></b><br><span class="note">ບໍ່ບັງຄັບ ແລະ ບໍ່ມີຜົນຕໍ່ລາງວັນ / Optional, does not affect your prize</span></p>
+  <a class="fb" target="_blank" rel="noopener">ເປີດເພຈ Facebook</a>
+  <button type="button" id="play">ເລີ່ມຫຼິ້ນ / Start the quiz</button>
+</section>
+<section id="played" hidden>
+  <h1>ທ່ານໄດ້ຮ່ວມກິດຈະກຳແລ້ວ<small>You have already played</small></h1>
+  <p>ຖ້າຍັງບໍ່ໄດ້ຮັບລາງວັນ, ກະລຸນາແຈ້ງພະນັກງານຢູ່ບູດ.</p>
+  <a class="fb" target="_blank" rel="noopener">ເປີດເພຈ Facebook</a>
+</section>
 <script src="register-config.js"></script>
 <script src="register-core.js"></script>
 <script>
-  // booth.html shows both brands. booth.html?brand=xpeng or ?brand=mercedes shows one.
+  // QR codes open booth.html?brand=xpeng or ?brand=mercedes. Without a brand it shows both.
   const form = document.querySelector('form');
   const error = document.querySelector('.error');
-  const button = document.querySelector('button');
+  const button = form.querySelector('button');
   const company = document.getElementById('company');
   const names = { xpeng: 'XPENG Laos', mercedes: 'Mercedes-Benz Laos' };
   const only = new URLSearchParams(location.search).get('brand');
   const brands = names[only] ? [only] : Object.keys(names);
 
-  if (brands.length === 1) sessionStorage.setItem('booth_brand', only);
-  else sessionStorage.removeItem('booth_brand');
-  sessionStorage.removeItem('booth_player');
   document.querySelectorAll('[data-for]').forEach(el => { if (!brands.includes(el.dataset.for)) el.remove(); });
   form.querySelectorAll('[name=game]').forEach(el => { if (!brands.includes(el.dataset.brand)) el.closest('.car').remove(); });
+
+  const pages = {
+    xpeng: { name: 'XPENG Laos', url: 'https://www.facebook.com/profile.php?id=61556746001180', lock: 'xpeng_quiz_won_time' },
+    mercedes: { name: 'Mercedes-Benz Laos', url: 'https://www.facebook.com/MercedesBenzLaos', lock: 'mercedes_quiz_lock_time' }
+  };
+
+  function show(id, brand) {
+    form.hidden = true;
+    const section = document.getElementById(id);
+    section.hidden = false;
+    section.querySelector('.fb').href = pages[brand].url;
+    const page = section.querySelector('.page');
+    if (page) page.textContent = pages[brand].name;
+    scrollTo(0, 0);
+  }
+
+  // The quiz pages lock a phone for 8 hours after it has finished; say so before asking for details.
+  const locked = brand => Date.now() - Number(localStorage.getItem(pages[brand].lock) || 0) < 8 * 60 * 60 * 1000;
+
+  function follow() {
+    const player = JSON.parse(sessionStorage.getItem('booth_player'));
+    show('follow', player.brand);
+    document.getElementById('play').onclick = () => location.assign(player.quizPage);
+  }
 
   const chosen = () => form.querySelector('[name=game]:checked');
   function reset() {
@@ -98,12 +135,10 @@ button:disabled { opacity:.6; cursor:wait; }
     company.textContent = game ? names[game.dataset.brand] : brands.map(b => names[b]).join(' ຫຼື ');
   }
   form.addEventListener('change', showCompany);
-  window.addEventListener('pageshow', reset);
-
-  // Clears a half-filled form when someone walks away.
-  let idle;
-  const wake = () => { clearTimeout(idle); idle = setTimeout(() => { if (!button.disabled) { reset(); scrollTo(0, 0); } }, 60000); };
-  ['pointerdown', 'input', 'keydown'].forEach(type => document.addEventListener(type, wake));
+  // Phones may reload this tab when people come back from Facebook, so pick up at the same step.
+  if (sessionStorage.getItem('booth_player')) follow();
+  else if (brands.every(locked)) show('played', brands[0]);
+  else reset();
 
   form.onsubmit = async event => {
     event.preventDefault();
@@ -112,6 +147,7 @@ button:disabled { opacity:.6; cursor:wait; }
     const name = f.name.value.trim(), phone = Registration.cleanPhone(f.phone.value);
     error.textContent = '';
     if (!game) { error.textContent = 'ກະລຸນາເລືອກເກມກ່ອນ / Please choose a quiz'; return; }
+    if (locked(game.dataset.brand)) return show('played', game.dataset.brand);
     if (!name) { error.textContent = 'ກະລຸນາໃສ່ຊື່ / Please enter your name'; return f.name.focus(); }
     if (!phone) { error.textContent = 'ເບີໂທບໍ່ຖືກຕ້ອງ / Please check your phone number'; return f.phone.focus(); }
     if (!f.consent.checked) { error.textContent = 'ກະລຸນາກົດຍິນຍອມກ່ອນ / Please tick the consent box'; return; }
@@ -120,12 +156,12 @@ button:disabled { opacity:.6; cursor:wait; }
     try {
       const { brand, quiz } = game.dataset;
       const { id } = await Registration.send({ action: 'register', brand, quiz, name, phone, model: '', consent: true, contact: f.contact.checked });
-      sessionStorage.setItem('booth_player', JSON.stringify({ id, brand, name }));
-      location.replace(game.value + '?booth=1');
+      sessionStorage.setItem('booth_player', JSON.stringify({ id, brand, quizPage: game.value }));
+      follow();
     } catch {
       error.textContent = 'ບັນທຶກບໍ່ໄດ້. ກະລຸນາກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່ / Could not save, please try again';
       button.disabled = false;
-      button.textContent = 'ເລີ່ມຫຼິ້ນ / Start';
+      button.textContent = 'ລົງທະບຽນ / Register';
     }
   };
 </script>
