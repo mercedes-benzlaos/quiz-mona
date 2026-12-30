@@ -39,6 +39,10 @@ nav button:hover span, nav button[aria-expanded=true] span, nav button[data-here
 #lang:hover { text-decoration:underline; text-underline-offset:4px; }
 .outline { padding:5px 16px; border:1px solid var(--ink); border-radius:3px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap; }
 .outline:hover { background:var(--ink); color:#fff; }
+#dots { display:none; }
+#dots button { width:44px; height:32px; padding:0; border:0; background:none; cursor:pointer; }
+#dots button::before { content:''; display:block; width:8px; height:8px; margin:auto; border-radius:4px; background:#6b6b66; transition:width .25s, background .25s; }
+#dots button[aria-current=true]::before { width:26px; background:#beff55; }
 #news { display:grid; grid-template-columns:1fr 1fr; background:#000; }
 .new { display:grid; grid-template-columns:1fr auto; align-items:end; color:#fff; text-decoration:none; overflow:hidden; }
 .new + .new { border-left:1px solid #000; }
@@ -133,7 +137,20 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 .sign a { padding:8px 0; color:#d8d8d2; text-decoration:none; font-size:.95rem; }
 .sign a:hover { color:#fff; }
 @media (max-width:760px) { .bar { grid-template-columns:1fr auto; padding:0 20px; min-height:0; } .logo { padding:16px 0; } nav { grid-column:1/-1; grid-row:2; margin:0 -14px; justify-content:space-between; gap:0; } nav button { padding:8px 14px 14px; } html { scroll-padding-top:120px; } #panel ul { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:10px 12px 16px; } }
-@media (max-width:640px) { #news { grid-template-columns:1fr; } .new + .new { border-left:0; } }
+@media (max-width:760px) {
+  #news { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
+  #news::-webkit-scrollbar { display:none; }
+  .new { flex:0 0 90%; scroll-snap-align:start; }
+  .new:last-child { scroll-snap-align:end; }
+  .new:only-child { flex-basis:100%; }
+  .new + .new { border-left:3px solid #000; }
+  .new div + div { padding:14px 0 10px 20px; }
+  .new strong { margin-top:6px; }
+  .new em { margin:0 20px 14px 0; }
+  .new div + div, .new em { transition:opacity .25s; }
+  .new.off div + div, .new.off em { opacity:0; }
+  #dots { display:flex; justify-content:center; padding-bottom:6px; background:#000; }
+}
 @media (max-width:960px) {
   .scene { position:relative; width:100%; height:min(82vw,480px); }
   .scene::after { background:linear-gradient(0deg,#0e0e0c 3%,#0e0e0c00 48%); }
@@ -154,6 +171,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   <div class="right"><a id="lang" href="?lang=en" lang="en" hreflang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</a><a class="outline chat" target="_blank" rel="noopener" data-en="Contact">ສອບຖາມ</a></div>
 </div><div id="panel" hidden></div></header>
 <div id="news"></div>
+<div id="dots"></div>
 <main>
   <h1 data-en="XPENG prices">ລາຄາລົດ XPENG</h1>
   <p class="lead" id="lead"></p>
@@ -307,8 +325,24 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     document.getElementById('news').append(el('a', { className: 'new', href: '#' + m.photos },
       el('div', { className: 'pic' }, el('img', { src: m.banner, alt: '' })),
       el('div', {}, el('span', { className: 'tag' }, t('ມາໃໝ່', 'New')), el('strong', {}, m.name), `${t('ເລີ່ມຕົ້ນ', 'From')} ${usd(from)}`),
-      el('em', {}, t('ເບິ່ງລາຄາ', 'See price'))));
+      el('em', {}, t('ລາຍລະອຽດ', 'Details'))));
   });
+  // On phones the new arrivals are one swipeable row; the dots show and set the position.
+  const news = document.getElementById('news'), dots = document.getElementById('dots');
+  if (news.children.length > 1) {
+    [...news.children].forEach((slide, i) => {
+      const b = el('button', { type: 'button', onclick: () => news.scrollTo({ left: slide.offsetLeft - news.offsetLeft, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) });
+      b.setAttribute('aria-label', slide.querySelector('strong').textContent);
+      dots.append(b);
+    });
+    const mark = () => {
+      const room = news.scrollWidth - news.clientWidth;
+      const now = room > 0 ? Math.round(news.scrollLeft / room * (news.children.length - 1)) : 0;
+      [...dots.children].forEach((b, i) => { b.setAttribute('aria-current', i === now); news.children[i].classList.toggle('off', i !== now); });
+    };
+    news.addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
   data.finance.forEach(f => document.getElementById('finance').append(el('li', {}, tr(f))));
   // One section per body type, in the order the types and models appear in the data file.
   const types = [...new Set(data.models.map(m => m.type))].map(type => [type, data.models.filter(m => m.type === type)]);
