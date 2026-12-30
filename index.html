@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ເລືອກຍີ່ຫໍ້ລົດ | XPENG ແລະ Mercedes-Benz Laos Quiz</title>
+<title>XPENG ແລະ Mercedes-Benz Laos: ເກມ ແລະ ລາຄາລົດ</title>
 <script src="lang.js"></script>
-<meta name="description" content="ເລືອກຍີ່ຫໍ້ລົດ ແລ້ວຕອບຄຳຖາມ ລຸ້ນຮັບລາງວັນ">
+<meta name="description" content="ຕອບຄຳຖາມ ລຸ້ນຮັບລາງວັນ ແລະ ເບິ່ງລາຄາລົດ XPENG ແລະ Mercedes-Benz">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,50 +17,56 @@ header { display:flex; align-items:center; justify-content:space-between; gap:14
 h1 { margin:0; font-size:1.2rem; font-weight:600; line-height:1.6; }
 header p { margin:0; font-size:.9rem; color:#b8b8b8; }
 main { flex:1; display:grid; grid-template-columns:1fr 1fr; }
-.brand { position:relative; overflow:hidden; min-height:320px; padding:clamp(22px,4vw,52px); color:#fff; text-decoration:none; display:flex; flex-direction:column; isolation:isolate; }
+.brand { position:relative; overflow:hidden; min-height:320px; padding:clamp(22px,4vw,52px); color:#fff; display:flex; flex-direction:column; align-items:flex-start; isolation:isolate; }
 .brand .photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transition:transform .6s ease; }
 .brand::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,.15) 50%,rgba(0,0,0,0)); }
 .brand:hover .photo { transform:scale(1.03); }
-.brand:focus-visible { outline:3px solid #fff; outline-offset:-8px; }
-.logo { height:30px; width:auto; }
-.name { margin:12px 0 0; line-height:1.1; font-weight:400; }
-.sub { margin:6px 0 16px; font-size:.95rem; line-height:1.6; }
-.btn { display:inline-block; padding:9px 22px; border-radius:3px; font-size:.95rem; font-weight:600; line-height:1.6; }
-.xpeng { align-items:flex-start; }
-.xpeng .name { margin:0; }
-.xpeng .name img { display:block; width:clamp(210px,27vw,330px); height:auto; }
-.models { margin:18px 0; }
-.models svg { display:block; height:15px; width:auto; }
-.xpeng .btn { border:1px solid #fff; }
-.xpeng:hover .btn { background:#fff; color:#0e0e0c; }
-.mb { align-items:center; text-align:center; }
+.name { display:flex; align-items:center; gap:14px; min-height:40px; margin:0; }
+.name img { display:block; height:auto; }
+.xpeng .name img { width:clamp(210px,27vw,330px); }
+.mb .name img { width:clamp(180px,23vw,290px); }
+.mb .name .star { width:clamp(36px,3.4vw,46px); }
+.sub { margin:8px 0 18px; font-size:.95rem; line-height:1.6; }
+.go { display:flex; flex-wrap:wrap; gap:10px; }
+.btn { display:flex; align-items:center; justify-content:center; min-width:132px; min-height:48px; padding:9px 18px; border:1px solid #fff; border-radius:3px; background:rgba(0,0,0,.25); color:#fff; font-size:.95rem; font-weight:600; line-height:1.6; text-decoration:none; white-space:nowrap; transition:background .2s,color .2s; }
+.price { position:relative; z-index:1; }
+.price:hover { background:#fff; color:#0e0e0c; }
+/* The whole picture opens the game; the price button sits above it. */
+.play::after { content:""; position:absolute; inset:0; }
+.xpeng .play { border-color:#beff55; background:#beff55; color:#0e0e0c; }
+.mb .play { border-color:#0078d6; background:#0078d6; }
+.mb .play:hover { border-color:#0067b8; background:#0067b8; }
+.btn:focus-visible { outline:3px solid #fff; outline-offset:3px; }
 .mb .photo { object-position:50% 50%; }
-.mb .name img { display:block; width:clamp(200px,27vw,330px); height:auto; }
-.mb .btn { background:#0078d6; }
-.mb:hover .btn { background:#0067b8; }
+@media (max-width:359px) { .btn { min-width:0; padding:9px 13px; } .go { gap:8px; } }
 @media (max-width:640px) { main { grid-template-columns:1fr; grid-template-rows:1fr 1fr; } .mb .photo { object-position:50% 80%; } }
 @media (prefers-reduced-motion:reduce) { .brand .photo { transition:none; } .brand:hover .photo { transform:none; } }
 </style>
 </head>
 <body>
 <header>
-  <h1><span data-l="lo">ເລືອກຍີ່ຫໍ້ລົດ ເພື່ອຕອບຄຳຖາມ</span><span data-l="en" lang="en">Choose a brand to play</span></h1>
+  <h1><span data-l="lo">ເລືອກຍີ່ຫໍ້ລົດ</span><span data-l="en" lang="en">Choose a brand</span></h1>
   <button type="button" data-lang-switch></button>
 </header>
 <main>
-  <a class="brand xpeng" href="xpeng.html">
+  <section class="brand xpeng">
     <img class="photo" src="thumbs/brand-xpeng.jpg" alt="">
     <h2 class="name"><img src="xpeng-logo-white.svg" alt="XPENG"></h2>
-    <p class="sub"><span data-l="lo">ຄຳຖາມ 8 ລຸ້ນ</span><span data-l="en" lang="en">Quizzes for 8 models</span></p>
-    <span class="btn"><span data-l="lo">ເລືອກລຸ້ນລົດ</span><span data-l="en" lang="en">Choose a model</span></span>
-  </a>
-  <a class="brand mb" href="mercedes-benz.html">
+    <p class="sub"><span data-l="lo">ລົດ 8 ລຸ້ນ</span><span data-l="en" lang="en">8 models</span></p>
+    <div class="go">
+      <a class="btn play" href="xpeng.html"><span data-l="lo">ຫຼິ້ນເກມ</span><span data-l="en" lang="en">Play the quiz</span></a>
+      <a class="btn price" data-l="lo" href="xpeng-price.html?lang=lo">ເບິ່ງລາຄາ</a><a class="btn price" data-l="en" lang="en" href="xpeng-price.html?lang=en">See prices</a>
+    </div>
+  </section>
+  <section class="brand mb">
     <img class="photo" src="thumbs/brand-mercedes.jpg" alt="">
-    <img class="logo" src="mercedes.png" alt="">
-    <h2 class="name"><img src="mercedes-name.svg" alt="Mercedes-Benz"></h2>
-    <p class="sub"><span data-l="lo">ຄຳຖາມກ່ຽວກັບຍີ່ຫໍ້</span><span data-l="en" lang="en">Questions about the brand</span></p>
-    <span class="btn"><span data-l="lo">ເລີ່ມຕອບຄຳຖາມ</span><span data-l="en" lang="en">Start the quiz</span></span>
-  </a>
+    <h2 class="name"><img class="star" src="mercedes.png" alt=""><img src="mercedes-name.svg" alt="Mercedes-Benz"></h2>
+    <p class="sub"><span data-l="lo">ລົດ 12 ລຸ້ນ</span><span data-l="en" lang="en">12 models</span></p>
+    <div class="go">
+      <a class="btn play" href="mercedes-benz.html"><span data-l="lo">ຫຼິ້ນເກມ</span><span data-l="en" lang="en">Play the quiz</span></a>
+      <a class="btn price" data-l="lo" href="mercedes-price.html?lang=lo">ເບິ່ງລາຄາ</a><a class="btn price" data-l="en" lang="en" href="mercedes-price.html?lang=en">See prices</a>
+    </div>
+  </section>
 </main>
 </body>
 </html>
