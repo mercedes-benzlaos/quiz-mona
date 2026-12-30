@@ -140,16 +140,16 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 @media (max-width:760px) {
   #news { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
   #news::-webkit-scrollbar { display:none; }
-  .new { flex:0 0 90%; scroll-snap-align:start; }
-  .new:last-child { scroll-snap-align:end; }
-  .new:only-child { flex-basis:100%; }
-  .new + .new { border-left:3px solid #000; }
-  .new div + div { padding:14px 0 10px 20px; }
-  .new strong { margin-top:6px; }
-  .new em { margin:0 20px 14px 0; }
-  .new div + div, .new em { transition:opacity .25s; }
-  .new.off div + div, .new.off em { opacity:0; }
-  #dots { display:flex; justify-content:center; padding-bottom:6px; background:#000; }
+  .new { position:relative; display:block; flex:0 0 100%; scroll-snap-align:start; scroll-snap-stop:always; padding-bottom:44px; }
+  .new + .new { border-left:0; }
+  .pic { position:relative; aspect-ratio:3/2; }
+  .new:first-child .pic img { object-position:72% 50%; }
+  .pic::after { content:''; position:absolute; inset:55% 0 -1px; background:linear-gradient(#0000,#000c 65%,#000); }
+  .new div + div { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:0 20px 34px; }
+  .new .tag { position:absolute; top:14px; left:20px; }
+  .new strong { margin:0; }
+  .new em { position:absolute; right:20px; bottom:38px; margin:0; }
+  #dots { position:relative; display:flex; justify-content:center; height:32px; margin-top:-32px; }
 }
 @media (max-width:960px) {
   .scene { position:relative; width:100%; height:min(82vw,480px); }
@@ -338,7 +338,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     const mark = () => {
       const room = news.scrollWidth - news.clientWidth;
       const now = room > 0 ? Math.round(news.scrollLeft / room * (news.children.length - 1)) : 0;
-      [...dots.children].forEach((b, i) => { b.setAttribute('aria-current', i === now); news.children[i].classList.toggle('off', i !== now); });
+      [...dots.children].forEach((b, i) => b.setAttribute('aria-current', i === now));
     };
     news.addEventListener('scroll', mark, { passive: true });
     mark();
