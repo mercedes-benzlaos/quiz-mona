@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XPENG L03 Challenge</title>
     <script src="lang.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         :root {
             --primary-lime: rgb(190, 255, 85);
             --bg-overlay: rgba(0, 0, 0, 0.5);
-            --glass: rgba(255, 255, 255, 0.1);
+            --glass: rgba(12, 14, 18, 0.62);
             --glass-border: rgba(255, 255, 255, 0.2);
             --correct-bg: rgba(22, 163, 74, 0.3);
             --wrong-bg: rgba(239, 68, 68, 0.2);
@@ -19,7 +19,7 @@
 
         body, html {
             margin: 0; padding: 0; height: 100%;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Figtree', 'Noto Sans Lao', sans-serif;
             background: #000; color: white; overflow: hidden;
         }
 
@@ -27,7 +27,7 @@
 
         .hero-container {
             position: relative; width: 100%; height: 100vh;
-            background: linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+            background: linear-gradient(var(--bg-overlay) 48%, rgba(0,0,0,0.08) 70%), 
                         url('l03.jpg') no-repeat center 90%;
             background-size: cover;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -88,19 +88,34 @@
         .breakdown-item { padding: 12px 15px; border-radius: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 0.85rem; opacity: 0; }
         .item-correct { background: var(--correct-bg); border: 1px solid rgba(22, 163, 74, 0.3); }
         .item-incorrect { background: var(--wrong-bg); border: 1px solid rgba(239, 68, 68, 0.3); }
-        [data-l=lo] { font-family: 'Noto Sans Lao', sans-serif; letter-spacing: 0; }
-        #home-step { padding: 0 24px; }
-        #home-step h1 + p, [style*="0.65rem"] [data-l=lo], [style*="0.7rem"] [data-l=lo] { line-height: 1.6; }
+        [data-l=lo] { letter-spacing: 0; }
+        [style*="0.65rem"] [data-l=lo], [style*="0.7rem"] [data-l=lo] { line-height: 1.6; }
         [style*="0.65rem"] [data-l=lo], [style*="0.7rem"] [data-l=lo] { font-size: .9rem; }
-        #home-step h1 [data-l=lo] { font-size: .82em; line-height: 1.4; }
-        .lang-corner { position: absolute; top: 14px; right: 14px; z-index: 20; }
+        .lang-corner { position: absolute; top: 20px; right: 20px; z-index: 20; }
+
+        /* First screen: words at the top, the car left clear underneath. */
+        .hero-container { height: 100svh; }
+        #home-step { position: absolute; inset: 0; box-sizing: border-box; padding: 20px 24px; background: linear-gradient(#0009, #0003 62%, #0000); }
+        .home-logo { display: block; height: 20px; margin: 9px 0; animation: rise .6s both; }
+        .home-text { max-width: 600px; margin-top: clamp(20px, 8.5vh, 84px); text-align: left; }
+        .home-text h1 { margin: 0; font-size: clamp(2.5rem, min(14.5vw, 9.2vh), 5.6rem); line-height: 1.32; font-weight: 700; letter-spacing: -.01em; animation: rise .7s .1s both; }
+        .home-text h1 [data-l=en] { display: block; font-size: .96em; line-height: 1.08; letter-spacing: -.03em; }
+        .home-text em { font-style: normal; color: var(--primary-lime); }
+        .home-text p { max-width: 21em; margin: clamp(8px, 1.6vh, 16px) 0 clamp(18px, 3.4vh, 32px); font-size: clamp(1.05rem, 4.5vw, 1.3rem); line-height: 1.6; color: #ffffffe0; animation: rise .7s .2s both; }
+        .home-text .btn-main { min-width: 210px; min-height: 58px; padding: 10px 26px 10px 30px; justify-content: space-between; font: inherit; font-size: 1.2rem; font-weight: 700; animation: rise .7s .3s both, buttonPulse 2.4s 1.2s infinite; }
+        .home-text .btn-main svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+        .home-text .btn-main:hover svg { transform: translateX(5px); }
+        @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+        @media (min-width: 800px) {
+            #home-step { padding: 28px 6vw; background: linear-gradient(90deg, #000b, #0000 70%); }
+            .home-text { margin-top: 15vh; }
+        }
         /* The language is chosen on the first screen only. */
         .hero-container:has(#home-step.animate-out, #home-step.hidden) .lang-corner { display: none; }
         #options-container { margin-top: 20px; }
         .option { text-align: left; gap: 14px; font-size: 1rem; }
         .radio-circle { flex: none; }
         @media (max-height: 660px) {
-            .lang-corner { top: 8px; right: 10px; }
             .hero-container { padding-top: 46px; box-sizing: border-box; }
             .progress-wrapper { margin-bottom: 10px; }
             .quiz-card { padding: 18px 20px; border-radius: 22px; max-height: calc(100vh - 76px); overflow-y: auto; }
@@ -121,13 +136,13 @@
             <div class="progress-bar-bg"><div id="progress-fill"></div></div>
         </div>
 
-        <div id="home-step" style="text-align: center;">
-            <div class="animate-title">
-                <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; margin-bottom: 15px; opacity: 0.8;"><span data-l="lo">ກິດຈະກຳພິເສດ</span><span data-l="en" lang="en">Limited Time Challenge</span></p>
-                <h1 style="font-size: clamp(3rem, 10vw, 4.5rem); line-height: 1; margin: 0;"><span data-l="lo">ຕອບຄຳຖາມ<br><span style="color: var(--primary-lime);">ຮັບລາງວັນ</span></span><span data-l="en" lang="en">Ready for a<br><span style="color: var(--primary-lime);">REWARD</span></span></h1>
-                <p class="lao-text" style="margin-top: 30px; font-size: 1.2rem;"><span data-l="lo">ຕອບ 5 ຄຳຖາມ ລຸ້ນຮັບລາງວັນຟຣີ</span><span data-l="en" lang="en">Answer 5 questions for a chance to win a free prize</span></p>
+        <div id="home-step">
+            <img class="home-logo" src="xpeng-logo-white.svg" alt="XPENG">
+            <div class="home-text">
+                <h1><span data-l="lo">ຕອບຄຳຖາມ<br><em>ຮັບລາງວັນ</em></span><span data-l="en" lang="en">Ready for<br><em>a reward?</em></span></h1>
+                <p><span data-l="lo">ຕອບ 5 ຄຳຖາມ ລຸ້ນຮັບລາງວັນຟຣີ</span><span data-l="en" lang="en">Answer 5 questions for a chance to win a free prize</span></p>
+                <button class="btn-main pulse-btn" onclick="animateToQuiz()"><span data-l="lo">ເລີ່ມຫຼິ້ນ</span><span data-l="en" lang="en">Start</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
-            <button class="btn-main pulse-btn" style="margin-top: 40px; padding: 18px 60px; font-size: 1.1rem;" onclick="animateToQuiz()"><span data-l="lo">ເລີ່ມຫຼິ້ນ</span><span data-l="en" lang="en">Start the challenge</span></button>
         </div>
 
         <div id="quiz-step" class="quiz-card hidden">
