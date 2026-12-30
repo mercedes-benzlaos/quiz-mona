@@ -29,6 +29,27 @@ window.XPENG_PRICES = {
   whatsapp: '8562059977422',
   phone: '020 5997 7422',
   finance: ['ຈ່າຍກ່ອນ 20%', 'ໄລຍະ 5 ປີ (60 ເດືອນ)', 'ດອກເບ້ຍ 0.71%'],
+  // ຄຳແປອັງກິດຂອງຂໍ້ຄວາມລາວໃນໄຟລ໌ນີ້ (ໜ້າ ?lang=en). ເພີ່ມຂໍ້ຄວາມລາວໃໝ່ ໃຫ້ເພີ່ມຄຳແປບ່ອນນີ້ນຳ
+  english: {
+    'ຈ່າຍກ່ອນ 20%': '20% down payment',
+    'ໄລຍະ 5 ປີ (60 ເດືອນ)': '5-year term (60 months)',
+    'ດອກເບ້ຍ 0.71%': '0.71% interest',
+    'ຈົນກວ່າລົດຈະໝົດ': 'while stock lasts',
+    'ພ້ອມລໍ້ສີບົວ': 'with pink wheels',
+    'ຂັ້ນໄດໄຟຟ້າອັດສະລິຍະ': 'Smart electric side steps',
+    'ປະຕູໄຟຟ້າອັດສະລິຍະ': 'Smart electric doors',
+    '6 ບ່ອນນັ່ງ (2+2+2)': '6 seats (2+2+2)',
+    'ໄລຍະທາງໄຟຟ້າລ້ວນ 430 km (CLTC)': '430 km electric-only range (CLTC)',
+    'ສາກໄວ 10-80% ໃນ 11.7 ນາທີ': 'Fast charging, 10-80% in 11.7 minutes',
+    'ສີພາຍໃນ: Lin Wuzi, Dawn White, Platinum Brown': 'Interior colours: Lin Wuzi, Dawn White, Platinum Brown',
+    'ຊິບ Turing AI 1 ໂຕ': '1 Turing AI chip',
+    'ຊິບ Turing AI 3 ໂຕ': '3 Turing AI chips',
+    'ຈໍບ່ອນນັ່ງຫຼັງ 21.4 ນິ້ວ': '21.4-inch rear screen',
+    'ລຳໂພງ HiFi 23 ໜ່ວຍ': '23 HiFi speakers',
+    'ລຳໂພງ HiFi 33 ໜ່ວຍ': '33 HiFi speakers',
+    'ແກ້ວ AI ປັບຄວາມມືດ': 'AI dimming glass',
+    'ໄຟໜ້າ AI Digital Projection': 'AI digital projection headlights'
+  },
   // ລຽງຈາກໃໝ່ໄປເກົ່າໃນແຕ່ລະໝວດ. ໜ້າເວັບ ແລະ tab ສະແດງຕາມລຳດັບນີ້. ລຸ້ນໃໝ່ໃຫ້ໃສ່ໄວ້ເທິງສຸດຂອງໝວດ
   models: [
     // SUV

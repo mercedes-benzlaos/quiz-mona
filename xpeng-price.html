@@ -33,7 +33,9 @@ nav button:hover span, nav button[aria-expanded=true] span, nav button[data-here
 #panel b { font-weight:600; font-size:1.1rem; }
 #panel small { display:block; color:var(--muted); font-size:.95rem; }
 #panel sup { margin-left:6px; color:var(--green); font-size:.75rem; font-weight:600; line-height:0; }
-.outline { justify-self:end; padding:5px 16px; border:1px solid var(--ink); border-radius:3px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap; }
+.right { justify-self:end; display:flex; align-items:center; gap:14px; }
+#lang { padding:6px 0; color:var(--ink); font-size:.95rem; text-underline-offset:4px; white-space:nowrap; }
+.outline { padding:5px 16px; border:1px solid var(--ink); border-radius:3px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap; }
 .outline:hover { background:var(--ink); color:#fff; }
 #news { display:grid; grid-template-columns:1fr 1fr; background:#000; }
 .new { display:grid; grid-template-columns:1fr auto; align-items:end; color:#fff; text-decoration:none; overflow:hidden; }
@@ -86,7 +88,7 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .picks.wheels button { gap:12px; padding:10px; }
 .picks.wheels img { flex:none; width:60px; height:60px; border-radius:50%; }
 @media (max-width:480px) { .picks.wheels button { gap:8px; padding:8px; } .picks.wheels img { width:46px; height:46px; } }
-@media (max-width:389px) { .picks.wheels { grid-template-columns:1fr; } }
+@media (max-width:389px) { .bar { gap:0 10px; } .right { gap:10px; } .right .outline { padding:5px 10px; } .logo img { height:15px; } .picks.wheels { grid-template-columns:1fr; } }
 .picks small { display:block; color:var(--muted); font-size:.85rem; }
 .picks b { display:block; font-weight:600; }
 .sum { margin:0; border-top:1px solid var(--line); padding-top:10px; font-variant-numeric:tabular-nums; }
@@ -108,6 +110,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 .scene::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#0e0e0c,#0e0e0c00 55%),linear-gradient(0deg,#0e0e0c 14%,#0e0e0c00 50%); }
 .contact { position:relative; max-width:1080px; margin:0 auto; padding:88px 20px calc(28px + env(safe-area-inset-bottom)); }
 .contact h2 { margin:0; font-size:clamp(2.1rem,4.4vw,3.2rem); line-height:1.35; }
+.contact h2 b { font-weight:inherit; }
 .contact h2 span { display:block; font-size:.56em; font-weight:400; color:#d8d8d2; }
 .contact .tel { display:inline-block; margin:26px 0 28px; color:#beff55; font-size:clamp(2.5rem,5.6vw,4.2rem); line-height:1.1; font-weight:600; letter-spacing:-.02em; text-decoration:none; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .contact .tel:hover { color:#fff; }
@@ -140,34 +143,46 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 <header><div class="bar">
   <a class="logo" href="#top"><img src="xpeng-logo-black.svg" alt="XPENG"></a>
   <nav id="jump" aria-label="ໝວດລົດ"></nav>
-  <a class="outline chat" target="_blank" rel="noopener">ສອບຖາມ</a>
+  <div class="right"><a id="lang" href="?lang=en" lang="en" hreflang="en">English</a><a class="outline chat" target="_blank" rel="noopener" data-en="Contact us">ສອບຖາມ</a></div>
 </div><div id="panel" hidden></div></header>
 <div id="news"></div>
 <main>
-  <h1>ລາຄາລົດ XPENG</h1>
+  <h1 data-en="XPENG prices">ລາຄາລົດ XPENG</h1>
   <p class="lead" id="lead"></p>
   <div id="list"></div>
   <div class="info">
-    <section><h2>ຜ່ອນຊຳລະ</h2><ul id="finance"></ul><p>ສອບຖາມເງື່ອນໄຂກັບພະນັກງານຂາຍ.</p></section>
-    <section><h2>ໝາຍເຫດ</h2><p>ໄລຍະທາງແມ່ນຄ່າສູງສຸດຕໍ່ການສາກເຕັມຕາມມາດຕະຖານ WLTP ຫຼື CLTC. ຕົວຈິງຂຶ້ນກັບການຂັບຂີ່ ແລະ ສະພາບອາກາດ.</p><p>EREV ແລະ REEV ມີເຄື່ອງປັ່ນໄຟໃນລົດ, ໄລຍະທາງລວມທັງໄຟຟ້າ ແລະ ນ້ຳມັນ.</p></section>
+    <section><h2 data-en="Financing">ຜ່ອນຊຳລະ</h2><ul id="finance"></ul><p data-en="Ask our sales team for the full terms.">ສອບຖາມເງື່ອນໄຂກັບພະນັກງານຂາຍ.</p></section>
+    <section><h2 data-en="Notes">ໝາຍເຫດ</h2><p data-en="Range is the maximum on a full charge under the WLTP or CLTC test. Actual range depends on driving style and weather.">ໄລຍະທາງແມ່ນຄ່າສູງສຸດຕໍ່ການສາກເຕັມຕາມມາດຕະຖານ WLTP ຫຼື CLTC. ຕົວຈິງຂຶ້ນກັບການຂັບຂີ່ ແລະ ສະພາບອາກາດ.</p><p data-en="EREV and REEV models carry an on-board generator. Their range combines battery and fuel.">EREV ແລະ REEV ມີເຄື່ອງປັ່ນໄຟໃນລົດ, ໄລຍະທາງລວມທັງໄຟຟ້າ ແລະ ນ້ຳມັນ.</p></section>
   </div>
 </main>
 <footer>
 <div class="scene"><img src="cars/contact-x9.jpg" alt="" width="1350" height="900" loading="lazy"></div>
 <div class="contact">
-  <h2>ສົນໃຈລຸ້ນໃດ? <span>ລົມກັບພວກເຮົາໄດ້ເລີຍ</span></h2>
+  <h2><b data-en="Found one you like?">ສົນໃຈລຸ້ນໃດ?</b> <span data-en="Talk to us today">ລົມກັບພວກເຮົາໄດ້ເລີຍ</span></h2>
   <a class="tel" data-call></a>
   <div class="actions">
-    <a class="main chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.300 19z"/><path d="M8.500 10.500h7M8.500 13.500h4.500"/></svg>ແຊັດທາງ WhatsApp</a>
-    <a data-call><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.500 5-2.300 1.500a12 12 0 0 0 5.300 5.300L15 13.500l5 1.500v4a1.500 1.500 0 0 1-1.500 1.500A15.500 15.500 0 0 1 3.500 5.500 1.500 1.500 0 0 1 5 4z"/></svg>ໂທຫາເຮົາ</a>
+    <a class="main chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.300 19z"/><path d="M8.500 10.500h7M8.500 13.500h4.500"/></svg><span data-en="Chat on WhatsApp">ແຊັດທາງ WhatsApp</span></a>
+    <a data-call><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.500 5-2.300 1.500a12 12 0 0 0 5.300 5.300L15 13.500l5 1.500v4a1.500 1.500 0 0 1-1.500 1.500A15.500 15.500 0 0 1 3.500 5.500 1.500 1.500 0 0 1 5 4z"/></svg><span data-en="Call us">ໂທຫາເຮົາ</span></a>
     <a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" rel="noopener">Facebook<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16l8-8M9.500 8H16v6.500"/></svg></a>
   </div>
-  <div class="sign"><img src="xpeng-logo-white.svg" alt="XPENG Laos"><a href="#top">ກັບຂຶ້ນເທິງ</a></div>
+  <div class="sign"><img src="xpeng-logo-white.svg" alt="XPENG Laos"><a href="#top" data-en="Back to top">ກັບຂຶ້ນເທິງ</a></div>
 </div>
 </footer>
 <script src="xpeng-prices.js"></script>
 <script>
   const data = window.XPENG_PRICES;
+  // ?lang=en shows the same page in English. t() holds both texts; tr() looks up text from the price file.
+  const english = new URLSearchParams(location.search).get('lang') === 'en';
+  const t = (lo, en) => english ? en : lo;
+  const tr = s => !english ? s : data.english[s] || s.replace(/([\d.]+) ນິ້ວ/g, '$1-inch');
+  if (english) {
+    document.documentElement.lang = 'en';
+    document.title = 'XPENG Laos prices';
+    document.querySelector('meta[name=description]').content = 'Prices, range and colours of every XPENG model in Laos';
+    document.getElementById('jump').setAttribute('aria-label', 'Car types');
+    document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset.en; });
+    Object.assign(document.getElementById('lang'), { textContent: 'ລາວ', href: location.pathname, lang: 'lo', hreflang: 'lo' });
+  }
   const swatch = {
     'Nebula White': '#eceef0', 'Arctic White': '#f1f2f3', 'Mount Everest White': '#f1f2f3',
     'Midnight Black': '#17191c', 'Jet Black': '#101113', 'Polar Black': '#17191c', 'Black Edition': '#101113',
@@ -186,7 +201,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     const firstWithPhoto = model.versions.find(v => v.colors.length) || model.versions[0];
     const photo = el('img', { className: 'photo', loading: 'lazy', width: 1100, height: 480 });
     const colors = el('div', { className: 'colors' });
-    const ask = el('a', { className: 'ask', target: '_blank', rel: 'noopener' }, 'ສອບຖາມລຸ້ນນີ້ທາງ WhatsApp');
+    const ask = el('a', { className: 'ask', target: '_blank', rel: 'noopener' }, t('ສອບຖາມລຸ້ນນີ້ທາງ WhatsApp', 'Ask about this model on WhatsApp'));
     const options = el('div', { className: 'options', hidden: true });
     const chosen = new Set(); // names of add-ons the visitor has ticked
     let color, wheel;
@@ -204,15 +219,15 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       const picked = addOns.filter(o => chosen.has(o.name));
       const added = [extra, wheel, ...picked].filter(o => o && o.price);
       const total = added.reduce((sum, o) => sum + o.price, version.price);
-      ask.href = chat(`ສະບາຍດີ, ສົນໃຈ XPENG ${full}` + (extras.length || wheels.length || addOns.length
-        ? `\nສີ: ${color}${wheel ? `\nລໍ້: ${wheel.name}` : ''}${picked.length ? `\nອຸປະກອນເສີມ: ${picked.map(o => o.name).join(', ')}` : ''}\nລາຄາລວມ: ${usd(total)}`
-        : ` ລາຄາ ${usd(version.price)}`));
+      ask.href = chat(t(`ສະບາຍດີ, ສົນໃຈ XPENG ${full}`, `Hello, I am interested in the XPENG ${full}`) + (extras.length || wheels.length || addOns.length
+        ? `\n${t('ສີ', 'Colour')}: ${color}${wheel ? `\n${t('ລໍ້', 'Wheels')}: ${tr(wheel.name)}` : ''}${picked.length ? `\n${t('ອຸປະກອນເສີມ', 'Extras')}: ${picked.map(o => tr(o.name)).join(', ')}` : ''}\n${t('ລາຄາລວມ', 'Total price')}: ${usd(total)}`
+        : t(` ລາຄາ ${usd(version.price)}`, `, price ${usd(version.price)}`)));
       paintOptions(version, extras, wheels, full, added, total);
 
       photo.src = `cars/${wheel ? wheel.photos : version.photos || model.photos}-${slug(color)}.jpg`;
-      photo.alt = known ? `XPENG ${full} ສີ ${color}` : `XPENG ${model.name}`;
+      photo.alt = known ? t(`XPENG ${full} ສີ ${color}`, `XPENG ${full} in ${color}`) : `XPENG ${model.name}`;
       colors.replaceChildren();
-      if (!known) return colors.append(el('span', {}, 'ສອບຖາມສີທີ່ມີກັບພະນັກງານ'));
+      if (!known) return colors.append(el('span', {}, t('ສອບຖາມສີທີ່ມີກັບພະນັກງານ', 'Ask our team about available colours')));
       list.forEach(c => {
         const b = el('button', { type: 'button', title: c, onclick: () => { color = c; paint(version); } });
         b.setAttribute('aria-label', c);
@@ -231,34 +246,34 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       const focused = [...options.querySelectorAll('.picks button')].indexOf(document.activeElement);
       const pick = (o, on, dot, choose) => {
         const b = el('button', { type: 'button', onclick: () => { choose(); paint(version); } }, ...dot,
-          el('span', {}, o.name, ...(o.note ? [el('small', {}, o.note)] : []), el('b', {}, o.price ? `+${usd(o.price)}` : 'ລວມແລ້ວ')));
+          el('span', {}, tr(o.name), ...(o.note ? [el('small', {}, tr(o.note))] : []), el('b', {}, o.price ? `+${usd(o.price)}` : t('ລວມແລ້ວ', 'Included'))));
         b.setAttribute('aria-pressed', on);
         return b;
       };
       const parts = [];
-      if (extras.length) parts.push(el('h4', {}, 'ສີພິເສດ'), el('div', { className: extras.length > 1 ? 'picks' : 'picks one' }, ...extras.map(c => {
+      if (extras.length) parts.push(el('h4', {}, t('ສີພິເສດ', 'Special colours')), el('div', { className: extras.length > 1 ? 'picks' : 'picks one' }, ...extras.map(c => {
         const dot = el('i');
         dot.style.setProperty('--c', swatch[c.name] || '#999');
         // Tapping a chosen extra colour again goes back to an included one.
         return pick(c, c.name === color, [dot], () => { color = c.name === color ? version.colors[0] : c.name; });
       })));
-      if (wheels.length) parts.push(el('h4', {}, 'ລໍ້'), el('div', { className: 'picks wheels' }, ...wheels.map(w => pick(w, w === wheel, [el('img', { src: `cars/${w.image}.jpg`, alt: '', width: 60, height: 60 })], () => { wheel = w; }))));
-      if (addOns.length) parts.push(el('h4', {}, 'ອຸປະກອນເສີມ'), el('div', { className: 'picks one' }, ...addOns.map(o =>
+      if (wheels.length) parts.push(el('h4', {}, t('ລໍ້', 'Wheels')), el('div', { className: 'picks wheels' }, ...wheels.map(w => pick(w, w === wheel, [el('img', { src: `cars/${w.image}.jpg`, alt: '', width: 60, height: 60 })], () => { wheel = w; }))));
+      if (addOns.length) parts.push(el('h4', {}, t('ອຸປະກອນເສີມ', 'Extras')), el('div', { className: 'picks one' }, ...addOns.map(o =>
         pick(o, chosen.has(o.name), [], () => { if (!chosen.delete(o.name)) chosen.add(o.name); }))));
       const line = (name, price, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, price));
-      const sum = el('dl', { className: 'sum' }, line(full, usd(version.price)), ...added.map(o => line(o === wheel ? `ລໍ້ ${o.name}` : o.name, `+${usd(o.price)}`)), line('ລາຄາລວມ', usd(total), 'total'));
+      const sum = el('dl', { className: 'sum' }, line(full, usd(version.price)), ...added.map(o => line(o === wheel ? t(`ລໍ້ ${o.name}`, `${tr(o.name)} wheels`) : tr(o.name), `+${usd(o.price)}`)), line(t('ລາຄາລວມ', 'Total price'), usd(total), 'total'));
       sum.setAttribute('aria-live', 'polite');
       parts.push(sum);
-      if (version.includes) parts.push(el('details', { open: !!open }, el('summary', {}, 'ເບິ່ງອຸປະກອນທີ່ລວມໃນລາຄາ'), el('ul', {}, ...version.includes.map(t => el('li', {}, t)))));
+      if (version.includes) parts.push(el('details', { open: !!open }, el('summary', {}, t('ເບິ່ງອຸປະກອນທີ່ລວມໃນລາຄາ', 'See what is included')), el('ul', {}, ...version.includes.map(i => el('li', {}, tr(i))))));
       options.replaceChildren(...parts);
       if (focused >= 0) options.querySelectorAll('.picks button')[focused]?.focus({ preventScroll: true });
     }
 
     const rows = model.versions.map(v => {
       const row = el(many ? 'button' : 'div', { className: 'version' },
-        el('b', {}, v.name || model.name), el('span', { className: 'price' }, ...(v.extraColors || v.wheelOptions || v.addOns ? [el('small', {}, 'ເລີ່ມຕົ້ນ ')] : []), usd(v.price)));
-      if (v.oldPrice) row.append(el('span', { className: 'sale' }, 'Flash Sale ', el('s', {}, usd(v.oldPrice)), ` ຫຼຸດ ${usd(v.oldPrice - v.price)}${v.saleNote ? `, ${v.saleNote}` : ''}`));
-      row.append(el('span', { className: 'spec' }, `${v.range.toLocaleString('en-US')} km (${v.test}), ຫົວສາກ ${v.plug}${v.erev ? ', EREV' : ''}${v.wheels ? `, ລໍ້\u00a0${v.wheels}\u00a0ນິ້ວ` : ''}`));
+        el('b', {}, v.name || model.name), el('span', { className: 'price' }, ...(v.extraColors || v.wheelOptions || v.addOns ? [el('small', {}, t('ເລີ່ມຕົ້ນ ', 'From '))] : []), usd(v.price)));
+      if (v.oldPrice) row.append(el('span', { className: 'sale' }, 'Flash Sale ', el('s', {}, usd(v.oldPrice)), ` ${t('ຫຼຸດ', 'save')} ${usd(v.oldPrice - v.price)}${v.saleNote ? `, ${tr(v.saleNote)}` : ''}`));
+      row.append(el('span', { className: 'spec' }, `${v.range.toLocaleString('en-US')} km (${v.test}), ${t(`ຫົວສາກ ${v.plug}`, `${v.plug} plug`)}${v.erev ? ', EREV' : ''}${v.wheels ? t(`, ລໍ້\u00a0${v.wheels}\u00a0ນິ້ວ`, `, ${v.wheels}-inch\u00a0wheels`) : ''}`));
       if (many) { row.type = 'button'; row.onclick = () => choose(v); }
       return row;
     });
@@ -267,11 +282,11 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       paint(v);
     }
     choose(firstWithPhoto);
-    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, 'ມາໃໝ່')] : []), ...(model.ready ? [el('span', { className: 'tag ready' }, 'ພ້ອມສົ່ງ')] : [])), photo, colors, ...rows, options, ask);
+    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, t('ມາໃໝ່', 'New'))] : []), ...(model.ready ? [el('span', { className: 'tag ready' }, t('ພ້ອມສົ່ງ', 'In stock'))] : [])), photo, colors, ...rows, options, ask);
   }
 
-  document.getElementById('lead').textContent = `ລາຄາເປັນ USD, ອັບເດດ ${data.updated}`;
-  document.querySelectorAll('.chat').forEach(a => a.href = chat('ສະບາຍດີ, ຂໍສອບຖາມລົດ XPENG'));
+  document.getElementById('lead').textContent = t(`ລາຄາເປັນ USD, ອັບເດດ ${data.updated}`, `Prices in USD, updated ${data.updated}`);
+  document.querySelectorAll('.chat').forEach(a => a.href = chat(t('ສະບາຍດີ, ຂໍສອບຖາມລົດ XPENG', 'Hello, I would like to ask about XPENG cars')));
   document.querySelectorAll('[data-call]').forEach(a => { a.href = 'tel:+' + data.whatsapp; });
   document.querySelector('.tel').textContent = data.phone;
 
@@ -279,18 +294,18 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     const from = Math.min(...m.versions.map(v => v.price));
     document.getElementById('news').append(el('a', { className: 'new', href: '#' + m.photos },
       el('div', { className: 'pic' }, el('img', { src: m.banner, alt: '' })),
-      el('div', {}, el('span', { className: 'tag' }, 'ມາໃໝ່'), el('strong', {}, m.name), `ເລີ່ມຕົ້ນ ${usd(from)}`),
-      el('em', {}, 'ເບິ່ງລາຄາ')));
+      el('div', {}, el('span', { className: 'tag' }, t('ມາໃໝ່', 'New')), el('strong', {}, m.name), `${t('ເລີ່ມຕົ້ນ', 'From')} ${usd(from)}`),
+      el('em', {}, t('ເບິ່ງລາຄາ', 'See price'))));
   });
-  data.finance.forEach(t => document.getElementById('finance').append(el('li', {}, t)));
+  data.finance.forEach(f => document.getElementById('finance').append(el('li', {}, tr(f))));
   // One section per body type, in the order the types and models appear in the data file.
-  const types = [...new Set(data.models.map(m => m.type))].map(t => [t, data.models.filter(m => m.type === t)]);
+  const types = [...new Set(data.models.map(m => m.type))].map(type => [type, data.models.filter(m => m.type === type)]);
   types.forEach(([name, models]) => {
     document.getElementById('list').append(el('section', {}, el('h2', {}, name), el('div', { className: 'models' }, ...models.map(card))));
   });
 
   // Menu groups. Each opens a panel of models; hover works with a mouse, tap or Enter everywhere.
-  const groups = [['ມາໃໝ່', data.models.filter(m => m.banner)], ...types].filter(g => g[1].length);
+  const groups = [[t('ມາໃໝ່', 'New'), data.models.filter(m => m.banner)], ...types].filter(g => g[1].length);
   const header = document.querySelector('header'), panel = document.getElementById('panel');
   const mouse = matchMedia('(hover: hover) and (pointer: fine)');
   let timer;
@@ -300,7 +315,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     return el('li', {}, el('a', { href: '#' + m.photos, onclick: close },
       el('img', { src: `cars/${m.side || `${v.photos || m.photos}-${slug(v.colors[0])}`}.jpg`, className: m.side ? '' : 'angled', alt: '', width: 700, height: 300 }),
       el('b', {}, m.name), ...(m.banner ? [el('sup', {}, 'NEW')] : []),
-      el('small', {}, `ເລີ່ມຕົ້ນ ${usd(Math.min(...m.versions.map(x => x.price)))}`)));
+      el('small', {}, `${t('ເລີ່ມຕົ້ນ', 'From')} ${usd(Math.min(...m.versions.map(x => x.price)))}`)));
   }
   function open(tab, models) {
     clearTimeout(timer);
