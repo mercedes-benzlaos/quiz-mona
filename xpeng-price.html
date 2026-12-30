@@ -369,7 +369,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, t('ມາໃໝ່', 'New'))] : []), ...(model.ready ? [el('span', { className: 'tag ready' }, t('ພ້ອມສົ່ງ', 'In stock'))] : [])), photo, colors, ...rows, options, el('div', { className: 'pair' }, pay, ask));
   }
 
-  document.getElementById('lead').textContent = t(`ລາຄາເປັນ USD, ອັບເດດ ${data.updated}`, `Prices in USD, updated ${data.updated}`);
+  document.getElementById('lead').textContent = t('ລາຄາເປັນ USD', 'Prices in USD');
   document.querySelectorAll('.chat').forEach(a => { a.href = chat(t('ສະບາຍດີ, ຂໍສອບຖາມລົດ XPENG', 'Hello, I would like to ask about XPENG cars')); a.dataset.lead = JSON.stringify({ from: 'ປຸ່ມຕິດຕໍ່' }); });
   document.querySelectorAll('[data-call]').forEach(a => { a.href = 'tel:+' + data.whatsapp; });
   document.querySelector('.tel').textContent = data.phone;
