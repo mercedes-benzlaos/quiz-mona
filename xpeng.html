@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XPENG Laos Quiz | ເລືອກລຸ້ນລົດ</title>
+<link rel="icon" type="image/svg+xml" href="XPENG-Logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0e0e0c; --muted:#63635c; --line:#e6e6e1; --bg:#f5f6f1; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Figtree','Noto Sans Lao',sans-serif; line-height:1.6; }
+header { background:#fff; border-bottom:1px solid var(--line); }
+.bar { max-width:1040px; margin:0 auto; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; }
+.bar img { height:20px; display:block; }
+.bar a { color:var(--ink); font-size:.95rem; padding:8px 0; text-underline-offset:4px; }
+main { max-width:1040px; margin:0 auto; padding:clamp(28px,6vw,64px) 20px 48px; }
+h1 { margin:0; font-size:clamp(1.8rem,5vw,2.6rem); font-weight:600; line-height:1.35; }
+.lead { margin:4px 0 24px; color:var(--muted); }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:4px; overflow:hidden; color:var(--ink); text-decoration:none; transition:border-color .2s; }
+.card img { display:block; width:100%; aspect-ratio:3/2; object-fit:cover; }
+.card div { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0 12px; padding:12px 14px; }
+.card h2 { margin:0; font-size:clamp(1.05rem,3vw,1.4rem); font-weight:600; }
+.card h2 svg { display:block; height:.78em; width:auto; }
+.card span { font-size:.9rem; color:#4f6d17; }
+.card:hover { border-color:var(--ink); }
+.btn { display:inline-block; margin-top:24px; padding:10px 24px; border:1px solid var(--ink); border-radius:3px; color:var(--ink); text-decoration:none; font-weight:600; }
+.btn:hover { background:var(--ink); color:#fff; }
+a:focus-visible { outline:3px solid #6d9427; outline-offset:3px; }
+</style>
+</head>
+<body>
+<header><div class="bar"><img src="xpeng-logo-black.svg" alt="XPENG"><a href="index.html">ປ່ຽນຍີ່ຫໍ້</a></div></header>
+<main>
+  <h1>ເລືອກລຸ້ນ XPENG</h1>
+  <p class="lead">ຕອບ 5 ຄຳຖາມ ລຸ້ນຮັບລາງວັນ<br>Choose a model to start the quiz</p>
+  <div class="grid">
+    <a class="card" href="mona.html"><img src="thumbs/mona.jpg" alt=""><div><h2><svg role="img" aria-label="MONA M03" viewBox="73 -714 5400 728"><path fill="currentColor" d="M73 0H201V-428C207 -410 235 -321 235 -321L372 0H498L635 -321C635 -321 663 -410 669 -428V0H797V-700H658L435 -144L212 -700H73ZM1623 -350C1623 -559 1469 -714 1263 -714C1057 -714 903 -559 903 -350C903 -141 1057 14 1263 14C1469 14 1623 -141 1623 -350ZM1263 -108C1136 -108 1037 -199 1037 -350C1037 -501 1136 -592 1263 -592C1390 -592 1489 -501 1489 -350C1489 -199 1390 -108 1263 -108ZM1729 0H1857V-503C1863 -488 1887 -448 1887 -448L2179 0H2313V-700H2185V-200C2179 -215 2155 -255 2155 -255L1863 -700H1729ZM2374 0H2515L2585 -183H2855L2925 0H3066L2783 -700H2657ZM2694 -469C2694 -469 2707 -503 2720 -545C2733 -503 2746 -469 2746 -469L2810 -301H2630ZM3420 0H3548V-428C3554 -410 3582 -321 3582 -321L3719 0H3845L3982 -321C3982 -321 4010 -410 4016 -428V0H4144V-700H4005L3782 -144L3559 -700H3420ZM4894 -350C4894 -570 4762 -714 4578 -714C4394 -714 4262 -570 4262 -350C4262 -130 4394 14 4578 14C4762 14 4894 -130 4894 -350ZM4578 -108C4470 -108 4394 -198 4394 -350C4394 -502 4470 -592 4578 -592C4686 -592 4762 -502 4762 -350C4762 -198 4686 -108 4578 -108ZM4978 -262C4971 -245 4967 -219 4967 -200C4967 -87 5053 14 5218 14C5367 14 5473 -72 5473 -209C5473 -304 5410 -361 5337 -385C5395 -410 5440 -467 5440 -542C5440 -640 5368 -714 5215 -714C5072 -714 4986 -621 4986 -519C4986 -499 4991 -479 4996 -464L5118 -491C5115 -498 5112 -512 5112 -525C5112 -575 5156 -606 5214 -606C5274 -606 5312 -573 5312 -524C5312 -461 5259 -423 5162 -423V-325C5263 -325 5341 -294 5341 -209C5341 -136 5290 -98 5218 -98C5148 -98 5099 -139 5099 -203C5099 -217 5101 -226 5103 -232Z"/></svg></h2><span>ເລີ່ມ</span></div></a>
+    <a class="card" href="g6.html"><img src="thumbs/g6.jpg" alt=""><div><h2><svg role="img" aria-label="G6" viewBox="46 -714 1312 728"><path fill="currentColor" d="M634 0H721V-374H363V-266H589C576 -181 518 -108 397 -108C273 -108 180 -207 180 -350C180 -503 284 -598 407 -598C498 -598 573 -554 616 -471L715 -543C662 -646 548 -714 409 -714C209 -714 46 -563 46 -350C46 -137 198 14 393 14C497 14 565 -32 606 -96ZM1319 -484C1326 -500 1330 -520 1330 -540C1330 -642 1247 -714 1112 -714C999 -714 913 -650 866 -539C841 -478 825 -407 825 -309C825 -104 933 14 1098 14C1247 14 1358 -89 1358 -225C1358 -361 1259 -458 1119 -458C1051 -458 991 -428 950 -385C960 -506 1014 -612 1112 -612C1164 -612 1204 -590 1204 -543C1204 -531 1201 -520 1197 -510ZM1096 -350C1169 -350 1230 -304 1230 -222C1230 -141 1169 -94 1096 -94C1023 -94 963 -141 963 -222C963 -304 1023 -350 1096 -350Z"/></svg></h2><span>ເລີ່ມ</span></div></a>
+    <a class="card" href="g9.html"><img src="thumbs/g9.jpg" alt=""><div><h2><svg role="img" aria-label="G9" viewBox="46 -714 1306 728"><path fill="currentColor" d="M634 0H721V-374H363V-266H589C576 -181 518 -108 397 -108C273 -108 180 -207 180 -350C180 -503 284 -598 407 -598C498 -598 573 -554 616 -471L715 -543C662 -646 548 -714 409 -714C209 -714 46 -563 46 -350C46 -137 198 14 393 14C497 14 565 -32 606 -96ZM854 -216C849 -202 845 -184 845 -163C845 -64 921 14 1065 14C1179 14 1267 -47 1310 -156C1334 -217 1352 -293 1352 -391C1352 -596 1256 -714 1079 -714C926 -714 819 -611 819 -475C819 -339 920 -242 1066 -242C1146 -242 1198 -277 1227 -315C1216 -172 1157 -88 1069 -88C1017 -88 971 -110 971 -157C971 -169 973 -176 978 -189ZM1082 -350C1012 -350 947 -397 947 -478C947 -559 1012 -606 1082 -606C1152 -606 1214 -559 1214 -478C1214 -397 1152 -350 1082 -350Z"/></svg></h2><span>ເລີ່ມ</span></div></a>
+    <a class="card" href="x9.html"><img src="thumbs/x9.jpg" alt=""><div><h2><svg role="img" aria-label="X9" viewBox="3 -714 1164 728"><path fill="currentColor" d="M175 -700H34L237 -376L3 0H145L308 -270L472 0H613L382 -381L582 -700H448L308 -478ZM669 -216C664 -202 660 -184 660 -163C660 -64 736 14 880 14C994 14 1082 -47 1125 -156C1149 -217 1167 -293 1167 -391C1167 -596 1071 -714 894 -714C741 -714 634 -611 634 -475C634 -339 735 -242 881 -242C961 -242 1013 -277 1042 -315C1031 -172 972 -88 884 -88C832 -88 786 -110 786 -157C786 -169 788 -176 793 -189ZM897 -350C827 -350 762 -397 762 -478C762 -559 827 -606 897 -606C967 -606 1029 -559 1029 -478C1029 -397 967 -350 897 -350Z"/></svg></h2><span>ເລີ່ມ</span></div></a>
+  </div>
+  <a class="btn" href="pirce-xpenglaos.html">ເບິ່ງລາຄາ XPENG</a>
+</main>
+</body>
+</html>
