@@ -5,7 +5,7 @@
 //   photos    ໃສ່ໃນລຸ້ນຍ່ອຍ ຖ້າລໍ້ຂອງ Spec ນັ້ນຕ່າງຈາກລຸ້ນຍ່ອຍອື່ນ (ໃຊ້ຮູບຄົນລະຊຸດ)
 //   wheels    ຂະໜາດລໍ້ (ນິ້ວ), ໃສ່ເມື່ອຢາກໃຫ້ສະແດງ
 //   extraColors   ສີທີ່ຕ້ອງຈ່າຍເພີ່ມ: ຊື່, ລາຄາເພີ່ມ ແລະ note (ຄຳອະທິບາຍ, ບໍ່ໃສ່ກໍໄດ້)
-//   wheelOptions  ລໍ້ໃຫ້ເລືອກ: ຊື່, ລາຄາເພີ່ມ (0 = ລວມແລ້ວ) ແລະ ຊຸດຮູບ. ອັນທຳອິດແມ່ນອັນທີ່ມາກັບລົດ
+//   wheelOptions  ລໍ້ໃຫ້ເລືອກ: ຊື່, ລາຄາເພີ່ມ (0 = ລວມແລ້ວ), ຊຸດຮູບລົດ ແລະ image (ຮູບລໍ້ cars/<image>.jpg). ອັນທຳອິດແມ່ນອັນທີ່ມາກັບລົດ
 //   addOns        ອຸປະກອນເສີມທີ່ເລືອກເພີ່ມໄດ້: ຊື່ ແລະ ລາຄາ
 //   includes      ອຸປະກອນທີ່ລວມໃນລາຄາ
 //   type      ໝວດໃນເມນູ: SUV, Sedan ຫຼື MPV
@@ -16,8 +16,8 @@
 const X9_OPTIONS = {
   extraColors: [{ name: 'Matte Gray', price: 2000 }],
   wheelOptions: [
-    { name: '19 ນິ້ວ', price: 0, photos: 'x9' },
-    { name: '20 ນິ້ວ', price: 2000, photos: 'x9-20' }
+    { name: '19 ນິ້ວ', price: 0, photos: 'x9', image: 'wheel-x9-19' },
+    { name: '20 ນິ້ວ', price: 2000, photos: 'x9-20', image: 'wheel-x9-20' }
   ]
 };
 
@@ -76,8 +76,8 @@ window.XPENG_PRICES = {
               { name: 'Kunlun Cloud Realm', price: 4000 }
             ],
             wheelOptions: [
-              { name: '21 ນິ້ວ Moonblade', price: 0, photos: 'gx' },
-              { name: '22 ນິ້ວ Corona', price: 2000, photos: 'gx-ultra' }
+              { name: '21 ນິ້ວ Moonblade', price: 0, photos: 'gx', image: 'wheel-gx-21-moonblade' },
+              { name: '22 ນິ້ວ Corona', price: 2000, photos: 'gx-ultra', image: 'wheel-gx-22-corona' }
             ],
             addOns: [
               { name: 'ຂັ້ນໄດໄຟຟ້າອັດສະລິຍະ', price: 2000 }
@@ -97,8 +97,8 @@ window.XPENG_PRICES = {
               { name: 'Kunlun Cloud Realm', price: 4000 }
             ],
             wheelOptions: [
-              { name: '21 ນິ້ວ Star Chaser', price: 0, photos: 'gx-ultra-21' },
-              { name: '22 ນິ້ວ Corona', price: 2000, photos: 'gx-ultra' }
+              { name: '21 ນິ້ວ Star Chaser', price: 0, photos: 'gx-ultra-21', image: 'wheel-gx-21-star-chaser' },
+              { name: '22 ນິ້ວ Corona', price: 2000, photos: 'gx-ultra', image: 'wheel-gx-22-corona' }
             ],
             includes: [
               '6 ບ່ອນນັ່ງ (2+2+2)',
