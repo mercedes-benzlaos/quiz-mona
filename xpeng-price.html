@@ -136,10 +136,13 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .ask svg:last-child { margin-left:auto; stroke:currentColor; }
 .ask:hover { background:#beff55; color:var(--ink); }
 .ask:hover svg { stroke:currentColor; }
-.ask:hover svg:last-child { transform:translateX(4px); }
+.ask:hover svg:last-child:not(:first-child) { transform:translateX(4px); }
 a.pay { margin-top:16px; background:none; border:1px solid var(--ink); color:var(--ink); }
 a.pay svg { stroke:currentColor; }
-a.pay + .ask { margin-top:8px; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; }
+.pair .ask { justify-content:center; gap:8px; margin:0; padding:8px; text-align:center; }
+.pair .ask svg:last-child { margin:0; }
+@media (max-width:374px) { .pair .ask { gap:5px; padding:8px 4px; font-size:.95rem; white-space:nowrap; } .pair .ask svg { width:19px; height:19px; } }
 .info a.pay { max-width:360px; }
 .ask:active { background:#a9ea3f; color:var(--ink); }
 .info { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:32px 40px; margin-top:44px; padding-top:24px; border-top:1px solid var(--line); }
@@ -261,12 +264,11 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     const firstWithPhoto = model.versions.find(v => v.colors.length) || model.versions[0];
     const photo = el('img', { className: 'photo', loading: 'lazy', width: 1100, height: 480 });
     const colors = el('div', { className: 'colors' });
-    const ask = el('a', { className: 'ask', target: '_blank', rel: 'noopener' }, el('span', {}, t('ສອບຖາມລຸ້ນນີ້ທາງ WhatsApp', 'Ask about this model on WhatsApp')));
+    const ask = el('a', { className: 'ask', target: '_blank', rel: 'noopener' }, el('span', {}, t('ສອບຖາມ', 'Ask us')));
+    ask.setAttribute('aria-label', t(`ສອບຖາມ ${model.name} ທາງ WhatsApp`, `Ask us about the ${model.name} on WhatsApp`));
     ask.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>');
-    ask.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
-    const pay = el('a', { className: 'ask pay' }, el('span', {}, t('ຄິດໄລ່ຄ່າງວດ', 'Calculate monthly payment')));
+    const pay = el('a', { className: 'ask pay' }, el('span', {}, t('ຄິດໄລ່ຄ່າງວດ', 'Payments')));
     pay.insertAdjacentHTML('afterbegin', CALC);
-    pay.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
     const options = el('div', { className: 'options', hidden: true });
     const chosen = new Set(); // names of add-ons the visitor has ticked
     let color, wheel;
@@ -349,7 +351,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       paint(v);
     }
     choose(firstWithPhoto);
-    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, t('ມາໃໝ່', 'New'))] : []), ...(model.ready ? [el('span', { className: 'tag ready' }, t('ພ້ອມສົ່ງ', 'In stock'))] : [])), photo, colors, ...rows, options, pay, ask);
+    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, t('ມາໃໝ່', 'New'))] : []), ...(model.ready ? [el('span', { className: 'tag ready' }, t('ພ້ອມສົ່ງ', 'In stock'))] : [])), photo, colors, ...rows, options, el('div', { className: 'pair' }, pay, ask));
   }
 
   document.getElementById('lead').textContent = t(`ລາຄາເປັນ USD, ອັບເດດ ${data.updated}`, `Prices in USD, updated ${data.updated}`);
