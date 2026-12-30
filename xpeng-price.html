@@ -34,7 +34,9 @@ nav button:hover span, nav button[aria-expanded=true] span, nav button[data-here
 #panel small { display:block; color:var(--muted); font-size:.95rem; }
 #panel sup { margin-left:6px; color:var(--green); font-size:.75rem; font-weight:600; line-height:0; }
 .right { justify-self:end; display:flex; align-items:center; gap:14px; }
-#lang { padding:6px 0; color:var(--ink); font-size:.95rem; text-underline-offset:4px; white-space:nowrap; }
+#lang { display:flex; align-items:center; gap:8px; min-height:36px; color:var(--ink); font-size:.95rem; font-weight:600; text-decoration:none; white-space:nowrap; }
+#lang svg { width:27px; height:18px; border-radius:3px; box-shadow:0 0 0 1px rgba(0,0,0,.12); }
+#lang:hover { text-decoration:underline; text-underline-offset:4px; }
 .outline { padding:5px 16px; border:1px solid var(--ink); border-radius:3px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap; }
 .outline:hover { background:var(--ink); color:#fff; }
 #news { display:grid; grid-template-columns:1fr 1fr; background:#000; }
@@ -99,7 +101,13 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .options details { margin-top:10px; }
 .options summary { padding:8px 0; cursor:pointer; font-weight:600; }
 .options ul { margin:0 0 6px; padding-left:20px; color:var(--muted); font-size:.95rem; }
-.ask { display:inline-block; margin-top:14px; padding:8px 0; color:var(--green); font-weight:600; text-underline-offset:4px; }
+.ask { display:flex; align-items:center; gap:12px; min-height:56px; margin-top:16px; padding:8px 18px; border-radius:3px; background:var(--ink); color:#fff; font-weight:600; line-height:1.4; text-decoration:none; transition:background .2s, color .2s; }
+.ask svg { flex:none; width:22px; height:22px; fill:none; stroke:#beff55; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s, transform .2s; }
+.ask svg:last-child { margin-left:auto; stroke:currentColor; }
+.ask:hover { background:#beff55; color:var(--ink); }
+.ask:hover svg { stroke:currentColor; }
+.ask:hover svg:last-child { transform:translateX(4px); }
+.ask:active { background:#a9ea3f; color:var(--ink); }
 .info { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:8px 40px; margin-top:44px; padding-top:24px; border-top:1px solid var(--line); }
 .info h2 { margin:0 0 6px; font-size:1.15rem; }
 .info ul { margin:0; padding-left:20px; }
@@ -136,14 +144,14 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   .sign { margin-top:44px; }
 }
 :focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .new img { transition:none; } .new:hover img { transform:none; } }
+@media (prefers-reduced-motion:reduce) { .ask, .ask svg { transition:none; } .ask:hover svg:last-child { transform:none; } html { scroll-behavior:auto; } .new img { transition:none; } .new:hover img { transform:none; } }
 </style>
 </head>
 <body id="top">
 <header><div class="bar">
   <a class="logo" href="#top"><img src="xpeng-logo-black.svg" alt="XPENG"></a>
   <nav id="jump" aria-label="ໝວດລົດ"></nav>
-  <div class="right"><a id="lang" href="?lang=en" lang="en" hreflang="en">English</a><a class="outline chat" target="_blank" rel="noopener" data-en="Contact us">ສອບຖາມ</a></div>
+  <div class="right"><a id="lang" href="?lang=en" lang="en" hreflang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</a><a class="outline chat" target="_blank" rel="noopener" data-en="Contact">ສອບຖາມ</a></div>
 </div><div id="panel" hidden></div></header>
 <div id="news"></div>
 <main>
@@ -181,7 +189,9 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     document.querySelector('meta[name=description]').content = 'Prices, range and colours of every XPENG model in Laos';
     document.getElementById('jump').setAttribute('aria-label', 'Car types');
     document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset.en; });
-    Object.assign(document.getElementById('lang'), { textContent: 'ລາວ', href: location.pathname, lang: 'lo', hreflang: 'lo' });
+    const a = Object.assign(document.getElementById('lang'), { href: location.pathname, lang: 'lo', hreflang: 'lo' });
+    a.setAttribute('aria-label', 'ພາສາລາວ');
+    a.innerHTML = '<svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#ce1126" d="M0 0h60v40H0z"/><path fill="#002868" d="M0 10h60v20H0z"/><circle cx="30" cy="20" r="8" fill="#fff"/></svg>ລາວ';
   }
   const swatch = {
     'Nebula White': '#eceef0', 'Arctic White': '#f1f2f3', 'Mount Everest White': '#f1f2f3',
@@ -201,7 +211,9 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     const firstWithPhoto = model.versions.find(v => v.colors.length) || model.versions[0];
     const photo = el('img', { className: 'photo', loading: 'lazy', width: 1100, height: 480 });
     const colors = el('div', { className: 'colors' });
-    const ask = el('a', { className: 'ask', target: '_blank', rel: 'noopener' }, t('ສອບຖາມລຸ້ນນີ້ທາງ WhatsApp', 'Ask about this model on WhatsApp'));
+    const ask = el('a', { className: 'ask', target: '_blank', rel: 'noopener' }, el('span', {}, t('ສອບຖາມລຸ້ນນີ້ທາງ WhatsApp', 'Ask about this model on WhatsApp')));
+    ask.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>');
+    ask.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
     const options = el('div', { className: 'options', hidden: true });
     const chosen = new Set(); // names of add-ons the visitor has ticked
     let color, wheel;
