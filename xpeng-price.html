@@ -28,7 +28,8 @@ nav button:hover span, nav button[aria-expanded=true] span, nav button[data-here
 #panel li { flex:0 1 270px; }
 #panel a { display:block; padding:10px 12px; border-radius:4px; color:var(--ink); text-decoration:none; }
 #panel a:hover { background:var(--bg); }
-#panel img { display:block; width:100%; height:auto; aspect-ratio:1100/480; object-fit:contain; mix-blend-mode:multiply; }
+#panel img { display:block; width:100%; height:auto; aspect-ratio:7/3; object-fit:contain; mix-blend-mode:multiply; }
+#panel img.angled { padding:0 9%; }
 #panel b { font-weight:600; font-size:1.1rem; }
 #panel small { display:block; color:var(--muted); font-size:.95rem; }
 #panel sup { margin-left:6px; color:var(--green); font-size:.75rem; font-weight:600; line-height:0; }
@@ -275,7 +276,7 @@ footer { background:var(--ink); color:#fff; }
   function menuItem(m) {
     const v = m.versions.find(x => x.colors.length) || m.versions[0];
     return el('li', {}, el('a', { href: '#' + m.photos, onclick: close },
-      el('img', { src: `cars/${v.photos || m.photos}-${slug(v.colors[0])}.jpg`, alt: '', width: 1100, height: 480 }),
+      el('img', { src: `cars/${m.side || `${v.photos || m.photos}-${slug(v.colors[0])}`}.jpg`, className: m.side ? '' : 'angled', alt: '', width: 700, height: 300 }),
       el('b', {}, m.name), ...(m.banner ? [el('sup', {}, 'NEW')] : []),
       el('small', {}, `ເລີ່ມຕົ້ນ ${usd(Math.min(...m.versions.map(x => x.price)))}`)));
   }
