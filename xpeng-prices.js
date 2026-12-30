@@ -1,0 +1,54 @@
+// ລາຄາ XPENG ທັງໝົດຢູ່ໄຟລ໌ນີ້ໄຟລ໌ດຽວ. ແກ້ບ່ອນນີ້ ແລ້ວໜ້າ xpeng-price.html ຈະປ່ຽນຕາມ.
+//   price     ລາຄາຂາຍ (USD)          oldPrice  ລາຄາກ່ອນຫຼຸດ (ໃສ່ສະເພາະລຸ້ນທີ່ມີ Flash Sale)
+//   range     ໄລຍະທາງ (km)           test      ມາດຕະຖານ WLTP ຫຼື CLTC
+//   plug      ຫົວສາກ                 erev      true ຖ້າເປັນ Extended Range (ມີເຄື່ອງປັ່ນໄຟ)
+//   colors    ຊື່ໄຟລ໌ໃນ cars/<photos>-<ສີ>.jpg. ປ່ອຍ [] ຖ້າຍັງບໍ່ຢືນຢັນສີ
+window.XPENG_PRICES = {
+  updated: '30/12/2026',
+  whatsapp: '8562059977422',
+  finance: ['ຈ່າຍກ່ອນ 20%', 'ໄລຍະ 5 ປີ (60 ເດືອນ)', 'ດອກເບ້ຍ 0.71%'],
+  sections: [
+    {
+      title: 'ມີໃນສາງ', titleEn: 'In stock',
+      models: [
+        { name: 'MONA M03', photos: 'm03', versions: [
+          { name: 'Long Range Plus', price: 29800, range: 540, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black', 'Stellar Purple', 'Star Beige', 'Yingluo Pink', 'Avocado Green'] }
+        ] },
+        { name: 'G6', photos: 'g6', versions: [
+          { name: 'Standard', price: 49500, range: 435, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Midnight Black'] },
+          { name: 'Long Range', price: 53900, range: 570, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Fiery Orange'] },
+          { name: 'Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'] }
+        ] },
+        { name: 'G9', photos: 'g9', versions: [
+          { name: 'Long Range', price: 66300, range: 570, test: 'WLTP', plug: 'CCS2', colors: [] },
+          { name: 'Performance', price: 74300, range: 540, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'] }
+        ] },
+        { name: 'P7', photos: 'p7', versions: [
+          { name: 'Long Range', price: 52300, oldPrice: 57500, range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'] }
+        ] },
+        { name: 'The Next P7', photos: 'next-p7', versions: [
+          { name: '', price: 48000, range: 702, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
+        ] },
+        { name: 'New X9', photos: 'x9', versions: [
+          { name: 'Long Range Max', price: 69800, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'] },
+          { name: 'Super Long Range', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Matte Gray', 'Midnight Black'] },
+          { name: 'EREV', price: 77600, range: 1602, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Nebula White', 'Matte Gray', 'Midnight Black'] }
+        ] }
+      ]
+    },
+    {
+      title: 'ມາໃໝ່ 12/2026', titleEn: 'New arrival',
+      models: [
+        { name: 'L03', photos: 'l03', versions: [
+          { name: 'Standard Range', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
+          { name: 'REEV Long Range', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
+          { name: 'Long Range Ultra', price: 43800, range: 480, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'] }
+        ] },
+        { name: 'GX', photos: 'gx', versions: [
+          { name: 'Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'] },
+          { name: 'Ultra Flagship Edition', price: 88800, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black', 'Danxiahong', 'Fjord Gray'] }
+        ] }
+      ]
+    }
+  ]
+};
