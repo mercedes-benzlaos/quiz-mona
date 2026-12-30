@@ -228,6 +228,9 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 </div>
 </footer>
 <script src="xpeng-prices.js?v=4"></script>
+<script src="register-config.js"></script>
+<script src="register-core.js"></script>
+<script src="leads.js" data-brand="xpeng"></script>
 <script>
   const data = window.XPENG_PRICES;
   // ?lang=en shows the same page in English. t() holds both texts; tr() looks up text from the price file.
@@ -289,6 +292,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       ask.href = chat(t(`ສະບາຍດີ, ສົນໃຈ XPENG ${full}`, `Hello, I am interested in the XPENG ${full}`) + (extras.length || wheels.length || addOns.length
         ? `\n${t('ສີ', 'Colour')}: ${color}${wheel ? `\n${t('ລໍ້', 'Wheels')}: ${tr(wheel.name)}` : ''}${picked.length ? `\n${t('ອຸປະກອນເສີມ', 'Extras')}: ${picked.map(o => tr(o.name)).join(', ')}` : ''}\n${t('ລາຄາລວມ', 'Total price')}: ${usd(total)}`
         : t(` ລາຄາ ${usd(version.price)}`, `, price ${usd(version.price)}`)));
+      ask.dataset.lead = JSON.stringify({ from: 'ໜ້າລາຄາ', model: `XPENG ${full}`, options: [color, wheel && `ລໍ້ ${wheel.name}`, ...picked.map(o => o.name)].filter(Boolean).join(', '), price: total });
       // The calculator opens on exactly this choice.
       pay.href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color, ...(wheel ? { wheel: wheels.indexOf(wheel) } : {}), ...(picked.length ? { extras: picked.map(o => addOns.indexOf(o)).join('-') } : {}) });
       paintOptions(version, extras, wheels, full, added, total);
@@ -355,7 +359,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   }
 
   document.getElementById('lead').textContent = t(`ລາຄາເປັນ USD, ອັບເດດ ${data.updated}`, `Prices in USD, updated ${data.updated}`);
-  document.querySelectorAll('.chat').forEach(a => a.href = chat(t('ສະບາຍດີ, ຂໍສອບຖາມລົດ XPENG', 'Hello, I would like to ask about XPENG cars')));
+  document.querySelectorAll('.chat').forEach(a => { a.href = chat(t('ສະບາຍດີ, ຂໍສອບຖາມລົດ XPENG', 'Hello, I would like to ask about XPENG cars')); a.dataset.lead = JSON.stringify({ from: 'ປຸ່ມຕິດຕໍ່' }); });
   document.querySelectorAll('[data-call]').forEach(a => { a.href = 'tel:+' + data.whatsapp; });
   document.querySelector('.tel').textContent = data.phone;
 
@@ -366,6 +370,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
         el('div', { className: 'act' }, el('a', { className: 'go', href: '#' + m.photos }, t('ລາຍລະອຽດ', 'Details')), el('a', { className: 'talk', target: '_blank', rel: 'noopener', href: chat(t(`ສະບາຍດີ, ສົນໃຈ XPENG ${m.name}`, `Hello, I am interested in the XPENG ${m.name}`)) }))));
     slide.querySelector('.go').insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
     slide.querySelector('.talk').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/></svg>';
+    slide.querySelector('.talk').dataset.lead = JSON.stringify({ from: 'ລົດມາໃໝ່', model: `XPENG ${m.name}` });
     slide.querySelector('.talk').setAttribute('aria-label', `WhatsApp, ${m.name}`);
     document.getElementById('news').append(slide);
   });
