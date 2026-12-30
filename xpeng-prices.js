@@ -125,7 +125,7 @@ window.XPENG_PRICES = {
         ] }
     ] },
     { name: 'The Next P7', type: 'Sedan', ready: true, photos: 'next-p7', side: 'side-next-p7', versions: [
-      { name: '', price: 48600, range: 720, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
+      { name: '', price: 48600, range: 702, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
     ] },
     { name: 'P7', type: 'Sedan', ready: true, photos: 'p7', side: 'side-p7', versions: [
       { name: 'Long Range', price: 52300, oldPrice: 57500, saleNote: 'ຈົນກວ່າລົດຈະໝົດ', range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'] }
