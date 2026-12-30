@@ -15,6 +15,7 @@
     [data-lang-switch] { display:inline-flex; width:auto; align-items:center; min-height:38px; margin:0; padding:6px 12px; border:1px solid; border-color:color-mix(in srgb,currentColor 40%,transparent); border-radius:99px; background:none; color:inherit; font:600 15px/1.4 'Figtree','Noto Sans Lao',sans-serif; white-space:nowrap; cursor:pointer; }
     [data-lang-switch] > span { display:inline-flex; align-items:center; gap:8px; padding:0; }
     [data-lang-switch] svg { display:block; width:26px; height:17px; border-radius:3px; }
+    [data-lang-switch][hidden] { display:none; }
     [data-lang-switch]:hover { border-color:currentColor; }`;
   document.head.append(style);
 

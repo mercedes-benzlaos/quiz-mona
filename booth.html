@@ -74,6 +74,7 @@ button:disabled { opacity:.6; cursor:wait; }
   <div>
     <label class="field"><span data-l="lo">ຊື່</span><span data-l="en" lang="en">Name</span><input name="name" maxlength="80"></label>
     <label class="field"><span data-l="lo">ເບີໂທ</span><span data-l="en" lang="en">Phone</span><input name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="020 XXXX XXXX"></label>
+    <label class="field"><span data-l="lo">ຊື່ງານ</span><span data-l="en" lang="en">Event name</span><input name="event" maxlength="60"></label>
     <label class="check"><input type="checkbox" name="consent"><span><span data-l="lo">ຂ້ອຍຍິນຍອມໃຫ້ <span class="company"></span> ເກັບຊື່, ເບີໂທ ແລະ ຄະແນນ ເພື່ອຈັດກິດຈະກຳ ແລະ ມອບລາງວັນ (ຈຳເປັນ)</span><span data-l="en" lang="en">I agree that <span class="company"></span> may keep my name, phone number and score to run this activity and award prizes (required)</span></span></label>
     <label class="check"><input type="checkbox" name="contact"><span><span data-l="lo">ໃຫ້ຕິດຕໍ່ກັບເລື່ອງລົດ ແລະ ໂປຣໂມຊັນໄດ້ (ບໍ່ບັງຄັບ)</span><span data-l="en" lang="en">You may contact me about cars and promotions (optional)</span></span></label>
     <p class="error" role="alert"></p>
@@ -112,6 +113,7 @@ button:disabled { opacity:.6; cursor:wait; }
 
   function show(id, brand) {
     form.hidden = true;
+    document.querySelector('header [data-lang-switch]').hidden = true; // language is chosen before starting
     const section = document.getElementById(id);
     section.hidden = false;
     section.querySelector('.fb').href = pages[brand].url;
@@ -147,22 +149,23 @@ button:disabled { opacity:.6; cursor:wait; }
   else if (brands.every(locked)) show('played', brands[0]);
   else reset();
 
-  form.onsubmit = async event => {
-    event.preventDefault();
+  form.onsubmit = async submitted => {
+    submitted.preventDefault();
     if (button.disabled) return;
     const f = form.elements, game = chosen();
-    const name = f.name.value.trim(), phone = Registration.cleanPhone(f.phone.value);
+    const name = f.name.value.trim(), phone = Registration.cleanPhone(f.phone.value), event = f.event.value.trim();
     error.textContent = '';
     if (!game) { error.innerHTML = L('ກະລຸນາເລືອກເກມກ່ອນ', 'Please choose a quiz'); return; }
     if (locked(game.dataset.brand)) return show('played', game.dataset.brand);
     if (!name) { error.innerHTML = L('ກະລຸນາໃສ່ຊື່', 'Please enter your name'); return f.name.focus(); }
     if (!phone) { error.innerHTML = L('ເບີໂທບໍ່ຖືກຕ້ອງ', 'Please check your phone number'); return f.phone.focus(); }
+    if (!event) { error.innerHTML = L('ກະລຸນາໃສ່ຊື່ງານ', 'Please enter the event name'); return f.event.focus(); }
     if (!f.consent.checked) { error.innerHTML = L('ກະລຸນາກົດຍິນຍອມກ່ອນ', 'Please tick the consent box'); return; }
     button.disabled = true;
     button.innerHTML = L('ກຳລັງບັນທຶກ...', 'Saving...');
     try {
       const { brand, quiz } = game.dataset;
-      const { id } = await Registration.send({ action: 'register', brand, quiz, name, phone, model: '', consent: true, contact: f.contact.checked });
+      const { id } = await Registration.send({ action: 'register', brand, quiz, name, phone, event, model: '', consent: true, contact: f.contact.checked });
       sessionStorage.setItem('booth_player', JSON.stringify({ id, brand, quizPage: game.value }));
       follow();
     } catch {
