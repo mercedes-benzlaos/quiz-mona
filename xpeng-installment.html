@@ -106,10 +106,10 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
   </div>
 </main>
 <a id="peek" href="#result"><span><span data-l="lo">ຄ່າງວດຕໍ່ເດືອນ</span><span data-l="en" lang="en">Monthly payment</span></span><b></b></a>
-<script src="xpeng-prices.js?v=2"></script>
+<script src="xpeng-prices.js?v=3"></script>
 <script>
   // Cars, prices and loan terms all come from xpeng-prices.js; nothing is typed in here.
-  const data = window.XPENG_PRICES, loan = data.loan;
+  const data = window.XPENG_PRICES, loan = data.credit;
   const $ = id => document.getElementById(id);
   const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
   const tr = s => t(s, data.english[s] || s.replace(/([\d.]+) ນິ້ວ/g, '$1-inch'));
@@ -120,7 +120,12 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
 
   // Same rule as the sales team's table: flat interest on the financed amount every month.
   // Worked out in whole numbers so a half cent always rounds the same way.
-  const monthly = (financed, months) => Math.round(financed * (10000 + Math.round(loan.rate * 100) * months) / (100 * months)) / 100;
+  const monthly = (financed, months, rate) => Math.round(financed * (10000 + Math.round(rate * 100) * months) / (100 * months)) / 100;
+  // The rate depends on the term and on the highest down payment step that has been reached.
+  const rateFor = (price, down, months) => {
+    const step = Math.max(...Object.keys(loan.rates).map(Number).filter(d => down * 100 >= price * d));
+    return loan.rates[step][loan.months.indexOf(months)];
+  };
 
   const ask = new URLSearchParams(location.search);
   const model0 = data.models.find(m => m.photos === ask.get('model')) || data.models[0];
@@ -129,7 +134,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     extras: new Set((ask.get('extras') || '').split('-').filter(Boolean).map(Number)),
     amount: +ask.get('amount') || null, // typed by the customer; null while one of the % buttons is in use
     down: loan.downs.includes(+ask.get('down')) ? +ask.get('down') : loan.downs[0],
-    months: loan.months.includes(+ask.get('months')) ? +ask.get('months') : Math.max(...loan.months)
+    months: loan.months.includes(+ask.get('months')) ? +ask.get('months') : loan.usual
   };
 
   const plus = o => o.price ? ` (+${usd(o.price)})` : '';
@@ -152,8 +157,8 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     const lowest = Math.min(...loan.downs), least = Math.ceil(price * lowest / 100);
     const own = s.amount !== null, low = own && s.amount < least, enough = own && s.amount >= price;
     const down = own ? Math.min(Math.max(s.amount, least), price) : Math.round(price * s.down) / 100;
-    const share = own ? +(down / price * 100).toFixed(1) : s.down, financed = Math.round((price - down) * 100) / 100;
-    const pay = monthly(financed, s.months), interest = Math.round(financed * loan.rate * s.months) / 100;
+    const share = own ? Math.floor(down * 1000 / price) / 10 : s.down, financed = Math.round((price - down) * 100) / 100;
+    const rate = rateFor(price, down, s.months), pay = monthly(financed, s.months, rate), interest = Math.round(financed * Math.round(rate * 100) * s.months / 100) / 100;
 
     $('photo').src = `cars/${wheel ? wheel.photos : version.photos || model.photos}-${slug(color.name)}.jpg`;
     $('photo').alt = `${full}, ${color.name}`;
@@ -186,7 +191,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     };
     loan.downs.forEach((d, i) => chip($('downs'), i, !own && d === s.down, [`${d}%`], () => { s.down = d; s.amount = null; }));
     loan.months.forEach((m, i) => chip($('terms'), i, m === s.months, [
-      el('span', {}, t(`${m} ເດືອນ `, `${m} months `), el('small', {}, t(`(${m / 12} ປີ)`, `(${m / 12} ${m === 12 ? 'year' : 'years'})`))), el('b', {}, cents(monthly(financed, m)))
+      el('span', {}, t(`${m} ເດືອນ `, `${m} months `), el('small', {}, t(`(${m / 12} ປີ)`, `(${m / 12} ${m === 12 ? 'year' : 'years'})`))), el('b', {}, cents(monthly(financed, m, rateFor(price, down, m))))
     ], () => { s.months = m; }));
 
     $('pay').textContent = $('peek').lastElementChild.textContent = cents(pay);
@@ -196,7 +201,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
       line(t('ລາຄາລົດ', 'Car price') + (added.length ? t(' (ລວມ option)', ' (with options)') : ''), usd(price)),
       line(t(`ເງິນຈ່າຍກ່ອນ ${share}%`, `Down payment ${share}%`), usd(down)),
       line(t('ຍອດຈັດໄຟແນນ', 'Amount financed'), usd(financed)),
-      line(t(`ດອກເບ້ຍ ${loan.rate}% ຕໍ່ເດືອນ (ຄົງທີ່)`, `Interest, ${loan.rate}% flat per month`), cents(interest)),
+      line(t(`ດອກເບ້ຍ ${rate}% ຕໍ່ເດືອນ (ຄົງທີ່)`, `Interest, ${rate}% flat per month`), cents(interest)),
       line(t('ຈ່າຍລວມທັງໝົດ', 'Total to pay'), cents(price + interest), 'all'));
 
     const wants = [t('ສີ', 'Colour') + ': ' + color.name, ...(wheel ? [t('ລໍ້', 'Wheels') + ': ' + tr(wheel.name)] : []), ...(picked.length ? [t('ອຸປະກອນເສີມ', 'Extras') + ': ' + picked.map(o => tr(o.name)).join(', ')] : [])];
@@ -205,6 +210,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
       t('ລາຄາ', 'Price') + ': ' + usd(price),
       t(`ຈ່າຍກ່ອນ ${share}%`, `Down payment ${share}%`) + ': ' + usd(down),
       t('ໄລຍະຜ່ອນ', 'Term') + ': ' + t(`${s.months} ເດືອນ`, `${s.months} months`),
+      t('ດອກເບ້ຍ', 'Interest') + ': ' + t(`${rate}% ຕໍ່ເດືອນ`, `${rate}% per month`),
       t('ຄ່າງວດຕໍ່ເດືອນ', 'Monthly payment') + ': ' + cents(pay)
     ].join('\n'));
 

@@ -227,7 +227,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   <div class="sign"><img src="xpeng-logo-white.svg" alt="XPENG Laos"><a href="#top" data-en="Back to top">ກັບຂຶ້ນເທິງ</a></div>
 </div>
 </footer>
-<script src="xpeng-prices.js?v=2"></script>
+<script src="xpeng-prices.js?v=3"></script>
 <script>
   const data = window.XPENG_PRICES;
   // ?lang=en shows the same page in English. t() holds both texts; tr() looks up text from the price file.
@@ -397,10 +397,11 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   news.addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', mark);
   mark();
-  const { rate, downs, months } = data.loan, longest = Math.max(...months);
+  const { downs, months, rates } = data.credit, longest = Math.max(...months), all = Object.values(rates).flat();
+  const from = Math.min(...all), to = Math.max(...all);
   [t(`ຈ່າຍກ່ອນເລີ່ມຕົ້ນ ${Math.min(...downs)}%`, `Down payment from ${Math.min(...downs)}%`),
     t(`ຜ່ອນໄດ້ສູງສຸດ ${longest / 12} ປີ (${longest} ເດືອນ)`, `Up to ${longest / 12} years (${longest} months)`),
-    t(`ດອກເບ້ຍ ${rate}% ຕໍ່ເດືອນ (ຄົງທີ່)`, `${rate}% flat interest per month`)
+    t(`ດອກເບ້ຍຄົງທີ່ ${from}% ຫາ ${to}% ຕໍ່ເດືອນ, ຕາມເງິນດາວ ແລະ ໄລຍະຜ່ອນ`, `Flat interest of ${from}% to ${to}% per month, depending on down payment and term`)
   ].forEach(f => document.getElementById('finance').append(el('li', {}, f)));
   document.getElementById('calc').href = `xpeng-installment.html?lang=${t('lo', 'en')}`;
   // One section per body type, in the order the types and models appear in the data file.
