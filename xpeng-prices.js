@@ -11,6 +11,16 @@
 //   type      ໝວດໃນເມນູ: SUV, Sedan ຫຼື MPV
 //   banner    ຮູບໃຫຍ່ຂ້າງເທິງໜ້າ. ໃສ່ໃຫ້ລຸ້ນໃດ ລຸ້ນນັ້ນຈະຂຶ້ນປ້າຍ "ມາໃໝ່". ລຶບອອກເມື່ອບໍ່ໃໝ່ແລ້ວ
 //   colors    ຊື່ໄຟລ໌ໃນ cars/<photos>-<ສີ>.jpg. ປ່ອຍ [] ຖ້າຍັງບໍ່ຢືນຢັນສີ
+
+// option ຂອງ X9 ທຸກລຸ້ນ. ແກ້ບ່ອນນີ້ບ່ອນດຽວ
+const X9_OPTIONS = {
+  extraColors: [{ name: 'Matte Gray', price: 2000 }],
+  wheelOptions: [
+    { name: '19 ນິ້ວ', price: 0, photos: 'x9' },
+    { name: '20 ນິ້ວ', price: 2000, photos: 'x9-20' }
+  ]
+};
+
 window.XPENG_PRICES = {
   updated: '30/12/2026',
   whatsapp: '8562059977422',
@@ -38,9 +48,9 @@ window.XPENG_PRICES = {
           { name: '', price: 48600, range: 720, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
         ] },
         { name: 'New X9', type: 'MPV', photos: 'x9', versions: [
-          { name: 'Long Range Max', price: 69800, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'] },
-          { name: 'Super Long Range', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Matte Gray', 'Midnight Black'] },
-          { name: 'EREV', price: 77600, range: 1602, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Nebula White', 'Matte Gray', 'Midnight Black'] }
+          { name: 'Long Range Max', price: 69800, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
+          { name: 'Super Long Range', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
+          { name: 'EREV', price: 77600, range: 1602, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS }
         ] }
       ]
     },
