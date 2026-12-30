@@ -63,7 +63,7 @@
             background: var(--glass);
             backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
             border: 1px solid var(--glass-border);
-            border-radius: 30px; padding: 40px; width: 85%; max-width: 450px;
+            border-radius: 30px; padding: 40px clamp(22px, 6vw, 40px); width: 92%; max-width: 530px; box-sizing: border-box;
             text-align: center; position: relative;
         }
 
@@ -133,14 +133,15 @@
             <div id="normal-view" class="hidden">
                 <h2 class="lao-text" style="font-size: 1.5rem; margin: 0;">ຂອບໃຈທີ່ຮ່ວມກິດຈະກຳ</h2>
                 <p id="score-summary" style="font-size: 0.8rem; opacity: 0.6; margin-top: 10px;"></p>
+                <p id="tries-left" class="lao-text" style="font-size: 0.9rem; color: #ffb703;"></p>
             </div>
 
             <div id="already-claimed-view" class="hidden">
                 <div class="icon-box-circle" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border);">
                     <i data-lucide="check-circle-2" style="color: var(--primary-lime);"></i>
                 </div>
-                <h2 class="lao-text" style="font-size: 1.8rem; margin: 0;">ທ່ານໄດ້ຮັບລາງວັນແລ້ວ</h2>
-                <p style="font-size: 0.9rem; margin-bottom: 30px; opacity: 0.8;">You have already claimed your reward.</p>
+                <h2 class="lao-text" style="font-size: 1.8rem; margin: 0;">ທ່ານໄດ້ຮ່ວມກິດຈະກຳແລ້ວ</h2>
+                <p style="font-size: 0.9rem; margin-bottom: 30px; opacity: 0.8;">You have already completed the quiz or used all attempts.</p>
                 <div style="background: rgba(190, 255, 85, 0.05); padding: 25px; border-radius: 20px; border: 1px solid rgba(190, 255, 85, 0.2);">
                     <p class="lao-text" style="font-size: 0.9rem; margin: 0 0 15px 0;">ຕິດຕາມກິດຈະກຳໃໝ່ໆໄດ້ທີ່ເພຈ</p>
                     <a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" style="text-decoration: none;">
@@ -165,6 +166,7 @@
 <script>
     // 1. CONFIGURATION
     const LOCK_DURATION = 8 * 60 * 60 * 1000; // Change to 8 * 60 * 60 * 1000 for 8 hours
+    const maxAttemptsAllowed = 3; // shared by all XPENG quizzes on the same phone
     const quizData = [
         { qLao: "ລົດຄັນນີ້ມີຊື່ລຸ້ນວ່າຫຍັງ?", qEn: "What is the name of this car?", a: ["XPENG MONA M03", "XPENG G9", "XPENG G6", "XPENG P7"], correct: 0 },
         { qLao: "ລົດຄັນນີ້ລາຄາເທົ່າໃດ?", qEn: "How much is this car?", a: ["27.500 $", "29.800 $", "30.800 $", "39.800 $"], correct: 1 },
@@ -201,6 +203,7 @@
                 console.log(`Locked for another ${hoursLeft}h ${minsLeft}m ${secsLeft}s`);
             } else {
                 localStorage.removeItem('xpeng_quiz_won_time');
+                localStorage.removeItem('xpeng_quiz_attempts');
             }
         }
         lucide.createIcons();
@@ -270,6 +273,9 @@
     }
 
     function showResults() {
+        const attempts = (parseInt(localStorage.getItem('xpeng_quiz_attempts')) || 0) + 1;
+        localStorage.setItem('xpeng_quiz_attempts', attempts);
+
         document.getElementById("quiz-step").classList.add("animate-out");
         setTimeout(() => {
             document.getElementById("quiz-step").classList.add("hidden");
@@ -290,6 +296,14 @@
                 document.getElementById("normal-view").classList.remove("hidden");
                 document.getElementById("score-summary").innerText = `Total Score: ${score} / ${quizData.length}`;
                 iconEl.setAttribute('data-lucide', 'zap');
+                const triesLeft = maxAttemptsAllowed - attempts;
+                document.getElementById("tries-left").innerText = triesLeft > 0
+                    ? `ທ່ານຍັງມີໂອກາດແກ້ໂຕອີກ ${triesLeft} ຄັ້ງ! / Tries left: ${triesLeft}`
+                    : 'ໝົດໂອກາດຫຼິ້ນແລ້ວ / No tries left';
+                if (triesLeft <= 0) {
+                    localStorage.setItem('xpeng_quiz_won_time', new Date().getTime());
+                    document.getElementById("restart-btn").classList.add("hidden");
+                }
             }
             lucide.createIcons();
 

@@ -86,13 +86,13 @@ button:disabled { opacity:.6; cursor:wait; }
 <script src="register-config.js"></script>
 <script src="register-core.js"></script>
 <script>
-  // QR codes open booth.html?brand=xpeng or ?brand=mercedes. Without a brand it shows both.
+  // QR codes open booth.html?brand=xpeng or ?brand=mercedes-benz. Without a brand it shows both.
   const form = document.querySelector('form');
   const error = document.querySelector('.error');
   const button = form.querySelector('button');
   const company = document.getElementById('company');
   const names = { xpeng: 'XPENG Laos', mercedes: 'Mercedes-Benz Laos' };
-  const only = new URLSearchParams(location.search).get('brand');
+  const only = (new URLSearchParams(location.search).get('brand') || '').replace('mercedes-benz', 'mercedes');
   const brands = names[only] ? [only] : Object.keys(names);
 
   document.querySelectorAll('[data-for]').forEach(el => { if (!brands.includes(el.dataset.for)) el.remove(); });
