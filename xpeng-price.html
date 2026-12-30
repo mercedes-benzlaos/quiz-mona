@@ -82,11 +82,10 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .picks button[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
 .picks.one { grid-template-columns:1fr; }
 .picks i { flex:none; width:28px; height:28px; border-radius:50%; border:1px solid rgba(0,0,0,.25); background:var(--c); }
-.picks.wheels button { flex-direction:column; gap:8px; padding:6px 4px; border:0; text-align:center; }
-.picks.wheels button[aria-pressed=true] { box-shadow:none; }
-.picks.wheels img { width:72px; height:72px; margin:8px; border-radius:50%; }
-.picks.wheels button:hover img { box-shadow:0 0 0 6px #fff, 0 0 0 7px #9a9a92; }
-.picks.wheels button[aria-pressed=true] img { box-shadow:0 0 0 6px #fff, 0 0 0 8px var(--ink); }
+.picks.wheels button { gap:12px; padding:10px; }
+.picks.wheels img { flex:none; width:60px; height:60px; border-radius:50%; }
+@media (max-width:480px) { .picks.wheels button { gap:8px; padding:8px; } .picks.wheels img { width:46px; height:46px; } }
+@media (max-width:389px) { .picks.wheels { grid-template-columns:1fr; } }
 .picks small { display:block; color:var(--muted); font-size:.85rem; }
 .picks b { display:block; font-weight:600; }
 .sum { margin:0; border-top:1px solid var(--line); padding-top:10px; font-variant-numeric:tabular-nums; }
@@ -222,7 +221,7 @@ footer { background:var(--ink); color:#fff; }
         // Tapping a chosen extra colour again goes back to an included one.
         return pick(c, c.name === color, [dot], () => { color = c.name === color ? version.colors[0] : c.name; });
       })));
-      if (wheels.length) parts.push(el('h4', {}, 'ລໍ້'), el('div', { className: 'picks wheels' }, ...wheels.map(w => pick(w, w === wheel, [el('img', { src: `cars/${w.image}.jpg`, alt: '', width: 72, height: 72 })], () => { wheel = w; }))));
+      if (wheels.length) parts.push(el('h4', {}, 'ລໍ້'), el('div', { className: 'picks wheels' }, ...wheels.map(w => pick(w, w === wheel, [el('img', { src: `cars/${w.image}.jpg`, alt: '', width: 60, height: 60 })], () => { wheel = w; }))));
       if (addOns.length) parts.push(el('h4', {}, 'ອຸປະກອນເສີມ'), el('div', { className: 'picks one' }, ...addOns.map(o =>
         pick(o, chosen.has(o.name), [], () => { if (!chosen.delete(o.name)) chosen.add(o.name); }))));
       const line = (name, price, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, price));
