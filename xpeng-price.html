@@ -141,7 +141,7 @@ footer { background:var(--ink); color:#fff; }
       const known = version.colors.length > 0;
       const list = known ? version.colors : firstWithPhoto.colors;
       if (!list.includes(color)) color = list[0];
-      photo.src = `cars/${model.photos}-${slug(color)}.jpg`;
+      photo.src = `cars/${version.photos || model.photos}-${slug(color)}.jpg`;
       photo.alt = known ? `XPENG ${full} ສີ ${color}` : `XPENG ${model.name}`;
       colors.replaceChildren();
       if (!known) return colors.append(el('span', {}, 'ສອບຖາມສີທີ່ມີກັບພະນັກງານ'));
