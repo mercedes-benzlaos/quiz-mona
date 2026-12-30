@@ -43,6 +43,7 @@ nav button:hover span, nav button[aria-expanded=true] span, nav button[data-here
 .new:hover img { transform:scale(1.03); }
 .new div + div { padding:18px clamp(20px,2.4vw,36px) 24px; }
 .tag { display:inline-block; padding:2px 12px; border-radius:3px; background:#beff55; color:#0e0e0c; font-size:.95rem; font-weight:600; }
+.tag.ready { padding:1px 11px; border:1px solid var(--line); background:none; font-weight:400; }
 .new strong { display:block; margin-top:8px; font-size:clamp(2rem,3.6vw,3rem); line-height:1.15; font-weight:600; letter-spacing:-.02em; }
 .new em { margin:0 clamp(20px,2.4vw,36px) 26px 0; padding:7px 20px; border:1px solid #fff; border-radius:3px; font-style:normal; font-weight:600; white-space:nowrap; }
 .new:hover em { background:#fff; color:#0e0e0c; }
@@ -246,14 +247,14 @@ footer { background:var(--ink); color:#fff; }
       paint(v);
     }
     choose(firstWithPhoto);
-    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, 'ມາໃໝ່')] : [])), photo, colors, ...rows, options, ask);
+    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, 'ມາໃໝ່')] : []), ...(model.ready ? [el('span', { className: 'tag ready' }, 'ພ້ອມສົ່ງ')] : [])), photo, colors, ...rows, options, ask);
   }
 
   document.getElementById('lead').textContent = `ລາຄາເປັນ USD, ອັບເດດ ${data.updated}`;
   document.querySelectorAll('.chat').forEach(a => a.href = chat('ສະບາຍດີ, ຂໍສອບຖາມລົດ XPENG'));
   Object.assign(document.getElementById('tel'), { textContent: data.phone, href: 'tel:+' + data.whatsapp });
 
-  data.sections.flatMap(s => s.models).filter(m => m.banner).forEach(m => {
+  data.models.filter(m => m.banner).forEach(m => {
     const from = Math.min(...m.versions.map(v => v.price));
     document.getElementById('news').append(el('a', { className: 'new', href: '#' + m.photos },
       el('div', { className: 'pic' }, el('img', { src: m.banner, alt: '' })),
@@ -261,13 +262,14 @@ footer { background:var(--ink); color:#fff; }
       el('em', {}, 'ເບິ່ງລາຄາ')));
   });
   data.finance.forEach(t => document.getElementById('finance').append(el('li', {}, t)));
-  data.sections.forEach(s => {
-    document.getElementById('list').append(el('section', {}, el('h2', {}, s.title, el('small', {}, s.titleEn)), el('div', { className: 'models' }, ...s.models.map(card))));
+  // One section per body type, in the order the types and models appear in the data file.
+  const types = [...new Set(data.models.map(m => m.type))].map(t => [t, data.models.filter(m => m.type === t)]);
+  types.forEach(([name, models]) => {
+    document.getElementById('list').append(el('section', {}, el('h2', {}, name), el('div', { className: 'models' }, ...models.map(card))));
   });
 
   // Menu groups. Each opens a panel of models; hover works with a mouse, tap or Enter everywhere.
-  const all = data.sections.flatMap(s => s.models);
-  const groups = [['ມາໃໝ່', all.filter(m => m.banner)], ...['SUV', 'Sedan', 'MPV'].map(t => [t, all.filter(m => m.type === t)])].filter(g => g[1].length);
+  const groups = [['ມາໃໝ່', data.models.filter(m => m.banner)], ...types].filter(g => g[1].length);
   const header = document.querySelector('header'), panel = document.getElementById('panel');
   const mouse = matchMedia('(hover: hover) and (pointer: fine)');
   let timer;
@@ -311,12 +313,12 @@ footer { background:var(--ink); color:#fff; }
   });
 
   // Underline the group of each model being viewed; wide screens show two side by side.
-  const typeOf = Object.fromEntries(all.map(m => [m.photos, m.type]));
+  const typeOf = Object.fromEntries(data.models.map(m => [m.photos, m.type]));
   const seen = new Set();
   const spy = new IntersectionObserver(entries => {
     entries.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](typeOf[e.target.id] + ' ' + e.target.id));
-    const types = [...seen].map(x => x.split(' ')[0]);
-    tabs.forEach(t => t.toggleAttribute('data-here', types.includes(t.dataset.type)));
+    const inView = [...seen].map(x => x.split(' ')[0]);
+    tabs.forEach(t => t.toggleAttribute('data-here', inView.includes(t.dataset.type)));
   }, { rootMargin: '-30% 0px -60% 0px' });
   document.querySelectorAll('.model').forEach(m => spy.observe(m));
 </script>
