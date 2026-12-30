@@ -209,7 +209,7 @@ footer { background:var(--ink); color:#fff; }
         return b;
       };
       const parts = [];
-      if (extras.length) parts.push(el('h4', {}, 'ສີພິເສດ'), el('div', { className: 'picks' }, ...extras.map(c => {
+      if (extras.length) parts.push(el('h4', {}, 'ສີພິເສດ'), el('div', { className: extras.length > 1 ? 'picks' : 'picks one' }, ...extras.map(c => {
         const dot = el('i');
         dot.style.setProperty('--c', swatch[c.name] || '#999');
         // Tapping a chosen extra colour again goes back to an included one.
