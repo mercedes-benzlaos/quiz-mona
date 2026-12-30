@@ -82,7 +82,7 @@
     const event = f.event.value.trim();
     error.textContent = '';
     if (!name) { error.innerHTML = L('ກະລຸນາໃສ່ຊື່', 'Please enter your name'); return f.name.focus(); }
-    if (!phone) { error.innerHTML = L('ເບີໂທບໍ່ຖືກຕ້ອງ', 'Please check your phone number'); return f.phone.focus(); }
+    if (!phone) { error.innerHTML = f.phone.value.trim() ? L('ເບີໂທບໍ່ຖືກຕ້ອງ', 'Please check your phone number') : L('ກະລຸນາໃສ່ເບີໂທ', 'Please enter your phone number'); return f.phone.focus(); }
     if (!event) { error.innerHTML = L('ກະລຸນາໃສ່ຊື່ງານ', 'Please enter the event name'); return f.event.focus(); }
     if (!f.consent.checked) { error.innerHTML = L('ກະລຸນາກົດຍິນຍອມກ່ອນ', 'Please tick the consent box'); return f.consent.focus(); }
     submit.disabled = true;
