@@ -143,7 +143,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
   }
 
   function paint() {
-    const { model } = s, full = 'Mercedes-Benz ' + model.name, price = model.price;
+    const { model } = s, full = `${model.brand || 'Mercedes-Benz'} ${model.name}`, price = model.price;
     const lowest = Math.min(...loan.downs), least = Math.ceil(price * lowest / 100);
     const own = s.amount !== null, low = own && s.amount < least, enough = own && s.amount >= price;
     const down = own ? Math.min(Math.max(s.amount, least), price) : Math.round(price * s.down) / 100;

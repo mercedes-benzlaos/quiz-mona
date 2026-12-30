@@ -14,7 +14,7 @@
 :root { --bg:#000; --panel:#121314; --line:#2c2e30; --soft:#b4b8bb; --blue:#0078d6; }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
-html { scroll-behavior:smooth; }
+html { scroll-behavior:smooth; scroll-padding-top:122px; }
 body { margin:0; background:var(--bg); color:#fff; font:17px/1.6 'Figtree','Noto Sans Lao',sans-serif; }
 .serif { font-family:'Noto Serif Display','Noto Sans Lao',serif; font-stretch:80%; font-weight:400; }
 header { position:sticky; top:0; z-index:5; background:#000; border-bottom:1px solid var(--line); }
@@ -38,6 +38,7 @@ h1 { margin:0; font-size:clamp(2.3rem,5vw,3.8rem); line-height:1.3; }
 .tags b.order::before { background:#0c8bf0; }
 .car h2 { margin:10px 0 0; }
 .car h2 img { display:block; height:62px; max-width:100%; object-fit:contain; object-position:left; }
+.brand { margin:12px 0 -8px; color:var(--soft); font-size:1.25rem; line-height:1.4; }
 .price { margin:8px 0 0; font-size:2.3rem; line-height:1.25; font-variant-numeric:tabular-nums; }
 .price s { margin-left:10px; color:var(--soft); font-size:1.25rem; }
 .deal { margin:4px 0 0; color:var(--soft); }
@@ -79,7 +80,7 @@ footer { background:#fff; color:#000; }
 .links a { padding:8px 0; color:#000; text-underline-offset:4px; }
 :focus-visible { outline:3px solid #4aa8ff; outline-offset:2px; }
 @media (max-width:900px) {
-  .bar { padding:0 20px; min-height:60px; } #types { padding:0 8px; }
+  .bar { padding:0 20px; min-height:60px; } #types { padding:0 10px; gap:0; } #types button { padding:12px 10px; }
   main { padding:30px 0 56px; } h1, .lead { margin-left:20px; margin-right:20px; } .lead { margin-bottom:24px; }
   .car { display:block; } .say { padding:22px 20px 26px; } .car > img { height:auto; min-height:0; }
   .car h2 img { height:52px; } .info { margin:52px 20px 0; } .calls .btn { flex:1 1 100%; } .end { padding-left:20px; padding-right:20px; }
@@ -114,26 +115,28 @@ footer { background:#fff; color:#000; }
   const calc = m => `mercedes-installment.html?${new URLSearchParams({ lang: t('lo', 'en'), ...(m ? { model: m.id } : {}) })}`;
   const icon = { calc: document.querySelector('[data-calc] svg').outerHTML,
     chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>' };
-  const label = { engine: ['ເຄື່ອງຈັກ', 'Engine'], gearbox: ['ເກຍ', 'Transmission'], use: ['ອັດຕາກິນນ້ຳມັນ', 'Consumption'], fuel: ['ນ້ຳມັນ', 'Fuel'] };
+  const label = { engine: ['ເຄື່ອງຈັກ', 'Engine'], gearbox: ['ເກຍ', 'Transmission'], use: ['ອັດຕາກິນນ້ຳມັນ', 'Consumption'], fuel: ['ນ້ຳມັນ', 'Fuel'], ev: ['ແລ່ນດ້ວຍໄຟຟ້າ', 'Electric range'], top: ['ໄວສຸດ', 'Top speed'], motors: ['ຈຳນວນມໍເຕີໄຟຟ້າ', 'Electric motors'] };
+  const full = m => `${m.brand || 'Mercedes-Benz'} ${m.name}`;
   let type = '';
 
   function car(m) {
     const facts = [...(m.range ? [[m.range, 'km', t('ໄລຍະທາງ WLTP', 'WLTP range')]] : []), [m.hp, 'hp', t('ແຮງມ້າ', 'Power')], [m.accel, 's', '0-100 km/h'], ...(m.range ? [] : [[m.top, 'km/h', t('ໄວສຸດ', 'Top speed')]])];
-    const ask = t(`ສະບາຍດີ, ສົນໃຈ Mercedes-Benz ${m.name} ລາຄາ ${usd(m.price)}`, `Hello, I am interested in the Mercedes-Benz ${m.name}, price ${usd(m.price)}`);
-    return `<article class="car" id="${m.id}"><img src="benz/${m.id}.jpg" alt="Mercedes-Benz ${m.name}" width="1920" height="1080" loading="lazy">
+    const ask = t(`ສະບາຍດີ, ສົນໃຈ ${full(m)} ລາຄາ ${usd(m.price)}`, `Hello, I am interested in the ${full(m)}, price ${usd(m.price)}`);
+    return `<article class="car" id="${m.id}"><img src="benz/${m.id}.jpg" alt="${full(m)}" width="1920" height="1080" loading="lazy">
       <div class="say"><div class="tags"><b class="${m.status}">${m.status === 'ready' ? t('ພ້ອມສົ່ງ', 'In stock') : t('ເປີດຈອງ', 'Order now')}</b>${m.year ? `<span>${t('ປີ', 'Model year')} ${m.year}</span>` : ''}</div>
-      <h2><img src="benz/name-${m.id}.svg" alt="${m.name}"></h2>
+      ${m.brand ? `<p class="brand serif">${m.brand}</p>` : ''}<h2><img src="benz/name-${m.id}.svg" alt="${m.name}"></h2>
       <p class="price serif">${usd(m.price)}${m.oldPrice ? `<s>${usd(m.oldPrice)}</s>` : ''}</p>
       ${m.oldPrice ? `<p class="deal"><b>${m.deal}</b> ${t('ຫຼຸດ', 'save')} ${usd(m.oldPrice - m.price)}, ${t('ຈົນກວ່າລົດຈະໝົດ', 'while stock lasts')}</p>` : ''}
+      ${m.color ? `<p class="deal">${t(...m.color)}</p>` : ''}
       <dl class="facts">${facts.map(([v, u, n]) => `<div><dt>${n}</dt><dd class="serif">${v} <small>${u}</small></dd></div>`).join('')}</dl>
       <details><summary>${t('ລາຍລະອຽດເພີ່ມ', 'More details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><dl>${m.details.map(([k, v]) => `<div><dt>${t(...label[k])}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
       <div class="go"><a class="btn" href="${calc(m)}">${icon.calc}${t('ຄິດໄລ່ຄ່າງວດ', 'Payments')}</a><a class="btn main" href="${chat(ask)}" target="_blank" rel="noopener">${icon.chat}${t('ສອບຖາມ', 'Ask us')}</a></div></div></article>`;
   }
 
   function paint() {
-    const types = [...new Set(data.models.map(m => m.type))];
+    const types = ['SUV', 'Sedan', 'Electric', 'AMG', 'MPV'].filter(x => data.models.some(m => m.type === x)), named = { Electric: t('ໄຟຟ້າ', 'Electric') };
     $('types').hidden = types.length < 2;
-    $('types').innerHTML = ['', ...types].map(x => `<button type="button" aria-pressed="${x === type}" data-type="${x}">${x || t('ທັງໝົດ', 'All')}</button>`).join('');
+    $('types').innerHTML = ['', ...types].map(x => `<button type="button" aria-pressed="${x === type}" data-type="${x}">${named[x] || x || t('ທັງໝົດ', 'All')}</button>`).join('');
     $('list').innerHTML = data.models.filter(m => !type || m.type === type).map(car).join('');
     $('lead').textContent = t(`ລາຄາເປັນ USD, ອັບເດດ ${data.updated}`, `Prices in USD, updated ${data.updated}`);
     const { downs, months, rates } = data.credit, long = Math.max(...months), all = Object.values(rates).flat();
@@ -147,6 +150,8 @@ footer { background:#fff; color:#000; }
   }
   $('types').onclick = e => { const b = e.target.closest('button'); if (b) { type = b.dataset.type; paint(); document.querySelector('main').scrollIntoView(); } };
   paint();
+  // The cars are drawn by script, so jump to the one in the address (#g63) once they exist.
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   document.addEventListener('langchange', paint);
 </script>
 </body>
