@@ -94,7 +94,7 @@ h2 small { font-size:1rem; font-weight:400; color:var(--muted); margin-left:8px;
 .photo { display:block; width:100%; height:auto; aspect-ratio:1100/480; object-fit:contain; }
 .colors { display:flex; align-items:center; gap:4px; margin:0 0 12px -8px; min-height:44px; flex-wrap:wrap; }
 .colors button { width:44px; height:44px; padding:8px; border:0; background:none; cursor:pointer; }
-.colors button::before { content:""; display:block; width:28px; height:28px; border-radius:50%; background:var(--c); border:1px solid rgba(0,0,0,.25); }
+.colors button::before { content:""; display:block; width:30px; height:30px; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px rgba(0,0,0,.18); }
 .colors button[aria-pressed=true]::before { outline:2px solid var(--ink); outline-offset:2px; }
 .colors span { margin-left:8px; color:var(--muted); font-size:.95rem; }
 .version { display:grid; grid-template-columns:1fr auto; gap:0 12px; width:100%; margin:0; padding:12px 14px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; text-align:left; }
@@ -116,7 +116,7 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .picks button:hover { border-color:#9a9a92; }
 .picks button[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
 .picks.one { grid-template-columns:1fr; }
-.picks i { flex:none; width:28px; height:28px; border-radius:50%; border:1px solid rgba(0,0,0,.25); background:var(--c); }
+.picks i { flex:none; width:28px; height:28px; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px rgba(0,0,0,.18); }
 .picks.wheels button { gap:12px; padding:10px; }
 .picks.wheels img { flex:none; width:60px; height:60px; border-radius:50%; }
 @media (max-width:480px) { .picks.wheels button { gap:8px; padding:8px; } .picks.wheels img { width:46px; height:46px; } }
@@ -253,7 +253,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     'Stellar Purple': '#8d7a92', 'Phantom Purple': '#54466b', 'Star Beige': '#c4aa9c', 'Yingluo Pink': '#c17f96',
     'Avocado Green': '#b3c069', 'Fiery Orange': '#e0592a', 'Star Knight Red': '#c4141f', 'Matte Gray': '#54575c',
     'Rock Gray': '#a39a97', 'Fjord Gray': '#4a4e59', 'Danxiahong': '#5f4155',
-    'Cloud Desert Gold (Matte)': '#8f857a', 'Kunlun Cloud Realm': 'linear-gradient(155deg,#d5d8dc 45%,#2c3044 46%)'
+    'Cloud Desert Gold (Matte)': '#8f857a', 'Kunlun Cloud Realm': 'linear-gradient(155deg,#d5d8dc 49.5%,#2c3044 50.5%)'
   };
   const usd = n => '$' + n.toLocaleString('en-US');
   const slug = s => s.toLowerCase().replace(/[()]/g, '').replace(/ /g, '-');
