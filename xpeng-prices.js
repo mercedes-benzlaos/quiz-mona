@@ -227,6 +227,18 @@ window.XPENG_PRICES = {
     'ຈ່າຍໄຟນອກລົດ (V2L) ແລະ ປັກໄຟ 220V ໃນລົດ': 'External power (V2L) and a 220 V socket inside',
     'ຖົງລົມ 9 ໜ່ວຍ': '9 airbags',
     'ລຳໂພງ XOPERA 23 ໜ່ວຍ': '23 XOPERA speakers',
+    'ແບັດເຕີຣີ 86.2 kWh, ສາກໄວ 10-80% ໃນ 29 ນາທີ': '86.2 kWh battery, fast charging 10-80% in 29 minutes',
+    'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.7 ວິນາທີ': '0-100 km/h in 6.7 seconds',
+    'ກ້າມເບຣກ Brembo': 'Brembo brake calipers',
+    'ເບາະໜັງ Nappa ສີແດງ': 'Red Nappa leather seats',
+    'ເບາະໜ້າປັບໄຟຟ້າ ພ້ອມຈື່ຕຳແໜ່ງນັ່ງ': 'Powered front seats with position memory',
+    'ເບາະໜ້າ ແລະ ຫຼັງມີລະບົບອຸ່ນ': 'Heated front and rear seats',
+    'ຈໍກາງ 14.96 ນິ້ວ': '14.96-inch centre screen',
+    'ປະຕູທ້າຍໄຟຟ້າ ເປີດດ້ວຍຕີນໄດ້': 'Powered tailgate with foot sensor',
+    'ມືຈັບປະຕູແບບເຊື່ອງ': 'Hidden door handles',
+    'ໄຟຕົບແຕ່ງພາຍໃນ': 'Ambient lighting',
+    'ສາກໂທລະສັບໄຮ້ສາຍ': 'Wireless phone charging',
+    'ຄວບຄຸມຄວາມໄວຕາມລົດຄັນໜ້າ ແລະ ຊ່ວຍປ່ຽນເລນ': 'Adaptive cruise control and lane change assist',
     'ລໍ້ 18 ນິ້ວ': '18-inch wheels',
     'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ': '20-inch wheels, yellow brake calipers',
     'ລຳໂພງ 11 ໜ່ວຍ': '11 speakers',
@@ -408,7 +420,31 @@ window.XPENG_PRICES = {
         interiors: [{ name: 'Special Space Grey', image: 'seat-next-p7-special-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#e07b2c 48% 56%,#5b585d 57%)' }] }
     ] },
     { name: 'P7', type: 'Sedan', ready: true, interiors: [{ name: 'Red Nappa Leather', image: 'seat-p7-red', color: '#9c2a2a' }], photos: 'p7', side: 'side-p7', versions: [
-      { name: 'Long Range', stock: 'P7|RWD Long Range', price: 52300, oldPrice: 57500, range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'] }
+      { name: 'Long Range', stock: 'P7|RWD Long Range', price: 52300, oldPrice: 57500, range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'],
+        includes: [
+          'ແບັດເຕີຣີ 86.2 kWh, ສາກໄວ 10-80% ໃນ 29 ນາທີ',
+          'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.7 ວິນາທີ',
+          'ກ້າມເບຣກ Brembo',
+          'ລໍ້ 18 ນິ້ວ',
+          'ເບາະໜັງ Nappa ສີແດງ',
+          'ເບາະໜ້າປັບໄຟຟ້າ ພ້ອມຈື່ຕຳແໜ່ງນັ່ງ',
+          'ເບາະໜ້າ ແລະ ຫຼັງມີລະບົບອຸ່ນ',
+          'ຈໍກາງ 14.96 ນິ້ວ',
+          'ຫຼັງຄາແກ້ວພາໂນຣາມາ',
+          'ປະຕູທ້າຍໄຟຟ້າ ເປີດດ້ວຍຕີນໄດ້',
+          'ມືຈັບປະຕູແບບເຊື່ອງ',
+          'ແອແຍກ 2 ເຂດ',
+          'ໄຟຕົບແຕ່ງພາຍໃນ',
+          'ສາກໂທລະສັບໄຮ້ສາຍ',
+          'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)',
+          'ສັ່ງງານລົດຜ່ານແອັບ “XPENG App”',
+          'ກ້ອງ 360 ອົງສາ',
+          'ຊ່ວຍຈອດອັດຕະໂນມັດ ແລະ ຮັກສາເລນ',
+          'ຄວບຄຸມຄວາມໄວຕາມລົດຄັນໜ້າ ແລະ ຊ່ວຍປ່ຽນເລນ',
+          'ເບຣກສຸກເສີນອັດຕະໂນມັດ',
+          'ເຕືອນຈຸດບອດ',
+          'ຖົງລົມ 7 ໜ່ວຍ'
+        ] }
     ] },
 
     // MPV
