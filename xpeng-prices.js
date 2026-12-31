@@ -32,6 +32,52 @@ const X9_OPTIONS = {
 // ສີ The Next P7 ທີ່ມາພ້ອມຊຸດ Knight: ໃສ່ລໍ້ 20 ນິ້ວໄດ້ແຕ່ແບບ Six-Spoke
 const P7_KNIGHT = ['Star Knight Red', 'Midnight Black'];
 
+// ອຸປະກອນທີ່ X9 ມີຄືກັນທຸກລຸ້ນ
+const X9_INCLUDES = [
+  'ສາກໄວ 10-80% ໃນ 11.7 ນາທີ',
+  'ເບາະ Zero Gravity ແຖວ 2 ທັງ 2 ຂ້າງ',
+  'ເບາະໜັງແຖວ 1-2: ອຸ່ນ, ລົມເຢັນ ແລະ ນວດ',
+  'ແຖວ 3 ພັບໄຟຟ້າລາບພື້ນ',
+  'ຈໍບ່ອນນັ່ງຫຼັງ 21.4 ນິ້ວ',
+  'ຈໍກາງ 17.3 ນິ້ວ ແລະ ຈໍສະທ້ອນແກ້ວໜ້າ (HUD)',
+  'ລຳໂພງ XOPERA 23 ໜ່ວຍ',
+  'ຕູ້ເຢັນ 10.8 L ເຮັດເຢັນ ແລະ ອຸ່ນໄດ້',
+  'ແອແຍກ 5 ເຂດ',
+  'ປະຕູເລື່ອນໄຟຟ້າ 2 ຂ້າງ',
+  'ປະຕູໜ້າດູດປິດເອງ',
+  'ປະຕູທ້າຍໄຟຟ້າ',
+  'ລໍ້ຫຼັງຊ່ວຍລ້ຽວ, ລັດສະໝີວົງລ້ຽວ 5.4 m',
+  'ລະບົບຮອງຮັບແບບຖົງລົມ',
+  'ຫຼັງຄາແກ້ວພາໂນຣາມາ',
+  'ສາກໂທລະສັບໄຮ້ສາຍ 50 W, 4 ບ່ອນ',
+  'ຈ່າຍໄຟນອກລົດ (V2L) ແລະ ປັກໄຟ 220V ໃນລົດ',
+  'ກ້ອງ 360 ອົງສາ',
+  'ຊ່ວຍຈອດອັດຕະໂນມັດ ແລະ ຮັກສາເລນ',
+  'ເບຣກສຸກເສີນອັດຕະໂນມັດ',
+  'ເຕືອນຈຸດບອດ',
+  'ຖົງລົມ 9 ໜ່ວຍ'
+];
+
+// ອຸປະກອນທີ່ The Next P7 ມີຄືກັນທຸກລຸ້ນ
+const P7_INCLUDES = [
+  'ລະບົບຮອງຮັບແບບຖົງລົມ',
+  'ກ້າມເບຣກໜ້າ Brembo',
+  'ຈໍກາງ 15.6 ນິ້ວ ປັບມຸມໄດ້ ແລະ ຈໍຫຼັງ 8 ນິ້ວ',
+  'ຈໍສະທ້ອນແກ້ວໜ້າ (HUD) 87 ນິ້ວ',
+  'ເບາະໜ້າມີນວດ, ອຸ່ນ ແລະ ລົມເຢັນ',
+  'ເບາະຫຼັງມີລະບົບອຸ່ນ',
+  'ລຳໂພງ 23 ໜ່ວຍ',
+  'ຫຼັງຄາແກ້ວພາໂນຣາມາ',
+  'ລະບົບນ້ຳຫອມໃນລົດ',
+  'ສາກໂທລະສັບໄຮ້ສາຍ 50 W, 2 ບ່ອນ',
+  'ປະຕູທ້າຍໄຟຟ້າ',
+  'ຈ່າຍໄຟນອກລົດ 6 kW (V2L)',
+  'ກ້ອງ 360 ອົງສາ',
+  'ຊ່ວຍຈອດອັດຕະໂນມັດ ແລະ ຮັກສາເລນ',
+  'ເບຣກສຸກເສີນອັດຕະໂນມັດ',
+  'ເຕືອນຈຸດບອດ'
+];
+
 // ອຸປະກອນທີ່ GX ມີຄືກັນທຸກລຸ້ນ
 const GX_INCLUDES = [
   'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 4.98 ວິນາທີ',
@@ -138,6 +184,44 @@ window.XPENG_PRICES = {
     'ຖົງລົມ 10 ໜ່ວຍ': '10 airbags',
     'ເບາະ Zero Gravity 2 ບ່ອນ (ຂ້າງຄົນຂັບ ແລະ ຫຼັງຂວາ)': 'Two zero-gravity seats (front passenger and rear right)',
     'ຖົງລົມ 11 ໜ່ວຍ': '11 airbags',
+    'ແບັດເຕີຣີ 51.8 kWh, ສາກໄວ 30-80% ໃນ 26 ນາທີ': '51.8 kWh battery, fast charging 30-80% in 26 minutes',
+    'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 7.4 ວິນາທີ': '0-100 km/h in 7.4 seconds',
+    'ລຳໂພງ 9 ໜ່ວຍ': '9 speakers',
+    'ຈໍກາງ 15.6 ນິ້ວ': '15.6-inch centre screen',
+    'ເບາະໜ້າປັບໄຟຟ້າ ພ້ອມອຸ່ນ ແລະ ລົມເຢັນ': 'Powered front seats, heated and ventilated',
+    'ຊ່ວຍຈອດອັດຕະໂນມັດ ແລະ ຮັກສາເລນ': 'Automatic parking and lane keeping',
+    'ຖົງລົມ 6 ໜ່ວຍ': '6 airbags',
+    'ສາກໄວ 10-80% ໃນ 12 ນາທີ': 'Fast charging 10-80% in 12 minutes',
+    'ສາກໄວ 10-80% ໃນ 11.3 ນາທີ': 'Fast charging 10-80% in 11.3 minutes',
+    'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 5.8 ວິນາທີ': '0-100 km/h in 5.8 seconds',
+    'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 3.7 ວິນາທີ': 'All-wheel drive, 0-100 km/h in 3.7 seconds',
+    'ເບາະໜັງ Nappa': 'Nappa leather seats',
+    'ເບາະ Dinamica': 'Dinamica suede seats',
+    'ປະຕູໜ້າເປີດຂຶ້ນແບບປີກ ລະບົບໄຟຟ້າ': 'Powered scissor-style front doors',
+    'ຊຸດແຕ່ງຄາບອນໄຟເບີ': 'Carbon fibre trim kit',
+    'ຈໍສະທ້ອນແກ້ວໜ້າ (HUD) 87 ນິ້ວ': '87-inch head-up display',
+    'ຈໍກາງ 15.6 ນິ້ວ ປັບມຸມໄດ້ ແລະ ຈໍຫຼັງ 8 ນິ້ວ': '15.6-inch tilting centre screen and 8-inch rear screen',
+    'ເບາະໜ້າມີນວດ, ອຸ່ນ ແລະ ລົມເຢັນ': 'Front seats with massage, heating and ventilation',
+    'ເບາະຫຼັງມີລະບົບອຸ່ນ': 'Heated rear seats',
+    'ລຳໂພງ 23 ໜ່ວຍ': '23 speakers',
+    'ກ້າມເບຣກໜ້າ Brembo': 'Brembo front brake calipers',
+    'ຈ່າຍໄຟນອກລົດ 6 kW (V2L)': '6 kW external power (V2L)',
+    '7 ບ່ອນນັ່ງ': '7 seats',
+    'ໄລຍະທາງໄຟຟ້າລ້ວນ 452 km (CLTC)': '452 km electric-only range (CLTC)',
+    'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 7.7 ວິນາທີ': '0-100 km/h in 7.7 seconds',
+    'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 8 ວິນາທີ': '0-100 km/h in 8 seconds',
+    'ເບາະ Zero Gravity ແຖວ 2 ທັງ 2 ຂ້າງ': 'Zero-gravity seats on both sides of the second row',
+    'ເບາະໜັງແຖວ 1-2: ອຸ່ນ, ລົມເຢັນ ແລະ ນວດ': 'Leather seats in rows 1-2: heated, ventilated and massaging',
+    'ແຖວ 3 ພັບໄຟຟ້າລາບພື້ນ': 'Third row folds flat electrically',
+    'ປະຕູເລື່ອນໄຟຟ້າ 2 ຂ້າງ': 'Powered sliding doors on both sides',
+    'ປະຕູໜ້າດູດປິດເອງ': 'Soft-close front doors',
+    'ຕູ້ເຢັນ 10.8 L ເຮັດເຢັນ ແລະ ອຸ່ນໄດ້': '10.8 L fridge that cools and warms',
+    'ຈໍກາງ 17.3 ນິ້ວ ແລະ ຈໍສະທ້ອນແກ້ວໜ້າ (HUD)': '17.3-inch centre screen and head-up display',
+    'ແອແຍກ 5 ເຂດ': 'Five-zone climate control',
+    'ສາກໂທລະສັບໄຮ້ສາຍ 50 W, 4 ບ່ອນ': 'Four 50 W wireless phone chargers',
+    'ຈ່າຍໄຟນອກລົດ (V2L) ແລະ ປັກໄຟ 220V ໃນລົດ': 'External power (V2L) and a 220 V socket inside',
+    'ຖົງລົມ 9 ໜ່ວຍ': '9 airbags',
+    'ລຳໂພງ XOPERA 23 ໜ່ວຍ': '23 XOPERA speakers',
     'ລໍ້ 18 ນິ້ວ': '18-inch wheels',
     'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ': '20-inch wheels, yellow brake calipers',
     'ລຳໂພງ 11 ໜ່ວຍ': '11 speakers',
@@ -242,6 +326,26 @@ window.XPENG_PRICES = {
           { name: 'Avocado Green', price: 1000 },
           { name: 'Stellar Purple', price: 1000 },
           { name: 'Yingluo Pink', note: 'ພ້ອມລໍ້ສີບົວ', price: 2000 }
+        ],
+        includes: [
+          'ແບັດເຕີຣີ 51.8 kWh, ສາກໄວ 30-80% ໃນ 26 ນາທີ',
+          'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 7.4 ວິນາທີ',
+          'ລຳໂພງ 9 ໜ່ວຍ',
+          'ຈໍກາງ 15.6 ນິ້ວ',
+          'ຫຼັງຄາແກ້ວພາໂນຣາມາ',
+          'ເບາະໜ້າປັບໄຟຟ້າ ພ້ອມອຸ່ນ ແລະ ລົມເຢັນ',
+          'ເບາະໜ້າຈື່ຕຳແໜ່ງນັ່ງ',
+          'ແອແຍກ 2 ເຂດ',
+          'ໄຟຕົບແຕ່ງພາຍໃນ 256 ສີ',
+          'ສາກໂທລະສັບໄຮ້ສາຍ ພ້ອມລະບົບເຢັນ',
+          'ປະຕູທ້າຍໄຟຟ້າ',
+          'ໄຟໜ້າ LED',
+          'ຈ່າຍໄຟນອກລົດ 6 kW (V2L)',
+          'ກ້ອງ 360 ອົງສາ',
+          'ຊ່ວຍຈອດອັດຕະໂນມັດ ແລະ ຮັກສາເລນ',
+          'ເບຣກສຸກເສີນອັດຕະໂນມັດ',
+          'ເຕືອນຈຸດບອດ',
+          'ຖົງລົມ 6 ໜ່ວຍ'
         ] }
     ] },
     { name: 'The Next P7', type: 'Sedan', ready: true, stockColors: { 'Star Knight Red': ['Starshine Red'], 'Crescent Silver (Matte)': ['Moon Matte Silver'] }, interiors: [{ name: 'Lava Grey', image: 'seat-next-p7-lava-grey', color: 'linear-gradient(150deg,#5b585d 47%,#c22b33 48% 56%,#5b585d 57%)' }, { name: 'Gravity Red', image: 'seat-next-p7-gravity-red', color: '#a02430' }, { name: 'Space Grey', image: 'seat-next-p7-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#b9d52c 48% 56%,#5b585d 57%)' }], photos: 'next-p7', side: 'side-next-p7', versions: [
@@ -255,12 +359,14 @@ window.XPENG_PRICES = {
           { name: '20 ນິ້ວ Six-Spoke', price: 0, photos: 'next-p7-20', image: 'wheel-next-p7-20-six-spoke', only: P7_KNIGHT },
           { name: '20 ນິ້ວ Sport', price: 0, photos: 'next-p7-20s', image: 'wheel-next-p7-20-sport', except: P7_KNIGHT },
           { name: '21 ນິ້ວ Forged', ask: true, photos: 'next-p7', image: 'wheel-next-p7-21-forged' }
-        ] },
+        ],
+        includes: ['ສາກໄວ 10-80% ໃນ 12 ນາທີ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 5.8 ວິນາທີ', 'ຊິບ Turing AI 1 ໂຕ', 'ເບາະໜັງ Nappa', 'ປະຕູບໍ່ມີຂອບແກ້ວ', ...P7_INCLUDES] },
       { name: 'Wing Edition', stock: 'Next P7|750 AWD Wing Edition', ask: true, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Crescent Silver (Matte)'],
         wheelOptions: [
           { name: '20 ນິ້ວ Sport', price: 0, photos: 'next-p7-wing-20', image: 'wheel-next-p7-20-sport' },
           { name: '21 ນິ້ວ Forged (Matte Gray)', ask: true, photos: 'next-p7-wing', image: 'wheel-next-p7-21-matte' }
         ],
+        includes: ['ສາກໄວ 10-80% ໃນ 11.3 ນາທີ', 'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 3.7 ວິນາທີ', 'ຊິບ Turing AI 3 ໂຕ', 'ປະຕູໜ້າເປີດຂຶ້ນແບບປີກ ລະບົບໄຟຟ້າ', 'ຊຸດແຕ່ງຄາບອນໄຟເບີ', 'ເບາະ Dinamica', 'ປະຕູດູດປິດເອງ 4 ບານ', ...P7_INCLUDES],
         interiors: [{ name: 'Special Space Grey', image: 'seat-next-p7-special-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#e07b2c 48% 56%,#5b585d 57%)' }] }
     ] },
     { name: 'P7', type: 'Sedan', ready: true, interiors: [{ name: 'Red Nappa Leather', image: 'seat-p7-red', color: '#9c2a2a' }], photos: 'p7', side: 'side-p7', versions: [
@@ -269,9 +375,12 @@ window.XPENG_PRICES = {
 
     // MPV
     { name: 'New X9', type: 'MPV', ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, interiors: [{ name: 'Moon Shadow Coffee', image: 'seat-x9-moon-shadow-coffee', color: '#85705f' }, { name: 'Cosmic Gray', image: 'seat-x9-cosmic-gray', color: '#dfe0e3' }, { name: 'Cloud Rose Brown', image: 'seat-x9-cloud-rose-brown', color: 'linear-gradient(150deg,#dcd8d2 49.5%,#5b3a3a 50.5%)' }], photos: 'x9', side: 'side-x9', versions: [
-      { name: 'Long Range Max', stock: 'X9|665 Max', price: 69900, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
-      { name: 'Super Long Range', stock: 'X9|750 Ultra', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
-      { name: 'EREV', stock: 'X9 REEV|1602 Max', price: 77600, range: 1602, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS }
+      { name: 'Long Range Max', stock: 'X9|665 Max', price: 69900, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS,
+        includes: ['7 ບ່ອນນັ່ງ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 7.7 ວິນາທີ', 'ຊິບ Turing AI 1 ໂຕ', ...X9_INCLUDES] },
+      { name: 'Super Long Range', stock: 'X9|750 Ultra', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS,
+        includes: ['7 ບ່ອນນັ່ງ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 7.7 ວິນາທີ', 'ຊິບ Turing AI 3 ໂຕ', ...X9_INCLUDES] },
+      { name: 'EREV', stock: 'X9 REEV|1602 Max', price: 77600, range: 1602, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS,
+        includes: ['7 ບ່ອນນັ່ງ', 'ໄລຍະທາງໄຟຟ້າລ້ວນ 452 km (CLTC)', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 8 ວິນາທີ', 'ຊິບ Turing AI 1 ໂຕ', ...X9_INCLUDES] }
     ] }
   ]
 };
