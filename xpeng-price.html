@@ -265,7 +265,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   <div class="sign"><img src="xpeng-logo-white.svg" alt="XPENG Laos"><a href="#top" data-en="Back to top">ກັບຂຶ້ນເທິງ</a></div>
 </div>
 </footer>
-<script src="xpeng-prices.js?v=15"></script>
+<script src="xpeng-prices.js?v=16"></script>
 <script src="register-config.js"></script>
 <script src="register-core.js"></script>
 <script src="leads.js" data-brand="xpeng"></script>
@@ -405,7 +405,8 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 
     function paintOptions(version, extras, wheels, full, added, total) {
       const addOns = version.addOns || [];
-      options.hidden = !extras.length && !wheels.length && !addOns.length;
+      const picks = extras.length + wheels.length + addOns.length;
+      options.hidden = !picks && !version.includes;
       if (options.hidden) return;
       const open = options.querySelector('details')?.open;
       const focused = [...options.querySelectorAll('.picks button')].indexOf(document.activeElement);
@@ -433,11 +434,11 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
         el('span', { className: 'peek' }, ...extras.slice(-3).map(c => { const i = el('i'); i.style.setProperty('--c', swatch[c.name] || '#999'); return i; }),
           ...wheels.map(w => el('img', { loading: 'lazy', src: `cars/${w.image}.jpg`, alt: '', width: 22, height: 22 }))));
       more.setAttribute('aria-expanded', moreOpen);
-      parts.push(more, fold);
+      if (picks) parts.push(more, fold);
       const line = (name, price, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, price));
       const sum = el('dl', { className: 'sum' }, line(full, version.ask ? ASK : usd(version.price)), ...added.map(o => line(o === wheel ? t(`ລໍ້ ${o.name}`, `${tr(o.name)} wheels`) : tr(o.name), o.ask ? ASK : `+${usd(o.price)}`)), line(t('ລາຄາລວມ', 'Total price'), total === null ? ASK : usd(total), 'total'));
       sum.setAttribute('aria-live', 'polite');
-      parts.push(sum);
+      if (picks) parts.push(sum);
       if (version.includes) parts.push(el('details', { open: !!open }, el('summary', {}, t('ເບິ່ງອຸປະກອນທີ່ລວມໃນລາຄາ', 'See what is included')), el('ul', {}, ...version.includes.map(i => el('li', {}, tr(i))))));
       options.replaceChildren(...parts);
       if (focused >= 0) options.querySelectorAll('.picks button')[focused]?.focus({ preventScroll: true });
