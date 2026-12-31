@@ -145,7 +145,7 @@ window.XPENG_PRICES = {
 
     // MPV
     { name: 'New X9', type: 'MPV', ready: true, photos: 'x9', side: 'side-x9', versions: [
-      { name: 'Long Range Max', price: 69800, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
+      { name: 'Long Range Max', price: 69900, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
       { name: 'Super Long Range', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
       { name: 'EREV', price: 77600, range: 1602, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS }
     ] }
