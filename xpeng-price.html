@@ -136,17 +136,18 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .sale s { color:var(--muted); font-weight:400; }
 .options { margin-top:16px; }
 .options[hidden] { display:none; }
-.more { display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; margin:0 0 14px; padding:11px 14px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; font-weight:600; line-height:1.4; text-align:left; cursor:pointer; }
-@media (hover:hover) { .more[aria-expanded=false]:hover { background:#eef6d9; } .more[aria-expanded=true]:hover { border-color:#9a9a92; } }
-.more[aria-expanded=false] { border-color:var(--green); background:#f8fbf0; color:var(--green); }
+.more { display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; margin:0 0 14px; padding:11px 14px; border:1px solid var(--line); border-radius:8px; background:#fff; color:inherit; font:inherit; font-weight:600; line-height:1.4; text-align:left; cursor:pointer; transition:background .2s; }
+@media (hover:hover) { .more[aria-expanded=false]:hover { border-color:var(--green); background:var(--green); } .more[aria-expanded=true]:hover { border-color:#9a9a92; } }
+.more[aria-expanded=false] { border-color:var(--ink); background:var(--ink); color:#fff; }
 .more .peek { display:flex; align-items:center; flex:none; margin-left:auto; }
 .more[aria-expanded=true] .peek { display:none; }
-.more .peek i { width:22px; height:22px; margin-left:-7px; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px rgba(0,0,0,.18), 0 0 0 2px #f8fbf0; }
-.more .peek i:first-child { margin-left:0; }
-.more .peek img { width:34px; height:34px; margin-left:8px; border-radius:50%; }
+.more .peek i, .more .peek img { box-sizing:border-box; width:24px; height:24px; margin-left:-9px; border:1.5px solid #fff; border-radius:50%; background:var(--c, #fff); }
+.more .peek > :first-child { margin-left:0; }
+.more .peek i + img { margin-left:6px; }
 @media (max-width:359px) { .more .peek i ~ img { display:none; } }
-.more small { display:block; color:var(--muted); font-size:.9rem; font-weight:400; }
-.more::after { content:''; flex:none; width:9px; height:9px; margin:-5px 4px 0 0; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+.more small { display:block; color:var(--muted); font-size:.85rem; font-weight:400; }
+.more[aria-expanded=false] small { color:#c9c9c2; }
+.more::after { content:''; flex:none; width:9px; height:9px; margin:-5px 4px 0 5px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
 .more[aria-expanded=true]::after { margin-top:5px; transform:rotate(225deg); }
 .options h4 { margin:0 0 6px; font-size:1rem; font-weight:600; }
 .picks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:14px; }
@@ -429,9 +430,9 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       const fold = el('div', { hidden: !moreOpen }, ...inside);
       const more = el('button', { type: 'button', className: 'more', onclick: () => { moreOpen = !moreOpen; fold.hidden = !moreOpen; more.setAttribute('aria-expanded', moreOpen); } },
         el('span', {}, t('ອອບຊັນພິເສດ', 'More options'), el('small', {}, [extras.length && t('ສີພິເສດ', 'Special colours'), wheels.length && t('ລໍ້', 'Wheels'), addOns.length && t('ອຸປະກອນເສີມ', 'Extras')].filter(Boolean).join(', '))),
-        // A glimpse of what is inside: a few colours and the biggest wheel.
+        // A glimpse of what is inside: a few colours, and the wheels that fit the chosen one.
         el('span', { className: 'peek' }, ...extras.slice(-3).map(c => { const i = el('i'); i.style.setProperty('--c', swatch[c.name] || '#999'); return i; }),
-          ...wheels.slice(-1).map(w => el('img', { loading: 'lazy', src: `cars/${w.image}.jpg`, alt: '', width: 34, height: 34 }))));
+          ...wheels.map(w => el('img', { loading: 'lazy', src: `cars/${w.image}.jpg`, alt: '', width: 24, height: 24 }))));
       more.setAttribute('aria-expanded', moreOpen);
       parts.push(more, fold);
       const line = (name, price, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, price));
