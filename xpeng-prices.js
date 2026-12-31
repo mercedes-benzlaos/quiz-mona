@@ -1,6 +1,7 @@
 // ລາຄາ XPENG ທັງໝົດຢູ່ໄຟລ໌ນີ້ໄຟລ໌ດຽວ. ແກ້ບ່ອນນີ້ ແລ້ວໜ້າ xpeng-price.html ແລະ xpeng-installment.html ຈະປ່ຽນຕາມ.
 //   price     ລາຄາຂາຍ (USD)          oldPrice  ລາຄາກ່ອນຫຼຸດ (ໃສ່ສະເພາະລຸ້ນທີ່ມີ Flash Sale)
 //   saleNote  ໄລຍະເວລາຂອງ Flash Sale, ສະແດງຕໍ່ຈາກສ່ວນຫຼຸດ (ບໍ່ໃສ່ກໍໄດ້)
+//   ask       true = ຍັງບໍ່ໃສ່ລາຄາ, ໜ້າເວັບຈະຂຽນ "ສອບຖາມລາຄາ" (ໃສ່ໃນລຸ້ນຍ່ອຍ ຫຼື ສີພິເສດ). ເມື່ອຮູ້ລາຄາ ໃຫ້ລຶບອອກ ແລ້ວໃສ່ price
 //   range     ໄລຍະທາງ (km)           test      ມາດຕະຖານ WLTP ຫຼື CLTC
 //   plug      ຫົວສາກ                 erev      true ຖ້າເປັນ Extended Range (ມີເຄື່ອງປັ່ນໄຟ)
 //   photos    ໃສ່ໃນລຸ້ນຍ່ອຍ ຖ້າລໍ້ຂອງ Spec ນັ້ນຕ່າງຈາກລຸ້ນຍ່ອຍອື່ນ (ໃຊ້ຮູບຄົນລະຊຸດ)
@@ -139,8 +140,15 @@ window.XPENG_PRICES = {
           { name: 'Yingluo Pink', note: 'ພ້ອມລໍ້ສີບົວ', price: 2000 }
         ] }
     ] },
-    { name: 'The Next P7', type: 'Sedan', ready: true, stockColors: { 'Star Knight Red': ['Starshine Red'] }, interiors: [{ name: 'Lava Grey', image: 'seat-next-p7-lava-grey', color: 'linear-gradient(150deg,#5b585d 47%,#c22b33 48% 56%,#5b585d 57%)' }, { name: 'Gravity Red', image: 'seat-next-p7-gravity-red', color: '#a02430' }, { name: 'Space Grey', image: 'seat-next-p7-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#b9d52c 48% 56%,#5b585d 57%)' }], photos: 'next-p7', side: 'side-next-p7', versions: [
-      { name: '', stock: 'Next P7|702 Max', price: 48000, range: 702, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
+    { name: 'The Next P7', type: 'Sedan', ready: true, stockColors: { 'Star Knight Red': ['Starshine Red'], 'Crescent Silver (Matte)': ['Moon Matte Silver'] }, interiors: [{ name: 'Lava Grey', image: 'seat-next-p7-lava-grey', color: 'linear-gradient(150deg,#5b585d 47%,#c22b33 48% 56%,#5b585d 57%)' }, { name: 'Gravity Red', image: 'seat-next-p7-gravity-red', color: '#a02430' }, { name: 'Space Grey', image: 'seat-next-p7-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#b9d52c 48% 56%,#5b585d 57%)' }], photos: 'next-p7', side: 'side-next-p7', versions: [
+      { name: '702 Max', stock: 'Next P7|702 Max', price: 48000, range: 702, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red', 'Midnight Black', 'Crescent Silver', 'Nebula White', 'Star Gray', 'Star Dusk Purple', 'Rhythm Yellow'],
+        extraColors: [
+          { name: 'Dusk Gold Gray', ask: true },
+          { name: 'Dawn Pink', ask: true },
+          { name: 'Star Green', ask: true }
+        ] },
+      { name: 'Wing Edition', stock: 'Next P7|750 AWD Wing Edition', photos: 'next-p7-wing', ask: true, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Crescent Silver (Matte)'],
+        interiors: [{ name: 'Special Space Grey', image: 'seat-next-p7-special-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#e07b2c 48% 56%,#5b585d 57%)' }] }
     ] },
     { name: 'P7', type: 'Sedan', ready: true, photos: 'p7', side: 'side-p7', versions: [
       { name: 'Long Range', stock: 'P7|RWD Long Range', price: 52300, oldPrice: 57500, range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'] }

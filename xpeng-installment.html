@@ -135,13 +135,15 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
   </div>
 </main>
 <a id="peek" href="#result"><span><span data-l="lo">ຄ່າງວດຕໍ່ເດືອນ</span><span data-l="en" lang="en">Monthly payment</span></span><b></b></a>
-<script src="xpeng-prices.js?v=8"></script>
+<script src="xpeng-prices.js?v=9"></script>
 <script src="register-config.js"></script>
 <script src="register-core.js"></script>
 <script src="leads.js" data-brand="xpeng"></script>
 <script>
   // Cars, prices and loan terms all come from xpeng-prices.js; nothing is typed in here.
   const data = window.XPENG_PRICES, loan = data.credit;
+  // No payments can be worked out for versions and colours whose price is still "ask us".
+  data.models.forEach(m => { m.versions = m.versions.filter(v => !v.ask); m.versions.forEach(v => { v.extraColors = v.extraColors?.filter(c => !c.ask); }); });
   const $ = id => document.getElementById(id);
   const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
   const tr = s => t(s, data.english[s] || s.replace(/([\d.]+) ນິ້ວ/g, '$1-inch'));
