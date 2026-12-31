@@ -137,8 +137,8 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .options { margin-top:16px; }
 .options[hidden] { display:none; }
 .more { display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; margin:0 0 14px; padding:11px 14px; border:1px solid var(--line); border-radius:8px; background:#fff; color:inherit; font:inherit; font-weight:600; line-height:1.4; text-align:left; cursor:pointer; transition:background .2s; }
-@media (hover:hover) { .more[aria-expanded=false]:hover { border-color:var(--green); background:var(--green); } .more[aria-expanded=true]:hover { border-color:#9a9a92; } }
-.more[aria-expanded=false] { border-color:var(--ink); background:var(--ink); color:#fff; }
+@media (hover:hover) { .more[aria-expanded=false]:hover { background:#e2efc2; } .more[aria-expanded=true]:hover { border-color:#9a9a92; } }
+.more[aria-expanded=false] { border-color:var(--green); background:#eef6d9; color:var(--green); }
 .more .peek { display:flex; align-items:center; flex:none; margin-left:auto; }
 .more[aria-expanded=true] .peek { display:none; }
 .more .peek i, .more .peek img { box-sizing:border-box; width:24px; height:24px; margin-left:-9px; border:1.5px solid #fff; border-radius:50%; background:var(--c, #fff); }
@@ -146,7 +146,6 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .more .peek i + img { margin-left:6px; }
 @media (max-width:359px) { .more .peek i ~ img { display:none; } }
 .more small { display:block; color:var(--muted); font-size:.85rem; font-weight:400; }
-.more[aria-expanded=false] small { color:#c9c9c2; }
 .more::after { content:''; flex:none; width:9px; height:9px; margin:-5px 4px 0 5px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
 .more[aria-expanded=true]::after { margin-top:5px; transform:rotate(225deg); }
 .options h4 { margin:0 0 6px; font-size:1rem; font-weight:600; }
