@@ -42,7 +42,18 @@ const L03_INCLUDES = [
   'ປະຕູທ້າຍໄຟຟ້າ',
   'ກ້ອງ 360 ອົງສາ',
   'ຊ່ວຍຈອດ ແລະ ຮັກສາເລນ (XPILOT)',
-  'ຖົງລົມ 7 ໜ່ວຍ'
+  'ຖົງລົມ 7 ໜ່ວຍ',
+  'ເບາະໜ້າຈື່ຕຳແໜ່ງນັ່ງ',
+  'ເບາະຫຼັງພັບແຍກໄດ້ 40:20:40',
+  'ແອແຍກ 2 ເຂດ',
+  'ໄຟຕົບແຕ່ງພາຍໃນ 256 ສີ',
+  'ສາກໂທລະສັບໄຮ້ສາຍ ພ້ອມລະບົບເຢັນ',
+  'ລິ້ນຊັກເກັບເຄື່ອງໃຕ້ເບາະ',
+  'ໄຟໜ້າ LED',
+  'ປະຕູບໍ່ມີຂອບແກ້ວ',
+  'ຄວບຄຸມຄວາມໄວຕາມລົດຄັນໜ້າ',
+  'ເບຣກສຸກເສີນອັດຕະໂນມັດ',
+  'ເຕືອນຈຸດບອດ'
 ];
 
 window.XPENG_PRICES = {
@@ -79,6 +90,22 @@ window.XPENG_PRICES = {
     'ແບັດເຕີຣີ 71.1 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ': '71.1 kWh battery, fast charging 10-80% in 20 minutes',
     'ໄລຍະທາງໄຟຟ້າລ້ວນ 215 km (WLTP)': '215 km electric-only range (WLTP)',
     'ເຄື່ອງປັ່ນໄຟ 1.5 L, ແບັດເຕີຣີ 37.2 kWh': '1.5 L generator, 37.2 kWh battery',
+    'ເບາະໜ້າຈື່ຕຳແໜ່ງນັ່ງ': 'Front seat position memory',
+    'ເບາະຫຼັງພັບແຍກໄດ້ 40:20:40': '40:20:40 split-folding rear seat',
+    'ແອແຍກ 2 ເຂດ': 'Dual-zone climate control',
+    'ໄຟຕົບແຕ່ງພາຍໃນ 256 ສີ': '256-colour ambient lighting',
+    'ສາກໂທລະສັບໄຮ້ສາຍ ພ້ອມລະບົບເຢັນ': 'Cooled wireless phone charging',
+    'ລິ້ນຊັກເກັບເຄື່ອງໃຕ້ເບາະ': 'Under-seat storage drawer',
+    'ໄຟໜ້າ LED': 'LED headlights',
+    'ປະຕູບໍ່ມີຂອບແກ້ວ': 'Frameless doors',
+    'ຄວບຄຸມຄວາມໄວຕາມລົດຄັນໜ້າ': 'Adaptive cruise control',
+    'ເບຣກສຸກເສີນອັດຕະໂນມັດ': 'Automatic emergency braking',
+    'ເຕືອນຈຸດບອດ': 'Blind-spot monitoring',
+    'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)': 'Power supply for external devices (V2L)',
+    'ປ່ຽນເລນອັດຕະໂນມັດ': 'Automatic lane change',
+    'ລະບົບຫຼຸດສຽງລົບກວນ': 'Active noise cancellation',
+    'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 7.5 ວິນາທີ': '0-100 km/h in 7.5 seconds',
+    'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.6 ວິນາທີ': '0-100 km/h in 6.6 seconds',
     'ລໍ້ 18 ນິ້ວ': '18-inch wheels',
     'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ': '20-inch wheels, yellow brake calipers',
     'ລຳໂພງ 11 ໜ່ວຍ': '11 speakers',
@@ -106,11 +133,11 @@ window.XPENG_PRICES = {
     // SUV
     { name: 'L03', type: 'SUV', ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, interiors: [{ name: 'Gris Graphite', image: 'seat-l03-gris-graphite', color: '#55525a', stock: ['Dark Gray'] }], photos: 'l03', side: 'side-l03', banner: 'cars/new-l03.jpg', versions: [
       { name: 'Standard Range', stock: 'L03|Standard Range', photos: 'l03-aero', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'],
-        includes: ['ແບັດເຕີຣີ 58.2 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ລໍ້ 18 ນິ້ວ', 'ລຳໂພງ 11 ໜ່ວຍ', ...L03_INCLUDES] },
+        includes: ['ແບັດເຕີຣີ 58.2 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 7.5 ວິນາທີ', 'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)', 'ລໍ້ 18 ນິ້ວ', 'ລຳໂພງ 11 ໜ່ວຍ', ...L03_INCLUDES] },
       { name: 'REEV Long Range', stock: 'L03|REEV Long Range', photos: 'l03-aero', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'],
         includes: ['ໄລຍະທາງໄຟຟ້າລ້ວນ 215 km (WLTP)', 'ເຄື່ອງປັ່ນໄຟ 1.5 L, ແບັດເຕີຣີ 37.2 kWh', 'ລໍ້ 18 ນິ້ວ', 'ລຳໂພງ 11 ໜ່ວຍ', ...L03_INCLUDES] },
       { name: 'Long Range Ultra', stock: 'L03|Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'],
-        includes: ['ແບັດເຕີຣີ 71.1 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ', 'ລຳໂພງ XOPERA 20 ໜ່ວຍ', 'ເບາະໜ້າມີລະບົບນວດ', 'ຊິບ Turing AI 3 ໂຕ', ...L03_INCLUDES] }
+        includes: ['ແບັດເຕີຣີ 71.1 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.6 ວິນາທີ', 'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)', 'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ', 'ລຳໂພງ XOPERA 20 ໜ່ວຍ', 'ເບາະໜ້າມີລະບົບນວດ', 'ຊິບ Turing AI 3 ໂຕ', 'ປ່ຽນເລນອັດຕະໂນມັດ', 'ລະບົບຫຼຸດສຽງລົບກວນ', ...L03_INCLUDES] }
     ] },
     { name: 'GX', type: 'SUV', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, interiors: [{ name: 'Lin Wuzi', image: 'seat-gx-lin-wuzi', color: '#5e424d' }, { name: 'Dawn White', image: 'seat-gx-dawn-white', color: '#d3d2cf' }, { name: 'Platinum Brown', image: 'seat-gx-platinum-brown', color: '#ad8559' }], photos: 'gx', side: 'side-gx', banner: 'cars/new-gx.jpg', versions: [
       { name: 'Max', stock: 'GX REEV|1585 Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'],
