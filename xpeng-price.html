@@ -338,8 +338,8 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
         ? `\n${t('ສີ', 'Colour')}: ${color}${wheel ? `\n${t('ລໍ້', 'Wheels')}: ${tr(wheel.name)}` : ''}${picked.length ? `\n${t('ອຸປະກອນເສີມ', 'Extras')}: ${picked.map(o => tr(o.name)).join(', ')}` : ''}\n${t('ລາຄາລວມ', 'Total price')}: ${price}`
         : (version.ask ? `\n${ASK}` : t(` ລາຄາ ${usd(version.price)}`, `, price ${usd(version.price)}`)) + (known ? `\n${t('ສີ', 'Colour')}: ${color}` : '')) + (seat ? `\n${t('ສີເບາະ', 'Seat colour')}: ${seat.name}` : '') + (badge.hidden ? '' : `\n${t('ສະຖານະ', 'Status')}: ${badge.textContent}`));
       ask.dataset.lead = JSON.stringify({ from: 'ໜ້າລາຄາ', model: `XPENG ${full}`, options: [color, wheel && `ລໍ້ ${wheel.name}`, ...picked.map(o => o.name), seat && `ເບາະ ${seat.name}`, !badge.hidden && (here ? 'ພ້ອມສົ່ງ' : 'ສັ່ງຈອງ')].filter(Boolean).join(', '), price: total });
-      // The calculator opens on exactly this choice.
-      pay.hidden = total === null;
+      // The calculator opens on exactly this choice. Cars to order, and cars without a price, only offer the chat.
+      pay.hidden = total === null || (XS.known && !here);
       pay.href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color, ...(seatTouched ? { seat: seat.name } : {}), ...(wheel ? { wheel: wheels.indexOf(wheel) } : {}), ...(picked.length ? { extras: picked.map(o => addOns.indexOf(o)).join('-') } : {}) });
       paintOptions(version, extras, wheels, full, added, total);
 
