@@ -152,9 +152,8 @@ window.XPENG_PRICES = {
           { name: 'Star Green', ask: true }
         ],
         wheelOptions: [
-          { name: '20 ນິ້ວ Aero', price: 0, photos: 'next-p7-20', image: 'wheel-next-p7-20-aero', except: P7_KNIGHT },
           { name: '20 ນິ້ວ Six-Spoke', price: 0, photos: 'next-p7-20', image: 'wheel-next-p7-20-six-spoke', only: P7_KNIGHT },
-          { name: '20 ນິ້ວ Sport', ask: true, photos: 'next-p7-20s', image: 'wheel-next-p7-20-sport', except: P7_KNIGHT },
+          { name: '20 ນິ້ວ Sport', price: 0, photos: 'next-p7-20s', image: 'wheel-next-p7-20-sport', except: P7_KNIGHT },
           { name: '21 ນິ້ວ Forged', ask: true, photos: 'next-p7', image: 'wheel-next-p7-21-forged' }
         ] },
       { name: 'Wing Edition', stock: 'Next P7|750 AWD Wing Edition', ask: true, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Crescent Silver (Matte)'],
