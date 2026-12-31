@@ -116,10 +116,10 @@ h2 small { font-size:1rem; font-weight:400; color:var(--muted); margin-left:8px;
 .seats h4 { margin:0; font-size:1rem; font-weight:600; }
 .seats .colors { margin-bottom:0; }
 .seats .head { min-height:44px; }
-.look { position:relative; display:flex; align-items:center; gap:5px; min-height:28px; padding:0 11px 0 8px; border:0; border-radius:99px; background:#eef6d9; cursor:pointer; color:var(--green); font:inherit; font-size:.85rem; line-height:1.4; font-weight:500; transition:background .2s, color .2s; }
+.look { position:relative; display:flex; align-items:center; gap:5px; min-height:28px; padding:0 11px 0 8px; border:1px solid currentColor; border-radius:99px; background:#eef6d9; cursor:pointer; color:var(--green); font:inherit; font-size:.85rem; line-height:1.4; font-weight:500; transition:background .2s, color .2s; }
 .look::after { content:''; position:absolute; inset:-8px 0; }
 @media (hover:hover) { .look:hover { background:#e2efc2; } }
-.look[aria-expanded=true] { background:#f0f0eb; color:var(--ink); }
+.look[aria-expanded=true] { border-color:transparent; background:#f0f0eb; color:var(--ink); }
 .look svg { flex:none; width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .seats img { display:block; width:100%; height:auto; margin-top:10px; border-radius:3px; }
 @media (prefers-reduced-motion:no-preference) { .seats img.in { animation:unfold .35s cubic-bezier(.2,.7,.3,1) both; } @keyframes unfold { from { opacity:0; transform:translateY(-10px) scale(.985); } } }
