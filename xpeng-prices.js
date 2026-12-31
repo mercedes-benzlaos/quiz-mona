@@ -32,6 +32,30 @@ const X9_OPTIONS = {
 // ສີ The Next P7 ທີ່ມາພ້ອມຊຸດ Knight: ໃສ່ລໍ້ 20 ນິ້ວໄດ້ແຕ່ແບບ Six-Spoke
 const P7_KNIGHT = ['Star Knight Red', 'Midnight Black'];
 
+// ອຸປະກອນທີ່ G6 ມີຄືກັນທຸກລຸ້ນ
+const G6_INCLUDES = [
+  'ລໍ້ 20 ນິ້ວ',
+  'ເບາະໜ້າລົມເຢັນ, ເບາະໜ້າ ແລະ ຫຼັງມີລະບົບອຸ່ນ',
+  'ເບາະຄົນຂັບຈື່ຕຳແໜ່ງນັ່ງ',
+  'ລຳໂພງ XOPERA 18 ໜ່ວຍ',
+  'ຈໍກາງ 14.96 ນິ້ວ ແລະ ຈໍຄົນຂັບ 10.2 ນິ້ວ',
+  'Apple CarPlay ແລະ Android Auto',
+  'ຫຼັງຄາແກ້ວພາໂນຣາມາ',
+  'ແອແຍກ 2 ເຂດ',
+  'ສາກໂທລະສັບໄຮ້ສາຍ 50 W, 2 ບ່ອນ',
+  'ປະຕູທ້າຍໄຟຟ້າ',
+  'ສັ່ງງານລົດຜ່ານແອັບ “XPENG App”',
+  'ສັ່ງງານດ້ວຍສຽງ “Hey XPENG”',
+  'ອັບເດດລະບົບຜ່ານອິນເຕີເນັດ (OTA)',
+  'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)',
+  'ກ້ອງ 360 ອົງສາ',
+  'ຊ່ວຍຈອດ ແລະ ຮັກສາເລນ (XPILOT)',
+  'ຄວບຄຸມຄວາມໄວຕາມລົດຄັນໜ້າ',
+  'ເບຣກສຸກເສີນອັດຕະໂນມັດ',
+  'ເຕືອນຈຸດບອດ',
+  'ຖົງລົມ 7 ໜ່ວຍ'
+];
+
 // ອຸປະກອນທີ່ X9 ມີຄືກັນທຸກລຸ້ນ
 const X9_INCLUDES = [
   'ສາກໄວ 10-80% ໃນ 11.7 ນາທີ',
@@ -239,6 +263,22 @@ window.XPENG_PRICES = {
     'ໄຟຕົບແຕ່ງພາຍໃນ': 'Ambient lighting',
     'ສາກໂທລະສັບໄຮ້ສາຍ': 'Wireless phone charging',
     'ຄວບຄຸມຄວາມໄວຕາມລົດຄັນໜ້າ ແລະ ຊ່ວຍປ່ຽນເລນ': 'Adaptive cruise control and lane change assist',
+    'ແບັດເຕີຣີ 66 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ': '66 kWh battery, fast charging 10-80% in 20 minutes',
+    'ແບັດເຕີຣີ 87.5 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ': '87.5 kWh battery, fast charging 10-80% in 20 minutes',
+    'ແບັດເຕີຣີ 98 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ': '98 kWh battery, fast charging 10-80% in 20 minutes',
+    'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.2 ວິນາທີ': '0-100 km/h in 6.2 seconds',
+    'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 4.0 ວິນາທີ': 'All-wheel drive, 0-100 km/h in 4.0 seconds',
+    'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 3.9 ວິນາທີ': 'All-wheel drive, 0-100 km/h in 3.9 seconds',
+    'ລໍ້ 20 ນິ້ວ': '20-inch wheels',
+    'ລໍ້ 21 ນິ້ວ': '21-inch wheels',
+    'ເບາະໜ້າລົມເຢັນ, ເບາະໜ້າ ແລະ ຫຼັງມີລະບົບອຸ່ນ': 'Ventilated front seats, heated front and rear seats',
+    'ເບາະຄົນຂັບຈື່ຕຳແໜ່ງນັ່ງ': 'Driver seat position memory',
+    'ເບາະໜັງ Nappa ສີດຳ': 'Black Nappa leather seats',
+    'ລຳໂພງ XOPERA 18 ໜ່ວຍ': '18 XOPERA speakers',
+    'ຈໍກາງ 14.96 ນິ້ວ ແລະ ຈໍຄົນຂັບ 10.2 ນິ້ວ': '14.96-inch centre screen and 10.2-inch driver display',
+    'ຈໍ 14.96 ນິ້ວ 2 ຈໍ (ກາງ ແລະ ຂ້າງຄົນຂັບ)': 'Two 14.96-inch screens (centre and front passenger)',
+    'ສັ່ງງານດ້ວຍສຽງ “Hey XPENG”': '“Hey XPENG” voice assistant',
+    'ອັບເດດລະບົບຜ່ານອິນເຕີເນັດ (OTA)': 'Over-the-air software updates',
     'ລໍ້ 18 ນິ້ວ': '18-inch wheels',
     'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ': '20-inch wheels, yellow brake calipers',
     'ລຳໂພງ 11 ໜ່ວຍ': '11 speakers',
@@ -350,13 +390,46 @@ window.XPENG_PRICES = {
           ...GX_INCLUDES
         ] }
     ] },
-    { name: 'G6', type: 'SUV', ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, interiors: [{ name: 'Black Leather', image: 'seat-g6-black', color: '#2b2b2e' }], photos: 'g6', side: 'side-g6', versions: [
-      { name: 'Standard', stock: 'G6|RWD Standard Range', price: 49500, range: 435, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Midnight Black'] },
-      { name: 'Long Range', stock: 'G6|RWD Long Range', price: 53900, range: 570, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Fiery Orange'] },
-      { name: 'Performance', stock: 'G6|AWD Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'] }
+    { name: 'G6', type: 'SUV', ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, interiors: [{ name: 'Black Leather', image: 'seat-g6-black', color: '#2b2b2e' }], photos: 'g6', side: 'side-g6', compare: [
+      ['ແບັດເຕີຣີ', 'Battery', ['66 kWh', '87.5 kWh', '87.5 kWh']],
+      ['0-100 km/h', '0-100 km/h', [['6.6 ວິນາທີ', '6.6 s'], ['6.2 ວິນາທີ', '6.2 s'], ['4.0 ວິນາທີ', '4.0 s']]],
+      ['ແຮງມ້າ', 'Horsepower', ['258', '286', '476']],
+      ['ຂັບເຄື່ອນ', 'Drive', [['ລໍ້ຫຼັງ', 'Rear-wheel'], ['ລໍ້ຫຼັງ', 'Rear-wheel'], ['4 ລໍ້', 'All-wheel']]],
+      ['ກຳລັງສາກໄວສູງສຸດ', 'Peak fast charging', ['215 kW', '280 kW', '280 kW']]
+    ], versions: [
+      { name: 'Standard', stock: 'G6|RWD Standard Range', price: 49500, range: 435, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Midnight Black'],
+        includes: ['ແບັດເຕີຣີ 66 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.6 ວິນາທີ', ...G6_INCLUDES] },
+      { name: 'Long Range', stock: 'G6|RWD Long Range', price: 53900, range: 570, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Fiery Orange'],
+        includes: ['ແບັດເຕີຣີ 87.5 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.2 ວິນາທີ', ...G6_INCLUDES] },
+      { name: 'Performance', stock: 'G6|AWD Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'],
+        includes: ['ແບັດເຕີຣີ 87.5 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 4.0 ວິນາທີ', ...G6_INCLUDES] }
     ] },
     { name: 'G9', type: 'SUV', ready: true, stockColors: { 'Black Edition': ['Midnight Black'] }, interiors: [{ name: 'Black Nappa Leather', image: 'seat-g9-black-nappa', color: '#2b2b2e' }], photos: 'g9', side: 'side-g9', versions: [
-      { name: 'Performance', stock: 'G9|680 AWD Max', price: 74300, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'] }
+      { name: 'Performance', stock: 'G9|680 AWD Max', price: 74300, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'],
+        includes: [
+          'ແບັດເຕີຣີ 98 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ',
+          'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 3.9 ວິນາທີ',
+          'ລະບົບຮອງຮັບແບບຖົງລົມ',
+          'ລໍ້ 21 ນິ້ວ',
+          'ເບາະໜັງ Nappa ສີດຳ',
+          'ເບາະໜ້າລົມເຢັນ, ເບາະໜ້າ ແລະ ຫຼັງມີລະບົບອຸ່ນ',
+          'ເບາະໜ້າຈື່ຕຳແໜ່ງນັ່ງ',
+          'ຈໍ 14.96 ນິ້ວ 2 ຈໍ (ກາງ ແລະ ຂ້າງຄົນຂັບ)',
+          'Apple CarPlay ແລະ Android Auto',
+          'ຫຼັງຄາແກ້ວພາໂນຣາມາ',
+          'ແອແຍກ 2 ເຂດ',
+          'ປະຕູທ້າຍໄຟຟ້າ',
+          'ສັ່ງງານລົດຜ່ານແອັບ “XPENG App”',
+          'ສັ່ງງານດ້ວຍສຽງ “Hey XPENG”',
+          'ອັບເດດລະບົບຜ່ານອິນເຕີເນັດ (OTA)',
+          'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)',
+          'ກ້ອງ 360 ອົງສາ',
+          'ຊ່ວຍຈອດ ແລະ ຮັກສາເລນ (XPILOT)',
+          'ຄວບຄຸມຄວາມໄວຕາມລົດຄັນໜ້າ',
+          'ເບຣກສຸກເສີນອັດຕະໂນມັດ',
+          'ເຕືອນຈຸດບອດ',
+          'ຖົງລົມ 7 ໜ່ວຍ'
+        ] }
     ] },
 
     // Sedan
@@ -438,6 +511,8 @@ window.XPENG_PRICES = {
           'ສາກໂທລະສັບໄຮ້ສາຍ',
           'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)',
           'ສັ່ງງານລົດຜ່ານແອັບ “XPENG App”',
+          'ສັ່ງງານດ້ວຍສຽງ “Hey XPENG”',
+          'ອັບເດດລະບົບຜ່ານອິນເຕີເນັດ (OTA)',
           'ກ້ອງ 360 ອົງສາ',
           'ຊ່ວຍຈອດອັດຕະໂນມັດ ແລະ ຮັກສາເລນ',
           'ຄວບຄຸມຄວາມໄວຕາມລົດຄັນໜ້າ ແລະ ຊ່ວຍປ່ຽນເລນ',
