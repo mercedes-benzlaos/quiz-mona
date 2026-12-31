@@ -32,6 +32,22 @@ const X9_OPTIONS = {
 // ສີ The Next P7 ທີ່ມາພ້ອມຊຸດ Knight: ໃສ່ລໍ້ 20 ນິ້ວໄດ້ແຕ່ແບບ Six-Spoke
 const P7_KNIGHT = ['Star Knight Red', 'Midnight Black'];
 
+// ອຸປະກອນທີ່ GX ມີຄືກັນທຸກລຸ້ນ
+const GX_INCLUDES = [
+  'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 4.98 ວິນາທີ',
+  'ລໍ້ຫຼັງຊ່ວຍລ້ຽວ, ລັດສະໝີວົງລ້ຽວ 5.4 m',
+  'ລະບົບຮອງຮັບແບບຖົງລົມ',
+  'ຕູ້ເຢັນໃນລົດ ປັບອຸນຫະພູມແຍກ 2 ເຂດ',
+  'ຈໍກາງ 17.3 ນິ້ວ ແລະ ຈໍສະທ້ອນແກ້ວໜ້າ AR-HUD 88 ນິ້ວ',
+  'ເບາະໜັງ Nappa ແຖວ 1-2: ອຸ່ນ, ລົມເຢັນ ແລະ ນວດ',
+  'ແຖວ 3 ພັບໄຟຟ້າ ແລະ ເອນໄດ້ 180 ອົງສາ',
+  'ແອແຍກ 3 ເຂດ',
+  'ລະບົບນ້ຳຫອມໃນລົດ',
+  'ສາກໂທລະສັບໄຮ້ສາຍ 50 W, 2 ບ່ອນ',
+  'ຈ່າຍໄຟນອກລົດ 6 kW (V2L) ແລະ ປັກໄຟ 220V ໃນລົດ',
+  'ປະຕູທ້າຍໄຟຟ້າ'
+];
+
 // ອຸປະກອນທີ່ L03 ມີຄືກັນທຸກລຸ້ນ
 const L03_INCLUDES = [
   'ຈໍກາງ 15.6 ນິ້ວ ແລະ ຈໍຄົນຂັບ 8.88 ນິ້ວ',
@@ -106,6 +122,21 @@ window.XPENG_PRICES = {
     'ລະບົບຫຼຸດສຽງລົບກວນ': 'Active noise cancellation',
     'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 7.5 ວິນາທີ': '0-100 km/h in 7.5 seconds',
     'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.6 ວິນາທີ': '0-100 km/h in 6.6 seconds',
+    'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 4.98 ວິນາທີ': 'All-wheel drive, 0-100 km/h in 4.98 seconds',
+    'ລໍ້ຫຼັງຊ່ວຍລ້ຽວ, ລັດສະໝີວົງລ້ຽວ 5.4 m': 'Rear-wheel steering, 5.4 m turning radius',
+    'ລະບົບຮອງຮັບແບບຖົງລົມ': 'Air suspension',
+    'ຕູ້ເຢັນໃນລົດ ປັບອຸນຫະພູມແຍກ 2 ເຂດ': 'Dual-zone in-car fridge',
+    'ຈໍກາງ 17.3 ນິ້ວ ແລະ ຈໍສະທ້ອນແກ້ວໜ້າ AR-HUD 88 ນິ້ວ': '17.3-inch centre screen and 88-inch AR head-up display',
+    'ເບາະໜັງ Nappa ແຖວ 1-2: ອຸ່ນ, ລົມເຢັນ ແລະ ນວດ': 'Nappa leather in rows 1-2: heated, ventilated and massaging',
+    'ແຖວ 3 ພັບໄຟຟ້າ ແລະ ເອນໄດ້ 180 ອົງສາ': 'Third row folds electrically and reclines to 180 degrees',
+    'ແອແຍກ 3 ເຂດ': 'Three-zone climate control',
+    'ລະບົບນ້ຳຫອມໃນລົດ': 'In-car fragrance system',
+    'ສາກໂທລະສັບໄຮ້ສາຍ 50 W, 2 ບ່ອນ': 'Two 50 W wireless phone chargers',
+    'ຈ່າຍໄຟນອກລົດ 6 kW (V2L) ແລະ ປັກໄຟ 220V ໃນລົດ': '6 kW external power (V2L) and a 220 V socket inside',
+    'ປະຕູດູດປິດເອງ 4 ບານ': 'Soft-close on all four doors',
+    'ຖົງລົມ 9 ໜ່ວຍ': '9 airbags',
+    'ເບາະ Zero Gravity 2 ບ່ອນ (ຂ້າງຄົນຂັບ ແລະ ຫຼັງຂວາ)': 'Two zero-gravity seats (front passenger and rear right)',
+    'ຖົງລົມ 11 ໜ່ວຍ': '11 airbags',
     'ລໍ້ 18 ນິ້ວ': '18-inch wheels',
     'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ': '20-inch wheels, yellow brake calipers',
     'ລຳໂພງ 11 ໜ່ວຍ': '11 speakers',
@@ -161,7 +192,10 @@ window.XPENG_PRICES = {
           'ສີພາຍໃນ: Lin Wuzi, Dawn White, Platinum Brown',
           'ຊິບ Turing AI 1 ໂຕ',
           'ຈໍບ່ອນນັ່ງຫຼັງ 21.4 ນິ້ວ',
-          'ລຳໂພງ HiFi 23 ໜ່ວຍ'
+          'ລຳໂພງ HiFi 23 ໜ່ວຍ',
+          'ປະຕູດູດປິດເອງ 4 ບານ',
+          'ຖົງລົມ 9 ໜ່ວຍ',
+          ...GX_INCLUDES
         ] },
       { name: 'Ultra Flagship Edition', stock: 'GX REEV|1585 AWD Ultra Flagship Edition', price: 88800, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black', 'Danxiahong', 'Fjord Gray'],
         extraColors: [
@@ -184,7 +218,10 @@ window.XPENG_PRICES = {
           'ປະຕູໄຟຟ້າອັດສະລິຍະ',
           'Steer-by-wire',
           'ແກ້ວ AI ປັບຄວາມມືດ',
-          'ໄຟໜ້າ AI Digital Projection'
+          'ໄຟໜ້າ AI Digital Projection',
+          'ເບາະ Zero Gravity 2 ບ່ອນ (ຂ້າງຄົນຂັບ ແລະ ຫຼັງຂວາ)',
+          'ຖົງລົມ 11 ໜ່ວຍ',
+          ...GX_INCLUDES
         ] }
     ] },
     { name: 'G6', type: 'SUV', ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, interiors: [{ name: 'Black Leather', image: 'seat-g6-black', color: '#2b2b2e' }], photos: 'g6', side: 'side-g6', versions: [
