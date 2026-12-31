@@ -166,7 +166,14 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .sum dd { margin:0; white-space:nowrap; }
 .sum .total { margin-top:4px; align-items:baseline; color:var(--ink); font-weight:600; }
 .sum .total dd { font-size:1.6rem; }
-.options details { margin-top:10px; }
+.folds { margin-top:16px; border-block:1px solid var(--line); }
+.folds details + details { border-top:1px solid var(--line); }
+.folds summary { display:flex; align-items:center; gap:10px; min-height:52px; padding:6px 0; font-weight:600; line-height:1.4; list-style:none; cursor:pointer; }
+.folds summary::-webkit-details-marker { display:none; }
+.folds summary small { margin-left:auto; flex:none; color:var(--muted); font-size:.85rem; font-weight:400; }
+.folds summary::after { content:''; flex:none; width:22px; height:22px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%234f6d17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8.5l6 6 6-6'/%3E%3C/svg%3E"); transition:transform .25s; }
+.folds details[open] summary::after { transform:rotate(180deg); }
+@media (hover:hover) { .folds summary:hover { color:var(--green); } }
 .compare { width:100%; table-layout:fixed; border-collapse:collapse; margin-top:4px; font-size:.9rem; text-align:center; }
 .compare th, .compare td { padding:0 4px; font-weight:400; vertical-align:middle; }
 .compare thead th { padding:10px 4px; font-weight:600; font-size:.85rem; line-height:1.3; }
@@ -176,9 +183,10 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .compare thead .here { background:#f5f8ec; box-shadow:inset 0 -2px var(--green); }
 .compare .yes { color:var(--green); font-size:1.1rem; }
 .compare .no { color:#8a8a84; font-weight:400; }
-.versus p { margin:8px 0 0; color:var(--muted); font-size:.85rem; }
-.options summary { padding:8px 0; cursor:pointer; font-weight:600; }
-.options ul { margin:0 0 6px; padding-left:20px; color:var(--muted); font-size:.95rem; }
+.versus p { margin:8px 0 14px; color:var(--muted); font-size:.85rem; }
+.folds ul { margin:0; padding:2px 0 14px; list-style:none; color:var(--muted); font-size:.95rem; }
+.folds li { position:relative; padding:3px 0 3px 26px; }
+.folds li::before { content:''; position:absolute; left:0; top:.5em; width:16px; height:16px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%234f6d17' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.5 3.5L13 5'/%3E%3C/svg%3E"); }
 .ask { display:flex; align-items:center; gap:12px; min-height:56px; margin-top:16px; padding:8px 18px; border-radius:3px; background:var(--ink); color:#fff; font-weight:600; line-height:1.4; text-decoration:none; transition:background .2s, color .2s; }
 .ask svg { flex:none; width:22px; height:22px; fill:none; stroke:#8fbf35; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s, transform .2s; }
 .ask svg:last-child { margin-left:auto; stroke:currentColor; }
@@ -243,7 +251,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 }
 :focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
 @media (max-width:374px) { .say { left:14px; right:14px; gap:8px; } .act { gap:6px; } .go svg { display:none; } }
-@media (prefers-reduced-motion:reduce) { .ask, .ask svg { transition:none; } .more::after { transition:none; } .ask:hover svg:last-child { transform:none; } html { scroll-behavior:auto; } }
+@media (prefers-reduced-motion:reduce) { .ask, .ask svg { transition:none; } .more::after, .folds summary::after { transition:none; } .ask:hover svg:last-child { transform:none; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body id="top">
@@ -425,7 +433,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
         ...model.compare.map(([lo, en, values]) => el('tbody', {},
           el('tr', {}, el('th', { scope: 'rowgroup', colSpan: values.length }, t(lo, en))),
           el('tr', {}, ...values.map((x, i) => here(el('td', {}, cell(x)), i))))));
-      const fold = el('details', { className: 'versus', open: compareOpen }, el('summary', {}, t('ທຽບວ່າລຸ້ນໃດມີຫຍັງ', 'Compare versions')), table,
+      const fold = el('details', { className: 'versus', open: compareOpen }, el('summary', {}, t('ທຽບວ່າລຸ້ນໃດມີຫຍັງ', 'Compare versions'), el('small', {}, t(`${model.versions.length} ລຸ້ນ`, `${model.versions.length} versions`))), table,
         el('p', {}, t('✓ ມີ, – ບໍ່ມີ. ສະແດງສະເພາະຈຸດທີ່ຕ່າງກັນ.', '✓ yes, – no. Only the differences are shown.')));
       fold.addEventListener('toggle', () => { compareOpen = fold.open; });
       return fold;
@@ -467,8 +475,10 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       const sum = el('dl', { className: 'sum' }, line(full, version.ask ? ASK : usd(version.price)), ...added.map(o => line(o === wheel ? t(`ລໍ້ ${o.name}`, `${tr(o.name)} wheels`) : tr(o.name), o.ask ? ASK : `+${usd(o.price)}`)), line(t('ລາຄາລວມ', 'Total price'), total === null ? ASK : usd(total), 'total'));
       sum.setAttribute('aria-live', 'polite');
       if (picks) parts.push(sum);
-      if (version.includes) parts.push(el('details', { open: !!open }, el('summary', {}, t('ເບິ່ງອຸປະກອນທີ່ລວມໃນລາຄາ', 'See what is included')), el('ul', {}, ...version.includes.map(i => el('li', {}, tr(i))))));
-      if (model.compare) parts.push(compareTable(version));
+      const folds = [];
+      if (version.includes) folds.push(el('details', { open: !!open }, el('summary', {}, t('ອຸປະກອນທີ່ລວມໃນລາຄາ', 'What is included'), el('small', {}, t(`${version.includes.length} ລາຍການ`, `${version.includes.length} items`))), el('ul', {}, ...version.includes.map(i => el('li', {}, tr(i))))));
+      if (model.compare) folds.push(compareTable(version));
+      if (folds.length) parts.push(el('div', { className: 'folds' }, ...folds));
       options.replaceChildren(...parts);
       if (focused >= 0) options.querySelectorAll('.picks button')[focused]?.focus({ preventScroll: true });
     }
