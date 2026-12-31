@@ -10,7 +10,9 @@
 //   addOns        ອຸປະກອນເສີມທີ່ເລືອກເພີ່ມໄດ້: ຊື່ ແລະ ລາຄາ
 //   includes      ອຸປະກອນທີ່ລວມໃນລາຄາ
 //   type      ໝວດໃນເມນູ: SUV, Sedan ຫຼື MPV
-//   ready     true = ມີລົດພ້ອມສົ່ງ, ຂຶ້ນປ້າຍ "ພ້ອມສົ່ງ"
+//   ready     true = ຂຶ້ນປ້າຍ "ພ້ອມສົ່ງ" ໃນເວລາທີ່ເປີດ Sheet stock ບໍ່ໄດ້. ປົກກະຕິປ້າຍມາຈາກ Sheet "Stock - XPENG" ເອງ
+//   stock     ຊື່ຂອງລຸ້ນຍ່ອຍນີ້ໃນ Sheet stock: 'Model|Version'. ຖ້າຊື່ໃນ Sheet ປ່ຽນ ຕ້ອງແກ້ບ່ອນນີ້ນຳ
+//   stockColors   ສີທີ່ Sheet stock ໃຊ້ຊື່ອື່ນ: { 'ຊື່ໃນເວັບ': ['ຊື່ໃນ Sheet'] }
 //   side      ຮູບດ້ານຂ້າງໃນ tab ເມນູ: cars/<side>.jpg (700×300). ບໍ່ໃສ່ກໍໄດ້, ຈະໃຊ້ຮູບລົດປົກກະຕິແທນ
 //   banner    ຮູບໃຫຍ່ຂ້າງເທິງໜ້າ. ໃສ່ໃຫ້ລຸ້ນໃດ ລຸ້ນນັ້ນຈະຂຶ້ນປ້າຍ "ມາໃໝ່". ລຶບອອກເມື່ອບໍ່ໃໝ່ແລ້ວ
 //   colors    ຊື່ໄຟລ໌ໃນ cars/<photos>-<ສີ>.jpg. ປ່ອຍ [] ຖ້າຍັງບໍ່ຢືນຢັນສີ
@@ -65,13 +67,13 @@ window.XPENG_PRICES = {
   // ລຽງຈາກໃໝ່ໄປເກົ່າໃນແຕ່ລະໝວດ. ໜ້າເວັບ ແລະ tab ສະແດງຕາມລຳດັບນີ້. ລຸ້ນໃໝ່ໃຫ້ໃສ່ໄວ້ເທິງສຸດຂອງໝວດ
   models: [
     // SUV
-    { name: 'L03', type: 'SUV', photos: 'l03', side: 'side-l03', banner: 'cars/new-l03.jpg', versions: [
-      { name: 'Standard Range', photos: 'l03-aero', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
-      { name: 'REEV Long Range', photos: 'l03-aero', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
-      { name: 'Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'] }
+    { name: 'L03', type: 'SUV', ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, photos: 'l03', side: 'side-l03', banner: 'cars/new-l03.jpg', versions: [
+      { name: 'Standard Range', stock: 'L03|Standard Range', photos: 'l03-aero', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
+      { name: 'REEV Long Range', stock: 'L03|REEV Long Range', photos: 'l03-aero', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
+      { name: 'Long Range Ultra', stock: 'L03|Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'] }
     ] },
-    { name: 'GX', type: 'SUV', photos: 'gx', side: 'side-gx', banner: 'cars/new-gx.jpg', versions: [
-      { name: 'Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'],
+    { name: 'GX', type: 'SUV', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, photos: 'gx', side: 'side-gx', banner: 'cars/new-gx.jpg', versions: [
+      { name: 'Max', stock: 'GX REEV|1585 Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'],
         extraColors: [
           { name: 'Danxiahong', price: 1500 },
           { name: 'Fjord Gray', price: 1500 },
@@ -94,7 +96,7 @@ window.XPENG_PRICES = {
           'ຈໍບ່ອນນັ່ງຫຼັງ 21.4 ນິ້ວ',
           'ລຳໂພງ HiFi 23 ໜ່ວຍ'
         ] },
-      { name: 'Ultra Flagship Edition', price: 88800, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black', 'Danxiahong', 'Fjord Gray'],
+      { name: 'Ultra Flagship Edition', stock: 'GX REEV|1585 AWD Ultra Flagship Edition', price: 88800, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black', 'Danxiahong', 'Fjord Gray'],
         extraColors: [
           { name: 'Cloud Desert Gold (Matte)', price: 2000 },
           { name: 'Kunlun Cloud Realm', price: 4000 }
@@ -118,36 +120,36 @@ window.XPENG_PRICES = {
           'ໄຟໜ້າ AI Digital Projection'
         ] }
     ] },
-    { name: 'G6', type: 'SUV', ready: true, photos: 'g6', side: 'side-g6', versions: [
-      { name: 'Standard', price: 49500, range: 435, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Midnight Black'] },
-      { name: 'Long Range', price: 53900, range: 570, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Fiery Orange'] },
-      { name: 'Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'] }
+    { name: 'G6', type: 'SUV', ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, photos: 'g6', side: 'side-g6', versions: [
+      { name: 'Standard', stock: 'G6|RWD Standard Range', price: 49500, range: 435, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Midnight Black'] },
+      { name: 'Long Range', stock: 'G6|RWD Long Range', price: 53900, range: 570, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Fiery Orange'] },
+      { name: 'Performance', stock: 'G6|AWD Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'] }
     ] },
-    { name: 'G9', type: 'SUV', ready: true, photos: 'g9', side: 'side-g9', versions: [
-      { name: 'Performance', price: 74300, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'] }
+    { name: 'G9', type: 'SUV', ready: true, stockColors: { 'Black Edition': ['Midnight Black'] }, photos: 'g9', side: 'side-g9', versions: [
+      { name: 'Performance', stock: 'G9|680 AWD Max', price: 74300, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'] }
     ] },
 
     // Sedan
-    { name: 'MONA M03', type: 'Sedan', ready: true, photos: 'm03', side: 'side-m03', versions: [
-      { name: 'Long Range Plus', price: 29800, range: 540, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black', 'Star Beige'],
+    { name: 'MONA M03', type: 'Sedan', ready: true, stockColors: { 'Star Beige': ['Star Gray'], 'Stellar Purple': ['Roland Purple'] }, photos: 'm03', side: 'side-m03', versions: [
+      { name: 'Long Range Plus', stock: 'M03|540 Long Range Plus', price: 29800, range: 540, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black', 'Star Beige'],
         extraColors: [
           { name: 'Avocado Green', price: 1000 },
           { name: 'Stellar Purple', price: 1000 },
           { name: 'Yingluo Pink', note: 'ພ້ອມລໍ້ສີບົວ', price: 2000 }
         ] }
     ] },
-    { name: 'The Next P7', type: 'Sedan', ready: true, photos: 'next-p7', side: 'side-next-p7', versions: [
-      { name: '', price: 48000, range: 702, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
+    { name: 'The Next P7', type: 'Sedan', ready: true, stockColors: { 'Star Knight Red': ['Starshine Red'] }, photos: 'next-p7', side: 'side-next-p7', versions: [
+      { name: '', stock: 'Next P7|702 Max', price: 48000, range: 702, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
     ] },
     { name: 'P7', type: 'Sedan', ready: true, photos: 'p7', side: 'side-p7', versions: [
-      { name: 'Long Range', price: 52300, oldPrice: 57500, range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'] }
+      { name: 'Long Range', stock: 'P7|RWD Long Range', price: 52300, oldPrice: 57500, range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'] }
     ] },
 
     // MPV
-    { name: 'New X9', type: 'MPV', ready: true, photos: 'x9', side: 'side-x9', versions: [
-      { name: 'Long Range Max', price: 69900, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
-      { name: 'Super Long Range', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
-      { name: 'EREV', price: 77600, range: 1602, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS }
+    { name: 'New X9', type: 'MPV', ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, photos: 'x9', side: 'side-x9', versions: [
+      { name: 'Long Range Max', stock: 'X9|665 Max', price: 69900, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
+      { name: 'Super Long Range', stock: 'X9|750 Ultra', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
+      { name: 'EREV', stock: 'X9 REEV|1602 Max', price: 77600, range: 1602, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS }
     ] }
   ]
 };
