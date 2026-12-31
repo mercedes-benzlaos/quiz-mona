@@ -167,6 +167,16 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .sum .total { margin-top:4px; align-items:baseline; color:var(--ink); font-weight:600; }
 .sum .total dd { font-size:1.6rem; }
 .options details { margin-top:10px; }
+.compare { width:100%; table-layout:fixed; border-collapse:collapse; margin-top:4px; font-size:.9rem; text-align:center; }
+.compare th, .compare td { padding:0 4px; font-weight:400; vertical-align:middle; }
+.compare thead th { padding:10px 4px; font-weight:600; font-size:.85rem; line-height:1.3; }
+.compare tbody { border-top:1px solid #e4e4de; }
+.compare tbody th { padding-top:10px; color:var(--muted); font-size:.85rem; }
+.compare td { padding-top:2px; padding-bottom:10px; font-weight:600; }
+.compare thead .here { background:#f5f8ec; box-shadow:inset 0 -2px var(--green); }
+.compare .yes { color:var(--green); font-size:1.1rem; }
+.compare .no { color:#8a8a84; font-weight:400; }
+.versus p { margin:8px 0 0; color:var(--muted); font-size:.85rem; }
 .options summary { padding:8px 0; cursor:pointer; font-weight:600; }
 .options ul { margin:0 0 6px; padding-left:20px; color:var(--muted); font-size:.95rem; }
 .ask { display:flex; align-items:center; gap:12px; min-height:56px; margin-top:16px; padding:8px 18px; border-radius:3px; background:var(--ink); color:#fff; font-weight:600; line-height:1.4; text-decoration:none; transition:background .2s, color .2s; }
@@ -265,7 +275,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   <div class="sign"><img src="xpeng-logo-white.svg" alt="XPENG Laos"><a href="#top" data-en="Back to top">ກັບຂຶ້ນເທິງ</a></div>
 </div>
 </footer>
-<script src="xpeng-prices.js?v=21"></script>
+<script src="xpeng-prices.js?v=22"></script>
 <script src="register-config.js"></script>
 <script src="register-core.js"></script>
 <script src="leads.js" data-brand="xpeng"></script>
@@ -328,6 +338,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     const badge = el('span', { className: 'tag ready' });
     badge.setAttribute('role', 'status');
     let color, wheel, shown, touched = false, seat, seatTouched = false, seatOpen = false, seatShown, moreOpen = false;
+    let compareOpen = false;
 
     function paint(version) {
       shown = version;
@@ -403,12 +414,29 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       if (focused >= 0) seats.querySelectorAll('button')[focused]?.focus({ preventScroll: true });
     }
 
+    // Which version has what: only the rows where the versions differ.
+    function compareTable(version) {
+      const at = model.versions.indexOf(version);
+      const cell = x => x === true ? mark('✓', t('ມີ', 'Yes'), 'yes') : x === false ? mark('–', t('ບໍ່ມີ', 'No'), 'no') : Array.isArray(x) ? t(...x) : x;
+      const mark = (sign, label, className) => { const s = el('span', { className }, sign); s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); return s; };
+      const here = (c, i) => { if (i === at) c.className = 'here'; return c; };
+      const table = el('table', { className: 'compare' },
+        el('thead', {}, el('tr', {}, ...model.versions.map((v, i) => here(el('th', { scope: 'col' }, v.name), i)))),
+        ...model.compare.map(([lo, en, values]) => el('tbody', {},
+          el('tr', {}, el('th', { scope: 'rowgroup', colSpan: values.length }, t(lo, en))),
+          el('tr', {}, ...values.map((x, i) => here(el('td', {}, cell(x)), i))))));
+      const fold = el('details', { className: 'versus', open: compareOpen }, el('summary', {}, t('ທຽບວ່າລຸ້ນໃດມີຫຍັງ', 'Compare versions')), table,
+        el('p', {}, t('✓ ມີ, – ບໍ່ມີ. ສະແດງສະເພາະຈຸດທີ່ຕ່າງກັນ.', '✓ yes, – no. Only the differences are shown.')));
+      fold.addEventListener('toggle', () => { compareOpen = fold.open; });
+      return fold;
+    }
+
     function paintOptions(version, extras, wheels, full, added, total) {
       const addOns = version.addOns || [];
       const picks = extras.length + wheels.length + addOns.length;
       options.hidden = !picks && !version.includes;
       if (options.hidden) return;
-      const open = options.querySelector('details')?.open;
+      const open = options.querySelector('details:not(.versus)')?.open;
       const focused = [...options.querySelectorAll('.picks button')].indexOf(document.activeElement);
       const pick = (o, on, dot, choose) => {
         const b = el('button', { type: 'button', onclick: () => { touched = true; choose(); paint(version); } }, ...dot,
@@ -440,6 +468,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       sum.setAttribute('aria-live', 'polite');
       if (picks) parts.push(sum);
       if (version.includes) parts.push(el('details', { open: !!open }, el('summary', {}, t('ເບິ່ງອຸປະກອນທີ່ລວມໃນລາຄາ', 'See what is included')), el('ul', {}, ...version.includes.map(i => el('li', {}, tr(i))))));
+      if (model.compare) parts.push(compareTable(version));
       options.replaceChildren(...parts);
       if (focused >= 0) options.querySelectorAll('.picks button')[focused]?.focus({ preventScroll: true });
     }
