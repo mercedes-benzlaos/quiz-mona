@@ -139,6 +139,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
 <script src="register-config.js"></script>
 <script src="register-core.js"></script>
 <script src="leads.js" data-brand="xpeng"></script>
+<script src="xpeng-stock.js"></script>
 <script>
   // Cars, prices and loan terms all come from xpeng-prices.js; nothing is typed in here.
   const data = window.XPENG_PRICES, loan = data.credit;
@@ -164,7 +165,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
   const ask = new URLSearchParams(location.search);
   const model0 = data.models.find(m => m.photos === ask.get('model')) || data.models[0];
   const s = {
-    model: model0, version: model0.versions[ask.get('version')] || model0.versions[0], color: ask.get('color'), wheel: +ask.get('wheel') || 0,
+    model: model0, version: model0.versions[ask.get('version')] || model0.versions[0], color: ask.get('color'), seat: ask.get('seat'), wheel: +ask.get('wheel') || 0,
     extras: new Set((ask.get('extras') || '').split('-').filter(Boolean).map(Number)),
     amount: +ask.get('amount') || null, // typed by the customer; null while one of the % buttons is in use
     down: loan.downs.includes(+ask.get('down')) ? +ask.get('down') : loan.downs[0],
@@ -186,6 +187,9 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     const wheel = wheels[s.wheel] || wheels[0];
     const picked = addOns.filter((o, i) => s.extras.has(i));
     const full = ['XPENG', model.name, version.name].filter(Boolean).join(' ');
+    // The seat colour is chosen on the price page; here it only travels along to the message.
+    const seat = (version.interiors || model.interiors || []).find(i => i.name === s.seat);
+    const status = XpengStock.known ? (XpengStock.ready(model, version, color.name, seat) ? ['ພ້ອມສົ່ງ', 'In stock'] : ['ສັ່ງຈອງ', 'To order']) : null;
     const added = [color, wheel, ...picked].filter(o => o && o.price);
     const price = added.reduce((sum, o) => sum + o.price, version.price);
     const lowest = Math.min(...loan.downs), least = Math.ceil(price * lowest / 100);
@@ -238,7 +242,8 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
       line(t(`ດອກເບ້ຍ ${rate}% ຕໍ່ເດືອນ (ຄົງທີ່)`, `Interest, ${rate}% flat per month`), cents(interest)),
       line(t('ຈ່າຍລວມທັງໝົດ', 'Total to pay'), cents(price + interest), 'all'));
 
-    const wants = [t('ສີ', 'Colour') + ': ' + color.name, ...(wheel ? [t('ລໍ້', 'Wheels') + ': ' + tr(wheel.name)] : []), ...(picked.length ? [t('ອຸປະກອນເສີມ', 'Extras') + ': ' + picked.map(o => tr(o.name)).join(', ')] : [])];
+    const wants = [t('ສີ', 'Colour') + ': ' + color.name, ...(wheel ? [t('ລໍ້', 'Wheels') + ': ' + tr(wheel.name)] : []), ...(picked.length ? [t('ອຸປະກອນເສີມ', 'Extras') + ': ' + picked.map(o => tr(o.name)).join(', ')] : []),
+      ...(seat ? [t('ສີເບາະ', 'Seat colour') + ': ' + seat.name] : []), ...(status ? [t('ສະຖານະ', 'Status') + ': ' + t(...status)] : [])];
     $('chat').href = `https://wa.me/${data.whatsapp}?text=` + encodeURIComponent([
       t(`ສະບາຍດີ, ສົນໃຈຜ່ອນ ${full}`, `Hello, I am interested in financing the ${full}`), ...wants,
       t('ລາຄາ', 'Price') + ': ' + usd(price),
@@ -248,12 +253,12 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
       t('ຄ່າງວດຕໍ່ເດືອນ', 'Monthly payment') + ': ' + cents(pay)
     ].join('\n'));
 
-    $('chat').dataset.lead = JSON.stringify({ from: 'ໜ້າຄິດໄລ່ຄ່າງວດ', model: full, options: [color.name, wheel && `ລໍ້ ${wheel.name}`, ...picked.map(o => o.name)].filter(Boolean).join(', '), price, down, share, months: s.months, pay });
+    $('chat').dataset.lead = JSON.stringify({ from: 'ໜ້າຄິດໄລ່ຄ່າງວດ', model: full, options: [color.name, wheel && `ລໍ້ ${wheel.name}`, ...picked.map(o => o.name), seat && `ເບາະ ${seat.name}`, status?.[0]].filter(Boolean).join(', '), price, down, share, months: s.months, pay });
 
     document.title = t('ຄິດໄລ່ຄ່າງວດ XPENG Laos', 'XPENG Laos monthly payment');
     document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html${t('', '?lang=en')}#${model.photos}`; });
     // Keep the choice in the address, so a refresh or a shared link shows the same result.
-    history.replaceState(null, '', '?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color: color.name, ...(wheel ? { wheel: wheels.indexOf(wheel) } : {}), ...(s.extras.size ? { extras: [...s.extras].join('-') } : {}), ...(own ? { amount: s.amount } : { down: s.down }), months: s.months }));
+    history.replaceState(null, '', '?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color: color.name, ...(seat ? { seat: seat.name } : {}), ...(wheel ? { wheel: wheels.indexOf(wheel) } : {}), ...(s.extras.size ? { extras: [...s.extras].join('-') } : {}), ...(own ? { amount: s.amount } : { down: s.down }), months: s.months }));
   }
   $('amount').oninput = e => {
     const digits = e.target.value.split('.')[0].replace(/\D/g, '');
@@ -263,6 +268,8 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
   $('amount').onblur = () => setTimeout(paint);
   $('amount').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   paint();
+  // The answer can take a few seconds; a list the visitor has open is left alone until they are done.
+  XpengStock.load(() => $('car').contains(document.activeElement) ? document.activeElement.addEventListener('blur', () => setTimeout(paint), { once: true }) : paint());
   document.addEventListener('langchange', paint);
   // The bar at the bottom of phones steps aside once the full result is on screen.
   new IntersectionObserver(([e]) => { $('peek').hidden = e.isIntersecting; }).observe($('pay'));
