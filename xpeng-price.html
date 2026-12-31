@@ -110,7 +110,6 @@ h2 small { font-size:1rem; font-weight:400; color:var(--muted); margin-left:8px;
 .colors button::before { content:""; display:block; width:30px; height:30px; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px rgba(0,0,0,.18); }
 .colors button[aria-pressed=true]::before { outline:2px solid var(--ink); outline-offset:2px; }
 .colors span { margin-left:8px; color:var(--muted); font-size:.95rem; }
-.colors .has { color:var(--ink); font-weight:600; }
 .seats { margin:0 0 14px; }
 .seats .head { display:flex; align-items:center; justify-content:space-between; }
 .seats h4 { margin:0; font-size:1rem; font-weight:600; }
@@ -131,7 +130,7 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .options { margin-top:16px; }
 .options[hidden] { display:none; }
 .options h4 { margin:0 0 6px; font-size:1rem; font-weight:600; }
-.picks { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.picks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:14px; }
 .picks button { display:flex; align-items:center; gap:10px; padding:10px 12px; min-height:62px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; font-size:.95rem; line-height:1.4; text-align:left; cursor:pointer; }
 .picks button:hover { border-color:#9a9a92; }
 .picks button[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
@@ -140,7 +139,7 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .picks.wheels button { gap:12px; padding:10px; }
 .picks.wheels img { flex:none; width:60px; height:60px; border-radius:50%; }
 @media (max-width:480px) { .picks.wheels button { gap:8px; padding:8px; } .picks.wheels img { width:46px; height:46px; } }
-@media (max-width:389px) { .bar { gap:0 10px; } .right { gap:10px; } .right .outline { padding:5px 10px; } .logo img { height:15px; } .picks.wheels { grid-template-columns:1fr; } }
+@media (max-width:389px) { .bar { gap:0 10px; } .right { gap:10px; } .right .outline { padding:5px 10px; } .logo img { height:15px; } .picks:not(.wheels) button { gap:8px; padding:10px 8px; font-size:.9rem; } .picks.wheels { grid-template-columns:1fr; } }
 .picks small { display:block; color:var(--muted); font-size:.85rem; }
 .picks b { display:block; font-weight:600; }
 .sum { margin:0; border-top:1px solid var(--line); padding-top:10px; font-variant-numeric:tabular-nums; }
@@ -321,7 +320,8 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     pay.insertAdjacentHTML('afterbegin', CALC);
     const options = el('div', { className: 'options', hidden: true });
     const chosen = new Set(); // names of add-ons the visitor has ticked
-    const badge = el('span', { className: 'tag ready' }, t('ພ້ອມສົ່ງ', 'In stock'));
+    const badge = el('span', { className: 'tag ready' });
+    badge.setAttribute('role', 'status');
     let color, wheel, shown, touched = false, seat, seatTouched = false, seatOpen = false;
 
     function paint(version) {
@@ -340,6 +340,12 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       if (!seatList.includes(seat)) { seat = seatList[0]; seatTouched = false; }
       if (seat && stockSeats && !seatTouched) seat = seatList.find(i => seatInStock(model, version, color, i)) || seatList[0];
       paintSeats(version, seatList);
+
+      // One status for the exact car on show. Without stock data, only the untouched card can claim to be ready.
+      // A seat colour counts once the visitor picks it; the sheet names some seats we cannot match.
+      const here = stock ? inStock(model, version, color) && (!seat || !stockSeats || !seatTouched || seatInStock(model, version, color, seat)) : model.ready && !touched && !seatTouched;
+      badge.hidden = !stock && !here;
+      badge.textContent = here ? t('ພ້ອມສົ່ງ', 'In stock') : t('ສັ່ງຈອງ', 'To order');
 
       const picked = addOns.filter(o => chosen.has(o.name));
       const added = [extra, wheel, ...picked].filter(o => o && o.price);
@@ -366,7 +372,6 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
         colors.append(b);
       });
       colors.append(el('span', {}, color));
-      if (stock) colors.append(el('span', { className: 'has' }, inStock(model, version, color) ? t('ພ້ອມສົ່ງ', 'In stock') : t('ສັ່ງຈອງ', 'To order')));
     }
 
     function paintSeats(version, list) {
@@ -383,7 +388,6 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       const look = el('button', { type: 'button', className: 'look', onclick: () => { seatOpen = !seatOpen; paintSeats(version, list); } }, seatOpen ? t('ປິດຮູບ', 'Hide photo') : t('ເບິ່ງຮູບ', 'See photo'));
       look.setAttribute('aria-expanded', seatOpen);
       const row = el('div', { className: 'colors' }, ...dots, el('span', {}, seat.name));
-      if (stockSeats) row.append(el('span', { className: 'has' }, seatInStock(model, version, color, seat) ? t('ພ້ອມສົ່ງ', 'In stock') : t('ສັ່ງຈອງ', 'To order')));
       // The photo is only downloaded once someone opens it.
       seats.replaceChildren(el('div', { className: 'head' }, el('h4', {}, t('ສີເບາະ', 'Seat colour')), look), row, ...(seatOpen ? [el('img', { src: `cars/${seat.image}.jpg`, alt: t(`ພາຍໃນ XPENG ${model.name}, ເບາະ ${seat.name}`, `XPENG ${model.name} interior, ${seat.name} seats`), width: 768, height: 432 })] : []));
       if (focused >= 0) seats.querySelectorAll('button')[focused]?.focus({ preventScroll: true });
@@ -433,7 +437,6 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       paint(v);
     }
     function refresh() {
-      badge.hidden = stock ? !model.versions.some(v => colorsOf(v).some(c => inStock(model, v, c))) : !model.ready;
       // Show a colour that is in stock first, unless the visitor has already chosen something.
       if (stock && !touched) color = shown.colors.find(c => inStock(model, shown, c)) || shown.colors[0];
       paint(shown);
