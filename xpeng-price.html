@@ -259,7 +259,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   <div class="sign"><img src="xpeng-logo-white.svg" alt="XPENG Laos"><a href="#top" data-en="Back to top">ກັບຂຶ້ນເທິງ</a></div>
 </div>
 </footer>
-<script src="xpeng-prices.js?v=13"></script>
+<script src="xpeng-prices.js?v=14"></script>
 <script src="register-config.js"></script>
 <script src="register-core.js"></script>
 <script src="leads.js" data-brand="xpeng"></script>
@@ -290,6 +290,8 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     'Cloud Desert Gold (Matte)': '#8f857a', 'Kunlun Cloud Realm': 'linear-gradient(155deg,#d5d8dc 49.5%,#2c3044 50.5%)'
   };
   const ASK = t('ສອບຖາມລາຄາ', 'Ask for price');
+  // Some wheels only go with some body colours.
+  const fits = (w, color) => (!w.only || w.only.includes(color)) && !w.except?.includes(color);
   const lowest = m => Math.min(...m.versions.filter(v => !v.ask).map(v => v.price));
   const usd = n => '$' + n.toLocaleString('en-US');
   const slug = s => s.toLowerCase().replace(/[()]/g, '').replace(/ /g, '-');
@@ -327,8 +329,9 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       // A version without confirmed colours borrows the model's photo and says so.
       const known = version.colors.length > 0;
       const list = known ? version.colors : firstWithPhoto.colors;
-      const extras = version.extraColors || [], wheels = version.wheelOptions || [], addOns = version.addOns || [];
+      const extras = version.extraColors || [], addOns = version.addOns || [];
       if (!list.includes(color) && !extras.some(c => c.name === color)) color = list[0];
+      const wheels = (version.wheelOptions || []).filter(w => fits(w, color));
       if (!wheels.includes(wheel)) wheel = wheels.find(w => w.name === wheel?.name) || wheels[0];
       const extra = extras.find(c => c.name === color);
 
@@ -345,8 +348,8 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       badge.textContent = here ? t('ພ້ອມສົ່ງ', 'In stock') : t('ສັ່ງຈອງ', 'To order');
 
       const picked = addOns.filter(o => chosen.has(o.name));
-      const added = [extra, wheel, ...picked].filter(o => o && o.price);
-      const total = version.ask || extra?.ask ? null : added.reduce((sum, o) => sum + o.price, version.price);
+      const added = [extra, wheel, ...picked].filter(o => o && (o.price || o.ask));
+      const total = version.ask || added.some(o => o.ask) ? null : added.reduce((sum, o) => sum + o.price, version.price);
       const price = total === null ? ASK : usd(total);
       ask.href = chat(t(`ສະບາຍດີ, ສົນໃຈ XPENG ${full}`, `Hello, I am interested in the XPENG ${full}`) + (extras.length || wheels.length || addOns.length
         ? `\n${t('ສີ', 'Colour')}: ${color}${wheel ? `\n${t('ລໍ້', 'Wheels')}: ${tr(wheel.name)}` : ''}${picked.length ? `\n${t('ອຸປະກອນເສີມ', 'Extras')}: ${picked.map(o => tr(o.name)).join(', ')}` : ''}\n${t('ລາຄາລວມ', 'Total price')}: ${price}`
@@ -354,7 +357,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       ask.dataset.lead = JSON.stringify({ from: 'ໜ້າລາຄາ', model: `XPENG ${full}`, options: [color, wheel && `ລໍ້ ${wheel.name}`, ...picked.map(o => o.name), seat && `ເບາະ ${seat.name}`, !badge.hidden && (here ? 'ພ້ອມສົ່ງ' : 'ສັ່ງຈອງ')].filter(Boolean).join(', '), price: total });
       // The calculator opens on exactly this choice. Cars to order, and cars without a price, only offer the chat.
       pay.hidden = total === null || (XS.known && !here);
-      pay.href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color, ...(seatTouched ? { seat: seat.name } : {}), ...(wheel ? { wheel: wheels.indexOf(wheel) } : {}), ...(picked.length ? { extras: picked.map(o => addOns.indexOf(o)).join('-') } : {}) });
+      pay.href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color, ...(seatTouched ? { seat: seat.name } : {}), ...(wheel ? { wheel: version.wheelOptions.indexOf(wheel) } : {}), ...(picked.length ? { extras: picked.map(o => addOns.indexOf(o)).join('-') } : {}) });
       paintOptions(version, extras, wheels, full, added, total);
 
       photo.src = `cars/${wheel ? wheel.photos : version.photos || model.photos}-${slug(color)}.jpg`;
@@ -423,7 +426,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       more.setAttribute('aria-expanded', moreOpen);
       parts.push(more, fold);
       const line = (name, price, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, price));
-      const sum = el('dl', { className: 'sum' }, line(full, usd(version.price)), ...added.map(o => line(o === wheel ? t(`ລໍ້ ${o.name}`, `${tr(o.name)} wheels`) : tr(o.name), `+${usd(o.price)}`)), line(t('ລາຄາລວມ', 'Total price'), total === null ? ASK : usd(total), 'total'));
+      const sum = el('dl', { className: 'sum' }, line(full, version.ask ? ASK : usd(version.price)), ...added.map(o => line(o === wheel ? t(`ລໍ້ ${o.name}`, `${tr(o.name)} wheels`) : tr(o.name), o.ask ? ASK : `+${usd(o.price)}`)), line(t('ລາຄາລວມ', 'Total price'), total === null ? ASK : usd(total), 'total'));
       sum.setAttribute('aria-live', 'polite');
       parts.push(sum);
       if (version.includes) parts.push(el('details', { open: !!open }, el('summary', {}, t('ເບິ່ງອຸປະກອນທີ່ລວມໃນລາຄາ', 'See what is included')), el('ul', {}, ...version.includes.map(i => el('li', {}, tr(i))))));

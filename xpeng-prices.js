@@ -17,6 +17,7 @@
 //   side      ຮູບດ້ານຂ້າງໃນ tab ເມນູ: cars/<side>.jpg (700×300). ບໍ່ໃສ່ກໍໄດ້, ຈະໃຊ້ຮູບລົດປົກກະຕິແທນ
 //   banner    ຮູບໃຫຍ່ຂ້າງເທິງໜ້າ. ໃສ່ໃຫ້ລຸ້ນໃດ ລຸ້ນນັ້ນຈະຂຶ້ນປ້າຍ "ມາໃໝ່". ລຶບອອກເມື່ອບໍ່ໃໝ່ແລ້ວ
 //   interiors ສີເບາະທີ່ນຳເຂົ້າ: ຊື່ຕາມ Sheet stock, ຮູບ cars/<image>.jpg, ສີຂອງວົງ ແລະ stock (ຊື່ອື່ນຂອງສີນີ້ໃນ Sheet, ບໍ່ໃສ່ກໍໄດ້)
+//   wheelOptions ລໍ້ທີ່ເລືອກໄດ້. only / except = ໃສ່ໄດ້ສະເພາະສີ / ທຸກສີຍົກເວັ້ນສີເຫຼົ່ານີ້. ask ໃຊ້ໄດ້ຄືກັນ
 //   colors    ຊື່ໄຟລ໌ໃນ cars/<photos>-<ສີ>.jpg. ປ່ອຍ [] ຖ້າຍັງບໍ່ຢືນຢັນສີ
 
 // option ຂອງ X9 ທຸກລຸ້ນ. ແກ້ບ່ອນນີ້ບ່ອນດຽວ
@@ -27,6 +28,9 @@ const X9_OPTIONS = {
     { name: '20 ນິ້ວ', price: 2000, photos: 'x9-20', image: 'wheel-x9-20' }
   ]
 };
+
+// ສີ The Next P7 ທີ່ມາພ້ອມຊຸດ Knight: ໃສ່ລໍ້ 20 ນິ້ວໄດ້ແຕ່ແບບ Six-Spoke
+const P7_KNIGHT = ['Star Knight Red', 'Midnight Black'];
 
 window.XPENG_PRICES = {
   updated: '30/12/2026',
@@ -146,8 +150,18 @@ window.XPENG_PRICES = {
           { name: 'Dusk Gold Gray', ask: true },
           { name: 'Dawn Pink', ask: true },
           { name: 'Star Green', ask: true }
+        ],
+        wheelOptions: [
+          { name: '20 ນິ້ວ Aero', price: 0, photos: 'next-p7-20', image: 'wheel-next-p7-20-aero', except: P7_KNIGHT },
+          { name: '20 ນິ້ວ Six-Spoke', price: 0, photos: 'next-p7-20', image: 'wheel-next-p7-20-six-spoke', only: P7_KNIGHT },
+          { name: '20 ນິ້ວ Sport', ask: true, photos: 'next-p7-20s', image: 'wheel-next-p7-20-sport', except: P7_KNIGHT },
+          { name: '21 ນິ້ວ Forged', ask: true, photos: 'next-p7', image: 'wheel-next-p7-21-forged' }
         ] },
-      { name: 'Wing Edition', stock: 'Next P7|750 AWD Wing Edition', photos: 'next-p7-wing', ask: true, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Crescent Silver (Matte)'],
+      { name: 'Wing Edition', stock: 'Next P7|750 AWD Wing Edition', ask: true, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Crescent Silver (Matte)'],
+        wheelOptions: [
+          { name: '20 ນິ້ວ Sport', price: 0, photos: 'next-p7-wing-20', image: 'wheel-next-p7-20-sport' },
+          { name: '21 ນິ້ວ Forged (Matte Gray)', ask: true, photos: 'next-p7-wing', image: 'wheel-next-p7-21-matte' }
+        ],
         interiors: [{ name: 'Special Space Grey', image: 'seat-next-p7-special-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#e07b2c 48% 56%,#5b585d 57%)' }] }
     ] },
     { name: 'P7', type: 'Sedan', ready: true, interiors: [{ name: 'Red Nappa Leather', image: 'seat-p7-red', color: '#9c2a2a' }], photos: 'p7', side: 'side-p7', versions: [
