@@ -136,18 +136,18 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .sale s { color:var(--muted); font-weight:400; }
 .options { margin-top:16px; }
 .options[hidden] { display:none; }
-.more { display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; margin:0 0 14px; padding:11px 14px; border:1px solid var(--line); border-radius:8px; background:#fff; color:inherit; font:inherit; font-weight:600; line-height:1.4; text-align:left; cursor:pointer; transition:background .2s; }
-@media (hover:hover) { .more[aria-expanded=false]:hover { background:#e2efc2; } .more[aria-expanded=true]:hover { border-color:#9a9a92; } }
-.more[aria-expanded=false] { border-color:var(--green); background:#eef6d9; color:var(--green); }
+.more { display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; margin:0 0 14px; padding:11px 12px 11px 14px; border:1px solid var(--line); border-radius:10px; background:#fff; color:inherit; font:inherit; font-weight:600; line-height:1.4; text-align:left; cursor:pointer; transition:background .2s; }
+@media (hover:hover) { .more[aria-expanded=false]:hover { background:#eaf2d6; } .more[aria-expanded=true]:hover { border-color:#9a9a92; } }
+.more[aria-expanded=false] { border-color:#dde6c8; background:#f5f8ec; }
 .more .peek { display:flex; align-items:center; flex:none; margin-left:auto; }
 .more[aria-expanded=true] .peek { display:none; }
-.more .peek i, .more .peek img { box-sizing:border-box; width:24px; height:24px; margin-left:-9px; border:1.5px solid #fff; border-radius:50%; background:var(--c, #fff); }
+.more .peek i, .more .peek img { box-sizing:border-box; width:22px; height:22px; margin-left:-5px; border:1.5px solid #fff; border-radius:50%; background:var(--c, #fff); box-shadow:0 1px 3px rgba(0,0,0,.22); }
 .more .peek > :first-child { margin-left:0; }
-.more .peek i + img { margin-left:6px; }
+.more .peek i + img { margin-left:7px; }
 @media (max-width:359px) { .more .peek i ~ img { display:none; } }
 .more small { display:block; color:var(--muted); font-size:.85rem; font-weight:400; }
-.more::after { content:''; flex:none; width:9px; height:9px; margin:-5px 4px 0 5px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
-.more[aria-expanded=true]::after { margin-top:5px; transform:rotate(225deg); }
+.more::after { content:''; flex:none; width:30px; height:30px; margin-left:4px; border-radius:50%; background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13l5 5 5-5'/%3E%3C/svg%3E"); transition:transform .25s; }
+.more[aria-expanded=true]::after { background-color:var(--ink); transform:rotate(180deg); }
 .options h4 { margin:0 0 6px; font-size:1rem; font-weight:600; }
 .picks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:14px; }
 .picks button { display:flex; align-items:center; gap:10px; padding:10px 12px; min-height:62px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; font-size:.95rem; line-height:1.4; text-align:left; cursor:pointer; }
@@ -233,7 +233,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 }
 :focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
 @media (max-width:374px) { .say { left:14px; right:14px; gap:8px; } .act { gap:6px; } .go svg { display:none; } }
-@media (prefers-reduced-motion:reduce) { .ask, .ask svg { transition:none; } .ask:hover svg:last-child { transform:none; } html { scroll-behavior:auto; } }
+@media (prefers-reduced-motion:reduce) { .ask, .ask svg { transition:none; } .more::after { transition:none; } .ask:hover svg:last-child { transform:none; } html { scroll-behavior:auto; } }
 </style>
 </head>
 <body id="top">
@@ -431,7 +431,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
         el('span', {}, t('ອອບຊັນພິເສດ', 'More options'), el('small', {}, [extras.length && t('ສີພິເສດ', 'Special colours'), wheels.length && t('ລໍ້', 'Wheels'), addOns.length && t('ອຸປະກອນເສີມ', 'Extras')].filter(Boolean).join(', '))),
         // A glimpse of what is inside: a few colours, and the wheels that fit the chosen one.
         el('span', { className: 'peek' }, ...extras.slice(-3).map(c => { const i = el('i'); i.style.setProperty('--c', swatch[c.name] || '#999'); return i; }),
-          ...wheels.map(w => el('img', { loading: 'lazy', src: `cars/${w.image}.jpg`, alt: '', width: 24, height: 24 }))));
+          ...wheels.map(w => el('img', { loading: 'lazy', src: `cars/${w.image}.jpg`, alt: '', width: 22, height: 22 }))));
       more.setAttribute('aria-expanded', moreOpen);
       parts.push(more, fold);
       const line = (name, price, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, price));
