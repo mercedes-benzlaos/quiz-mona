@@ -32,6 +32,19 @@ const X9_OPTIONS = {
 // ສີ The Next P7 ທີ່ມາພ້ອມຊຸດ Knight: ໃສ່ລໍ້ 20 ນິ້ວໄດ້ແຕ່ແບບ Six-Spoke
 const P7_KNIGHT = ['Star Knight Red', 'Midnight Black'];
 
+// ອຸປະກອນທີ່ L03 ມີຄືກັນທຸກລຸ້ນ
+const L03_INCLUDES = [
+  'ຈໍກາງ 15.6 ນິ້ວ ແລະ ຈໍຄົນຂັບ 8.88 ນິ້ວ',
+  'ຈໍສະທ້ອນແກ້ວໜ້າ (HUD) 26.8 ນິ້ວ',
+  'Apple CarPlay ແລະ Android Auto',
+  'ຫຼັງຄາແກ້ວພາໂນຣາມາ',
+  'ເບາະໜ້າປັບໄຟຟ້າ ພ້ອມລົມເຢັນ',
+  'ປະຕູທ້າຍໄຟຟ້າ',
+  'ກ້ອງ 360 ອົງສາ',
+  'ຊ່ວຍຈອດ ແລະ ຮັກສາເລນ (XPILOT)',
+  'ຖົງລົມ 7 ໜ່ວຍ'
+];
+
 window.XPENG_PRICES = {
   updated: '30/12/2026',
   whatsapp: '8562059977422',
@@ -62,6 +75,24 @@ window.XPENG_PRICES = {
     'ໄລຍະທາງໄຟຟ້າລ້ວນ 430 km (CLTC)': '430 km electric-only range (CLTC)',
     'ສາກໄວ 10-80% ໃນ 11.7 ນາທີ': 'Fast charging, 10-80% in 11.7 minutes',
     'ສີພາຍໃນ: Lin Wuzi, Dawn White, Platinum Brown': 'Interior colours: Lin Wuzi, Dawn White, Platinum Brown',
+    'ແບັດເຕີຣີ 58.2 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ': '58.2 kWh battery, fast charging 10-80% in 20 minutes',
+    'ແບັດເຕີຣີ 71.1 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ': '71.1 kWh battery, fast charging 10-80% in 20 minutes',
+    'ໄລຍະທາງໄຟຟ້າລ້ວນ 215 km (WLTP)': '215 km electric-only range (WLTP)',
+    'ເຄື່ອງປັ່ນໄຟ 1.5 L, ແບັດເຕີຣີ 37.2 kWh': '1.5 L generator, 37.2 kWh battery',
+    'ລໍ້ 18 ນິ້ວ': '18-inch wheels',
+    'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ': '20-inch wheels, yellow brake calipers',
+    'ລຳໂພງ 11 ໜ່ວຍ': '11 speakers',
+    'ລຳໂພງ XOPERA 20 ໜ່ວຍ': '20 XOPERA speakers',
+    'ເບາະໜ້າມີລະບົບນວດ': 'Front seat massage',
+    'ຈໍກາງ 15.6 ນິ້ວ ແລະ ຈໍຄົນຂັບ 8.88 ນິ້ວ': '15.6-inch centre screen and 8.88-inch driver display',
+    'ຈໍສະທ້ອນແກ້ວໜ້າ (HUD) 26.8 ນິ້ວ': '26.8-inch head-up display',
+    'Apple CarPlay ແລະ Android Auto': 'Apple CarPlay and Android Auto',
+    'ຫຼັງຄາແກ້ວພາໂນຣາມາ': 'Panoramic glass roof',
+    'ເບາະໜ້າປັບໄຟຟ້າ ພ້ອມລົມເຢັນ': 'Powered, ventilated front seats',
+    'ປະຕູທ້າຍໄຟຟ້າ': 'Powered tailgate',
+    'ກ້ອງ 360 ອົງສາ': '360-degree camera',
+    'ຊ່ວຍຈອດ ແລະ ຮັກສາເລນ (XPILOT)': 'Parking and lane assistance (XPILOT)',
+    'ຖົງລົມ 7 ໜ່ວຍ': '7 airbags',
     'ຊິບ Turing AI 1 ໂຕ': '1 Turing AI chip',
     'ຊິບ Turing AI 3 ໂຕ': '3 Turing AI chips',
     'ຈໍບ່ອນນັ່ງຫຼັງ 21.4 ນິ້ວ': '21.4-inch rear screen',
@@ -74,9 +105,12 @@ window.XPENG_PRICES = {
   models: [
     // SUV
     { name: 'L03', type: 'SUV', ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, interiors: [{ name: 'Gris Graphite', image: 'seat-l03-gris-graphite', color: '#55525a', stock: ['Dark Gray'] }], photos: 'l03', side: 'side-l03', banner: 'cars/new-l03.jpg', versions: [
-      { name: 'Standard Range', stock: 'L03|Standard Range', photos: 'l03-aero', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
-      { name: 'REEV Long Range', stock: 'L03|REEV Long Range', photos: 'l03-aero', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
-      { name: 'Long Range Ultra', stock: 'L03|Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'] }
+      { name: 'Standard Range', stock: 'L03|Standard Range', photos: 'l03-aero', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'],
+        includes: ['ແບັດເຕີຣີ 58.2 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ລໍ້ 18 ນິ້ວ', 'ລຳໂພງ 11 ໜ່ວຍ', ...L03_INCLUDES] },
+      { name: 'REEV Long Range', stock: 'L03|REEV Long Range', photos: 'l03-aero', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'],
+        includes: ['ໄລຍະທາງໄຟຟ້າລ້ວນ 215 km (WLTP)', 'ເຄື່ອງປັ່ນໄຟ 1.5 L, ແບັດເຕີຣີ 37.2 kWh', 'ລໍ້ 18 ນິ້ວ', 'ລຳໂພງ 11 ໜ່ວຍ', ...L03_INCLUDES] },
+      { name: 'Long Range Ultra', stock: 'L03|Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'],
+        includes: ['ແບັດເຕີຣີ 71.1 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ', 'ລຳໂພງ XOPERA 20 ໜ່ວຍ', 'ເບາະໜ້າມີລະບົບນວດ', 'ຊິບ Turing AI 3 ໂຕ', ...L03_INCLUDES] }
     ] },
     { name: 'GX', type: 'SUV', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, interiors: [{ name: 'Lin Wuzi', image: 'seat-gx-lin-wuzi', color: '#5e424d' }, { name: 'Dawn White', image: 'seat-gx-dawn-white', color: '#d3d2cf' }, { name: 'Platinum Brown', image: 'seat-gx-platinum-brown', color: '#ad8559' }], photos: 'gx', side: 'side-gx', banner: 'cars/new-gx.jpg', versions: [
       { name: 'Max', stock: 'GX REEV|1585 Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'],
