@@ -43,7 +43,7 @@ nav button:hover span, nav button[aria-expanded=true] span, nav button[data-here
 #panel img.angled { padding:0 9%; }
 #panel b { font-weight:600; font-size:1.1rem; }
 #panel small { display:block; color:var(--muted); font-size:.95rem; }
-#panel sup { margin-left:6px; color:var(--green); font-size:.75rem; font-weight:600; line-height:0; }
+#panel sup, .title sup { margin-left:6px; color:var(--green); font-size:.75rem; font-weight:600; line-height:0; }
 .right { justify-self:end; display:flex; align-items:center; gap:14px; }
 #lang { display:flex; align-items:center; gap:8px; min-height:36px; color:var(--ink); font-size:.95rem; font-weight:600; text-decoration:none; white-space:nowrap; }
 #lang svg { width:27px; height:18px; border-radius:3px; box-shadow:0 0 0 1px rgba(0,0,0,.12); }
@@ -139,7 +139,7 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .picks.wheels button { gap:12px; padding:10px; }
 .picks.wheels img { flex:none; width:60px; height:60px; border-radius:50%; }
 @media (max-width:480px) { .picks.wheels button { gap:8px; padding:8px; } .picks.wheels img { width:46px; height:46px; } }
-@media (max-width:389px) { .bar { gap:0 10px; } .right { gap:10px; } .right .outline { padding:5px 10px; } .logo img { height:15px; } .picks:not(.wheels) button { gap:8px; padding:10px 8px; font-size:.9rem; } .picks.wheels { grid-template-columns:1fr; } }
+@media (max-width:389px) { .bar { gap:0 10px; } .right { gap:10px; } .right .outline { padding:5px 10px; } .logo img { height:15px; } .picks:not(.wheels) button { gap:7px; padding:10px 7px; font-size:.9rem; } .picks:not(.wheels) i { width:22px; height:22px; } .picks.wheels { grid-template-columns:1fr; } }
 .picks small { display:block; color:var(--muted); font-size:.85rem; }
 .picks b { display:block; font-weight:600; }
 .sum { margin:0; border-top:1px solid var(--line); padding-top:10px; font-variant-numeric:tabular-nums; }
@@ -444,7 +444,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     choose(firstWithPhoto);
     refresh();
     cards.push(refresh);
-    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, t('ມາໃໝ່', 'New'))] : []), badge), photo, colors, seats, ...rows, options, el('div', { className: 'pair' }, pay, ask));
+    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name, ...(model.banner ? [el('sup', {}, 'NEW')] : [])), badge), photo, colors, seats, ...rows, options, el('div', { className: 'pair' }, pay, ask));
   }
 
   document.getElementById('lead').textContent = t('ລາຄາເປັນ USD', 'Prices in USD');
