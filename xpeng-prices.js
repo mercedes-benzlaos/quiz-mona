@@ -127,7 +127,7 @@ window.XPENG_PRICES = {
       { name: 'Long Range', stock: 'G6|RWD Long Range', price: 53900, range: 570, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Fiery Orange'] },
       { name: 'Performance', stock: 'G6|AWD Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'] }
     ] },
-    { name: 'G9', type: 'SUV', ready: true, stockColors: { 'Black Edition': ['Midnight Black'] }, interiors: [{ name: 'Black Nappa Leather', image: 'seat-g9-black-nappa', color: '#2b2b2e' }, { name: 'Saddle Nappa Leather', image: 'seat-g9-saddle-nappa', color: '#bf7540' }], photos: 'g9', side: 'side-g9', versions: [
+    { name: 'G9', type: 'SUV', ready: true, stockColors: { 'Black Edition': ['Midnight Black'] }, interiors: [{ name: 'Black Nappa Leather', image: 'seat-g9-black-nappa', color: '#2b2b2e' }], photos: 'g9', side: 'side-g9', versions: [
       { name: 'Performance', stock: 'G9|680 AWD Max', price: 74300, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'] }
     ] },
 
