@@ -253,7 +253,6 @@ window.XPENG_PRICES = {
     'ລຳໂພງ XOPERA 23 ໜ່ວຍ': '23 XOPERA speakers',
     'ແບັດເຕີຣີ 86.2 kWh, ສາກໄວ 10-80% ໃນ 29 ນາທີ': '86.2 kWh battery, fast charging 10-80% in 29 minutes',
     'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.7 ວິນາທີ': '0-100 km/h in 6.7 seconds',
-    'ກ້າມເບຣກ Brembo': 'Brembo brake calipers',
     'ເບາະໜັງ Nappa ສີແດງ': 'Red Nappa leather seats',
     'ເບາະໜ້າປັບໄຟຟ້າ ພ້ອມຈື່ຕຳແໜ່ງນັ່ງ': 'Powered front seats with position memory',
     'ເບາະໜ້າ ແລະ ຫຼັງມີລະບົບອຸ່ນ': 'Heated front and rear seats',
@@ -497,7 +496,6 @@ window.XPENG_PRICES = {
         includes: [
           'ແບັດເຕີຣີ 86.2 kWh, ສາກໄວ 10-80% ໃນ 29 ນາທີ',
           'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.7 ວິນາທີ',
-          'ກ້າມເບຣກ Brembo',
           'ລໍ້ 18 ນິ້ວ',
           'ເບາະໜັງ Nappa ສີແດງ',
           'ເບາະໜ້າປັບໄຟຟ້າ ພ້ອມຈື່ຕຳແໜ່ງນັ່ງ',
