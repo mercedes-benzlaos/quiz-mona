@@ -135,7 +135,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
   </div>
 </main>
 <a id="peek" href="#result"><span><span data-l="lo">ຄ່າງວດຕໍ່ເດືອນ</span><span data-l="en" lang="en">Monthly payment</span></span><b></b></a>
-<script src="xpeng-prices.js?v=13"></script>
+<script src="xpeng-prices.js?v=14"></script>
 <script src="register-config.js"></script>
 <script src="register-core.js"></script>
 <script src="leads.js" data-brand="xpeng"></script>
@@ -145,6 +145,8 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
   const data = window.XPENG_PRICES, loan = data.credit;
   // No payments can be worked out for versions and colours whose price is still "ask us".
   data.models.forEach(m => { m.versions = m.versions.filter(v => !v.ask); m.versions.forEach(v => { v.extraColors = v.extraColors?.filter(c => !c.ask); }); });
+  // Some wheels only go with some body colours.
+  const fits = (w, color) => (!w.only || w.only.includes(color)) && !w.except?.includes(color);
   const $ = id => document.getElementById(id);
   const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
   const tr = s => t(s, data.english[s] || s.replace(/([\d.]+) ນິ້ວ/g, '$1-inch'));
@@ -181,10 +183,11 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
 
   function paint() {
     const { model, version } = s;
-    const special = version.extraColors || [], wheels = version.wheelOptions || [], addOns = version.addOns || [];
+    const special = version.extraColors || [], every = version.wheelOptions || [], addOns = version.addOns || [];
     const colors = [...version.colors.map(name => ({ name, price: 0 })), ...special];
     const color = colors.find(c => c.name === s.color) || colors[0];
-    const wheel = wheels[s.wheel] || wheels[0];
+    const wheels = every.filter(w => !w.ask && fits(w, color.name));
+    const wheel = wheels.includes(every[s.wheel]) ? every[s.wheel] : wheels[0];
     const picked = addOns.filter((o, i) => s.extras.has(i));
     const full = ['XPENG', model.name, version.name].filter(Boolean).join(' ');
     // The seat colour is chosen on the price page; here it only travels along to the message.
@@ -207,8 +210,8 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
       ...(model.versions.length > 1 ? [pick('version', t('ລຸ້ນຍ່ອຍ', 'Version'), model.versions.map((v, i) => [String(i), v.name]), String(model.versions.indexOf(version)), v => {
         s.version = model.versions[v]; s.extras.clear();
       })] : []),
-      ...(colors.length > 1 ? [pick('color', t('ສີ', 'Colour'), colors.map(c => [c.name, c.name + plus(c)]), color.name, v => { s.color = v; }, !wheels.length)] : []),
-      ...(wheels.length ? [pick('wheel', t('ລໍ້', 'Wheels'), wheels.map((w, i) => [String(i), tr(w.name) + plus(w)]), String(wheels.indexOf(wheel)), v => { s.wheel = +v; })] : []),
+      ...(colors.length > 1 ? [pick('color', t('ສີ', 'Colour'), colors.map(c => [c.name, c.name + plus(c)]), color.name, v => { s.color = v; }, wheels.length < 2)] : []),
+      ...(wheels.length > 1 ? [pick('wheel', t('ລໍ້', 'Wheels'), wheels.map(w => [String(every.indexOf(w)), tr(w.name) + plus(w)]), String(every.indexOf(wheel)), v => { s.wheel = +v; })] : []),
       ...addOns.map((o, i) => {
         const box = el('input', { type: 'checkbox', id: `extra${i}`, checked: s.extras.has(i) });
         box.onchange = () => { if (!s.extras.delete(i)) s.extras.add(i); paint(); $(box.id).focus({ preventScroll: true }); };
@@ -258,7 +261,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     document.title = t('ຄິດໄລ່ຄ່າງວດ XPENG Laos', 'XPENG Laos monthly payment');
     document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html${t('', '?lang=en')}#${model.photos}`; });
     // Keep the choice in the address, so a refresh or a shared link shows the same result.
-    history.replaceState(null, '', '?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color: color.name, ...(seat ? { seat: seat.name } : {}), ...(wheel ? { wheel: wheels.indexOf(wheel) } : {}), ...(s.extras.size ? { extras: [...s.extras].join('-') } : {}), ...(own ? { amount: s.amount } : { down: s.down }), months: s.months }));
+    history.replaceState(null, '', '?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color: color.name, ...(seat ? { seat: seat.name } : {}), ...(wheel ? { wheel: every.indexOf(wheel) } : {}), ...(s.extras.size ? { extras: [...s.extras].join('-') } : {}), ...(own ? { amount: s.amount } : { down: s.down }), months: s.months }));
   }
   $('amount').oninput = e => {
     const digits = e.target.value.split('.')[0].replace(/\D/g, '');
