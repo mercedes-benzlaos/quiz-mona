@@ -15,6 +15,7 @@
 //   stockColors   ສີທີ່ Sheet stock ໃຊ້ຊື່ອື່ນ: { 'ຊື່ໃນເວັບ': ['ຊື່ໃນ Sheet'] }
 //   side      ຮູບດ້ານຂ້າງໃນ tab ເມນູ: cars/<side>.jpg (700×300). ບໍ່ໃສ່ກໍໄດ້, ຈະໃຊ້ຮູບລົດປົກກະຕິແທນ
 //   banner    ຮູບໃຫຍ່ຂ້າງເທິງໜ້າ. ໃສ່ໃຫ້ລຸ້ນໃດ ລຸ້ນນັ້ນຈະຂຶ້ນປ້າຍ "ມາໃໝ່". ລຶບອອກເມື່ອບໍ່ໃໝ່ແລ້ວ
+//   interiors ສີເບາະທີ່ນຳເຂົ້າ: ຊື່ຕາມ Sheet stock, ຮູບ cars/<image>.jpg, ສີຂອງວົງ ແລະ stock (ຊື່ອື່ນຂອງສີນີ້ໃນ Sheet, ບໍ່ໃສ່ກໍໄດ້)
 //   colors    ຊື່ໄຟລ໌ໃນ cars/<photos>-<ສີ>.jpg. ປ່ອຍ [] ຖ້າຍັງບໍ່ຢືນຢັນສີ
 
 // option ຂອງ X9 ທຸກລຸ້ນ. ແກ້ບ່ອນນີ້ບ່ອນດຽວ
@@ -67,12 +68,12 @@ window.XPENG_PRICES = {
   // ລຽງຈາກໃໝ່ໄປເກົ່າໃນແຕ່ລະໝວດ. ໜ້າເວັບ ແລະ tab ສະແດງຕາມລຳດັບນີ້. ລຸ້ນໃໝ່ໃຫ້ໃສ່ໄວ້ເທິງສຸດຂອງໝວດ
   models: [
     // SUV
-    { name: 'L03', type: 'SUV', ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, photos: 'l03', side: 'side-l03', banner: 'cars/new-l03.jpg', versions: [
+    { name: 'L03', type: 'SUV', ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, interiors: [{ name: 'Gris Graphite', image: 'seat-l03-gris-graphite', color: '#55525a', stock: ['Dark Gray'] }], photos: 'l03', side: 'side-l03', banner: 'cars/new-l03.jpg', versions: [
       { name: 'Standard Range', stock: 'L03|Standard Range', photos: 'l03-aero', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
       { name: 'REEV Long Range', stock: 'L03|REEV Long Range', photos: 'l03-aero', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'] },
       { name: 'Long Range Ultra', stock: 'L03|Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'] }
     ] },
-    { name: 'GX', type: 'SUV', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, photos: 'gx', side: 'side-gx', banner: 'cars/new-gx.jpg', versions: [
+    { name: 'GX', type: 'SUV', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, interiors: [{ name: 'Lin Wuzi', image: 'seat-gx-lin-wuzi', color: '#5e424d' }, { name: 'Dawn White', image: 'seat-gx-dawn-white', color: '#d3d2cf' }, { name: 'Platinum Brown', image: 'seat-gx-platinum-brown', color: '#ad8559' }], photos: 'gx', side: 'side-gx', banner: 'cars/new-gx.jpg', versions: [
       { name: 'Max', stock: 'GX REEV|1585 Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'],
         extraColors: [
           { name: 'Danxiahong', price: 1500 },
@@ -130,7 +131,7 @@ window.XPENG_PRICES = {
     ] },
 
     // Sedan
-    { name: 'MONA M03', type: 'Sedan', ready: true, stockColors: { 'Star Beige': ['Star Gray'], 'Stellar Purple': ['Roland Purple'] }, photos: 'm03', side: 'side-m03', versions: [
+    { name: 'MONA M03', type: 'Sedan', ready: true, stockColors: { 'Star Beige': ['Star Gray'], 'Stellar Purple': ['Roland Purple'] }, interiors: [{ name: 'Night Gray', image: 'seat-m03-night-gray', color: '#4a494d' }, { name: 'Morning Gray', image: 'seat-m03-morning-gray', color: '#b8b2ab' }, { name: 'Dawn Purple', image: 'seat-m03-dawn-purple', color: '#b59b98' }, { name: 'Light Gray', image: 'seat-m03-light-gray', color: '#dcdde2' }], photos: 'm03', side: 'side-m03', versions: [
       { name: 'Long Range Plus', stock: 'M03|540 Long Range Plus', price: 29800, range: 540, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black', 'Star Beige'],
         extraColors: [
           { name: 'Avocado Green', price: 1000 },
@@ -138,7 +139,7 @@ window.XPENG_PRICES = {
           { name: 'Yingluo Pink', note: 'ພ້ອມລໍ້ສີບົວ', price: 2000 }
         ] }
     ] },
-    { name: 'The Next P7', type: 'Sedan', ready: true, stockColors: { 'Star Knight Red': ['Starshine Red'] }, photos: 'next-p7', side: 'side-next-p7', versions: [
+    { name: 'The Next P7', type: 'Sedan', ready: true, stockColors: { 'Star Knight Red': ['Starshine Red'] }, interiors: [{ name: 'Lava Grey', image: 'seat-next-p7-lava-grey', color: 'linear-gradient(150deg,#5b585d 47%,#c22b33 48% 56%,#5b585d 57%)' }, { name: 'Gravity Red', image: 'seat-next-p7-gravity-red', color: '#a02430' }, { name: 'Space Grey', image: 'seat-next-p7-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#b9d52c 48% 56%,#5b585d 57%)' }], photos: 'next-p7', side: 'side-next-p7', versions: [
       { name: '', stock: 'Next P7|702 Max', price: 48000, range: 702, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red'] }
     ] },
     { name: 'P7', type: 'Sedan', ready: true, photos: 'p7', side: 'side-p7', versions: [
@@ -146,7 +147,7 @@ window.XPENG_PRICES = {
     ] },
 
     // MPV
-    { name: 'New X9', type: 'MPV', ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, photos: 'x9', side: 'side-x9', versions: [
+    { name: 'New X9', type: 'MPV', ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, interiors: [{ name: 'Moon Shadow Coffee', image: 'seat-x9-moon-shadow-coffee', color: '#85705f' }, { name: 'Cloud Rose Brown', image: 'seat-x9-cloud-rose-brown', color: 'linear-gradient(150deg,#dcd8d2 49.5%,#5b3a3a 50.5%)' }], photos: 'x9', side: 'side-x9', versions: [
       { name: 'Long Range Max', stock: 'X9|665 Max', price: 69900, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
       { name: 'Super Long Range', stock: 'X9|750 Ultra', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
       { name: 'EREV', stock: 'X9 REEV|1602 Max', price: 77600, range: 1602, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS }

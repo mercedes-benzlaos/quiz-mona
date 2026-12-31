@@ -110,6 +110,12 @@ h2 small { font-size:1rem; font-weight:400; color:var(--muted); margin-left:8px;
 .colors button[aria-pressed=true]::before { outline:2px solid var(--ink); outline-offset:2px; }
 .colors span { margin-left:8px; color:var(--muted); font-size:.95rem; }
 .colors .has { color:var(--ink); font-weight:600; }
+.seats { margin:0 0 14px; }
+.seats .head { display:flex; align-items:center; justify-content:space-between; }
+.seats h4 { margin:0; font-size:1rem; font-weight:600; }
+.seats .colors { margin-bottom:0; }
+.look { min-height:44px; padding:0 4px; border:0; background:none; cursor:pointer; color:inherit; font:inherit; font-size:.95rem; text-decoration:underline; text-underline-offset:4px; }
+.seats img { display:block; width:100%; height:auto; margin-top:6px; border-radius:3px; }
 .version { display:grid; grid-template-columns:1fr auto; gap:0 12px; width:100%; margin:0; padding:12px 14px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; text-align:left; }
 .version + .version { margin-top:8px; }
 button.version { cursor:pointer; }
@@ -240,7 +246,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   <div class="sign"><img src="xpeng-logo-white.svg" alt="XPENG Laos"><a href="#top" data-en="Back to top">ກັບຂຶ້ນເທິງ</a></div>
 </div>
 </footer>
-<script src="xpeng-prices.js?v=7"></script>
+<script src="xpeng-prices.js?v=8"></script>
 <script src="register-config.js"></script>
 <script src="register-core.js"></script>
 <script src="leads.js" data-brand="xpeng"></script>
@@ -275,22 +281,24 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 
   // Colours in stock come from the team's stock sheet as 'Model|Version|Exterior'. Until the answer
   // arrives, or if it never does, the page falls back on "ready" in the price file.
-  const STOCK_KEY = 'xpeng-stock', cards = [];
-  let stock = null;
+  const STOCK_KEY = 'xpeng-stock-2', cards = [];
+  let stock = null, stockSeats = null;
   const inStock = (model, version, color) => [color, ...(model.stockColors?.[color] || [])].some(c => stock.has(`${version.stock}|${c}`));
+  // The same question for one seat colour together with one body colour.
+  const seatInStock = (model, version, color, seat) => [color, ...(model.stockColors?.[color] || [])].some(c => [seat.name, ...(seat.stock || [])].some(s => stockSeats.has(`${version.stock}|${c}|${s}`)));
   const colorsOf = v => [...v.colors, ...(v.extraColors || []).map(c => c.name)];
-  function useStock(list) { stock = new Set(list); cards.forEach(refresh => refresh()); }
+  function useStock(list, seats) { stock = new Set(list); stockSeats = seats ? new Set(seats) : null; cards.forEach(refresh => refresh()); }
   async function loadStock() {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(STOCK_KEY)); } catch (e) {}
     const age = saved ? Date.now() - saved.at : Infinity;
-    if (age < 3600e3) useStock(saved.ready);
+    if (age < 3600e3) useStock(saved.ready, saved.seats);
     if (age < 180e3) return;
     try {
       const out = await (await fetch(window.REGISTER_ENDPOINT + '?stock=xpeng')).json();
       if (!out.ok || !Array.isArray(out.ready)) return;
-      useStock(out.ready);
-      localStorage.setItem(STOCK_KEY, JSON.stringify({ at: Date.now(), ready: out.ready }));
+      useStock(out.ready, out.seats);
+      localStorage.setItem(STOCK_KEY, JSON.stringify({ at: Date.now(), ready: out.ready, seats: out.seats }));
     } catch (e) { console.error(e); }
   }
 
@@ -301,6 +309,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     const firstWithPhoto = model.versions.find(v => v.colors.length) || model.versions[0];
     const photo = el('img', { className: 'photo', loading: 'lazy', width: 1100, height: 480 });
     const colors = el('div', { className: 'colors' });
+    const seats = el('div', { className: 'seats', hidden: !model.interiors });
     const ask = el('a', { className: 'ask', target: '_blank', rel: 'noopener' }, el('span', {}, t('ສອບຖາມ', 'Ask us')));
     ask.setAttribute('aria-label', t(`ສອບຖາມ ${model.name} ທາງ WhatsApp`, `Ask us about the ${model.name} on WhatsApp`));
     ask.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>');
@@ -309,7 +318,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     const options = el('div', { className: 'options', hidden: true });
     const chosen = new Set(); // names of add-ons the visitor has ticked
     const badge = el('span', { className: 'tag ready' }, t('ພ້ອມສົ່ງ', 'In stock'));
-    let color, wheel, shown, touched = false;
+    let color, wheel, shown, touched = false, seat = model.interiors?.[0], seatTouched = false, seatOpen = false;
 
     function paint(version) {
       shown = version;
@@ -322,13 +331,17 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       if (!wheels.includes(wheel)) wheel = wheels.find(w => w.name === wheel?.name) || wheels[0];
       const extra = extras.find(c => c.name === color);
 
+      // Until the visitor picks a seat colour, show the one that is in stock with this body colour.
+      if (seat && stockSeats && !seatTouched) seat = model.interiors.find(i => seatInStock(model, version, color, i)) || model.interiors[0];
+      paintSeats(version);
+
       const picked = addOns.filter(o => chosen.has(o.name));
       const added = [extra, wheel, ...picked].filter(o => o && o.price);
       const total = added.reduce((sum, o) => sum + o.price, version.price);
       ask.href = chat(t(`ສະບາຍດີ, ສົນໃຈ XPENG ${full}`, `Hello, I am interested in the XPENG ${full}`) + (extras.length || wheels.length || addOns.length
         ? `\n${t('ສີ', 'Colour')}: ${color}${wheel ? `\n${t('ລໍ້', 'Wheels')}: ${tr(wheel.name)}` : ''}${picked.length ? `\n${t('ອຸປະກອນເສີມ', 'Extras')}: ${picked.map(o => tr(o.name)).join(', ')}` : ''}\n${t('ລາຄາລວມ', 'Total price')}: ${usd(total)}`
-        : t(` ລາຄາ ${usd(version.price)}`, `, price ${usd(version.price)}`)));
-      ask.dataset.lead = JSON.stringify({ from: 'ໜ້າລາຄາ', model: `XPENG ${full}`, options: [color, wheel && `ລໍ້ ${wheel.name}`, ...picked.map(o => o.name)].filter(Boolean).join(', '), price: total });
+        : t(` ລາຄາ ${usd(version.price)}`, `, price ${usd(version.price)}`)) + (seat ? `\n${t('ສີເບາະ', 'Seat colour')}: ${seat.name}` : ''));
+      ask.dataset.lead = JSON.stringify({ from: 'ໜ້າລາຄາ', model: `XPENG ${full}`, options: [color, wheel && `ລໍ້ ${wheel.name}`, ...picked.map(o => o.name), seat && `ເບາະ ${seat.name}`].filter(Boolean).join(', '), price: total });
       // The calculator opens on exactly this choice.
       pay.href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color, ...(wheel ? { wheel: wheels.indexOf(wheel) } : {}), ...(picked.length ? { extras: picked.map(o => addOns.indexOf(o)).join('-') } : {}) });
       paintOptions(version, extras, wheels, full, added, total);
@@ -346,6 +359,25 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       });
       colors.append(el('span', {}, color));
       if (stock) colors.append(el('span', { className: 'has' }, inStock(model, version, color) ? t('ພ້ອມສົ່ງ', 'In stock') : t('ສັ່ງຈອງ', 'To order')));
+    }
+
+    function paintSeats(version) {
+      if (!seat) return;
+      const focused = [...seats.querySelectorAll('button')].indexOf(document.activeElement);
+      const dots = model.interiors.map(i => {
+        const b = el('button', { type: 'button', title: i.name, onclick: () => { seat = i; seatTouched = seatOpen = true; paint(version); } });
+        b.setAttribute('aria-label', t(`ສີເບາະ ${i.name}`, `Seat colour ${i.name}`));
+        b.setAttribute('aria-pressed', i === seat);
+        b.style.setProperty('--c', i.color);
+        return b;
+      });
+      const look = el('button', { type: 'button', className: 'look', onclick: () => { seatOpen = !seatOpen; paintSeats(version); } }, seatOpen ? t('ປິດຮູບ', 'Hide photo') : t('ເບິ່ງຮູບ', 'See photo'));
+      look.setAttribute('aria-expanded', seatOpen);
+      const row = el('div', { className: 'colors' }, ...dots, el('span', {}, seat.name));
+      if (stockSeats) row.append(el('span', { className: 'has' }, seatInStock(model, version, color, seat) ? t('ພ້ອມສົ່ງ', 'In stock') : t('ສັ່ງຈອງ', 'To order')));
+      // The photo is only downloaded once someone opens it.
+      seats.replaceChildren(el('div', { className: 'head' }, el('h4', {}, t('ສີເບາະ', 'Seat colour')), look), row, ...(seatOpen ? [el('img', { src: `cars/${seat.image}.jpg`, alt: t(`ພາຍໃນ XPENG ${model.name}, ເບາະ ${seat.name}`, `XPENG ${model.name} interior, ${seat.name} seats`), width: 768, height: 432 })] : []));
+      if (focused >= 0) seats.querySelectorAll('button')[focused]?.focus({ preventScroll: true });
     }
 
     function paintOptions(version, extras, wheels, full, added, total) {
@@ -400,7 +432,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     choose(firstWithPhoto);
     refresh();
     cards.push(refresh);
-    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, t('ມາໃໝ່', 'New'))] : []), badge), photo, colors, ...rows, options, el('div', { className: 'pair' }, pay, ask));
+    return el('article', { className: 'model', id: model.photos }, el('div', { className: 'title' }, el('h3', {}, model.name), ...(model.banner ? [el('span', { className: 'tag' }, t('ມາໃໝ່', 'New'))] : []), badge), photo, colors, seats, ...rows, options, el('div', { className: 'pair' }, pay, ask));
   }
 
   document.getElementById('lead').textContent = t('ລາຄາເປັນ USD', 'Prices in USD');
