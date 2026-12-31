@@ -122,7 +122,7 @@ window.XPENG_PRICES = {
           'ໄຟໜ້າ AI Digital Projection'
         ] }
     ] },
-    { name: 'G6', type: 'SUV', ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, photos: 'g6', side: 'side-g6', versions: [
+    { name: 'G6', type: 'SUV', ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, interiors: [{ name: 'Black Leather', image: 'seat-g6-black', color: '#2b2b2e' }], photos: 'g6', side: 'side-g6', versions: [
       { name: 'Standard', stock: 'G6|RWD Standard Range', price: 49500, range: 435, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Midnight Black'] },
       { name: 'Long Range', stock: 'G6|RWD Long Range', price: 53900, range: 570, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Fiery Orange'] },
       { name: 'Performance', stock: 'G6|AWD Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'] }
@@ -150,7 +150,7 @@ window.XPENG_PRICES = {
       { name: 'Wing Edition', stock: 'Next P7|750 AWD Wing Edition', photos: 'next-p7-wing', ask: true, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Crescent Silver (Matte)'],
         interiors: [{ name: 'Special Space Grey', image: 'seat-next-p7-special-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#e07b2c 48% 56%,#5b585d 57%)' }] }
     ] },
-    { name: 'P7', type: 'Sedan', ready: true, interiors: [{ name: 'Red Nappa Leather', image: 'seat-p7-red-nappa', color: '#9c2a2a' }], photos: 'p7', side: 'side-p7', versions: [
+    { name: 'P7', type: 'Sedan', ready: true, interiors: [{ name: 'Red Nappa Leather', image: 'seat-p7-red', color: '#9c2a2a' }], photos: 'p7', side: 'side-p7', versions: [
       { name: 'Long Range', stock: 'P7|RWD Long Range', price: 52300, oldPrice: 57500, range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'] }
     ] },
 
