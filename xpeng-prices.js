@@ -121,6 +121,7 @@ const L03_INCLUDES = [
   'ເຕືອນຈຸດບອດ'
 ];
 
+// compare: ຈຸດທີ່ແຕ່ລະລຸ້ນຕ່າງກັນ [ລາວ, ອັງກິດ, [ຄ່າຂອງແຕ່ລະລຸ້ນ ຕາມລຳດັບ versions]], true = ມີ, false = ບໍ່ມີ
 window.XPENG_PRICES = {
   updated: '30/12/2026',
   whatsapp: '8562059977422',
@@ -250,7 +251,18 @@ window.XPENG_PRICES = {
   // ລຽງຈາກໃໝ່ໄປເກົ່າໃນແຕ່ລະໝວດ. ໜ້າເວັບ ແລະ tab ສະແດງຕາມລຳດັບນີ້. ລຸ້ນໃໝ່ໃຫ້ໃສ່ໄວ້ເທິງສຸດຂອງໝວດ
   models: [
     // SUV
-    { name: 'L03', type: 'SUV', ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, interiors: [{ name: 'Gris Graphite', image: 'seat-l03-gris-graphite', color: '#55525a', stock: ['Dark Gray'] }], photos: 'l03', side: 'side-l03', banner: 'cars/new-l03.jpg', versions: [
+    { name: 'L03', type: 'SUV', ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, interiors: [{ name: 'Gris Graphite', image: 'seat-l03-gris-graphite', color: '#55525a', stock: ['Dark Gray'] }], photos: 'l03', side: 'side-l03', banner: 'cars/new-l03.jpg', compare: [
+      ['ແບັດເຕີຣີ', 'Battery', ['58.2 kWh', '37.2 kWh', '71.1 kWh']],
+      ['ເຄື່ອງປັ່ນໄຟ', 'Generator', [false, '1.5 L', false]],
+      ['ລໍ້', 'Wheels', [['18 ນິ້ວ', '18-inch'], ['18 ນິ້ວ', '18-inch'], ['20 ນິ້ວ', '20-inch']]],
+      ['ລຳໂພງ', 'Speakers', ['11', '11', '20']],
+      ['ຊິບ Turing AI', 'Turing AI chips', [false, false, '3']],
+      ['ເບາະໜ້ານວດ 14 ຈຸດ', '14-point front seat massage', [false, false, true]],
+      ['ປ່ຽນເລນອັດຕະໂນມັດ', 'Automatic lane change', [false, false, true]],
+      ['ລະບົບຫຼຸດສຽງລົບກວນ', 'Active noise cancellation', [false, false, true]],
+      ['ກ້າມເບຣກສີເຫຼືອງ', 'Yellow brake calipers', [false, false, true]],
+      ['ສີ Phantom Purple', 'Phantom Purple colour', [false, false, true]]
+    ], versions: [
       { name: 'Standard Range', stock: 'L03|Standard Range', photos: 'l03-aero', price: 35800, range: 445, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray'],
         includes: ['ແບັດເຕີຣີ 58.2 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 7.5 ວິນາທີ', 'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)', 'ລໍ້ 18 ນິ້ວ', 'ລຳໂພງ 11 ໜ່ວຍ', ...L03_INCLUDES] },
       { name: 'REEV Long Range', stock: 'L03|REEV Long Range', photos: 'l03-aero', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'],
@@ -258,7 +270,18 @@ window.XPENG_PRICES = {
       { name: 'Long Range Ultra', stock: 'L03|Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'],
         includes: ['ແບັດເຕີຣີ 71.1 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.6 ວິນາທີ', 'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)', 'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ', 'ລຳໂພງ XOPERA 20 ໜ່ວຍ', 'ເບາະໜ້າມີລະບົບນວດ', 'ຊິບ Turing AI 3 ໂຕ', 'ປ່ຽນເລນອັດຕະໂນມັດ', 'ລະບົບຫຼຸດສຽງລົບກວນ', ...L03_INCLUDES] }
     ] },
-    { name: 'GX', type: 'SUV', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, interiors: [{ name: 'Lin Wuzi', image: 'seat-gx-lin-wuzi', color: '#5e424d' }, { name: 'Dawn White', image: 'seat-gx-dawn-white', color: '#d3d2cf' }, { name: 'Platinum Brown', image: 'seat-gx-platinum-brown', color: '#ad8559' }], photos: 'gx', side: 'side-gx', banner: 'cars/new-gx.jpg', versions: [
+    { name: 'GX', type: 'SUV', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, interiors: [{ name: 'Lin Wuzi', image: 'seat-gx-lin-wuzi', color: '#5e424d' }, { name: 'Dawn White', image: 'seat-gx-dawn-white', color: '#d3d2cf' }, { name: 'Platinum Brown', image: 'seat-gx-platinum-brown', color: '#ad8559' }], photos: 'gx', side: 'side-gx', banner: 'cars/new-gx.jpg', compare: [
+      ['ຊິບ Turing AI', 'Turing AI chips', ['1', '3']],
+      ['ລຳໂພງ', 'Speakers', ['23', '33']],
+      ['ຖົງລົມ', 'Airbags', ['10', '11']],
+      ['ເບາະ Zero Gravity', 'Zero-gravity seats', [['1 ບ່ອນ', '1'], ['2 ບ່ອນ', '2']]],
+      ['ເບາະໜ້ານວດ', 'Front seat massage', [['10 ຈຸດ', '10-point'], ['16 ຈຸດ', '16-point']]],
+      ['ຂັ້ນໄດໄຟຟ້າອັດສະລິຍະ', 'Smart electric side steps', ['+$2,000', true]],
+      ['ປະຕູໄຟຟ້າອັດສະລິຍະ', 'Smart electric doors', [false, true]],
+      ['Steer-by-wire', 'Steer-by-wire', [false, true]],
+      ['ແກ້ວ AI ປັບຄວາມມືດ', 'AI dimming glass', [false, true]],
+      ['ໄຟໜ້າ AI Digital Projection', 'AI digital projection headlights', [false, true]]
+    ], versions: [
       { name: 'Max', stock: 'GX REEV|1585 Max', price: 77600, range: 1585, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Mount Everest White', 'Polar Black'],
         extraColors: [
           { name: 'Danxiahong', price: 1500 },
@@ -352,7 +375,16 @@ window.XPENG_PRICES = {
           'ຖົງລົມ 6 ໜ່ວຍ'
         ] }
     ] },
-    { name: 'The Next P7', type: 'Sedan', ready: true, stockColors: { 'Star Knight Red': ['Starshine Red'], 'Crescent Silver (Matte)': ['Moon Matte Silver'] }, interiors: [{ name: 'Lava Grey', image: 'seat-next-p7-lava-grey', color: 'linear-gradient(150deg,#5b585d 47%,#c22b33 48% 56%,#5b585d 57%)' }, { name: 'Gravity Red', image: 'seat-next-p7-gravity-red', color: '#a02430' }, { name: 'Space Grey', image: 'seat-next-p7-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#b9d52c 48% 56%,#5b585d 57%)' }], photos: 'next-p7', side: 'side-next-p7', versions: [
+    { name: 'The Next P7', type: 'Sedan', ready: true, stockColors: { 'Star Knight Red': ['Starshine Red'], 'Crescent Silver (Matte)': ['Moon Matte Silver'] }, interiors: [{ name: 'Lava Grey', image: 'seat-next-p7-lava-grey', color: 'linear-gradient(150deg,#5b585d 47%,#c22b33 48% 56%,#5b585d 57%)' }, { name: 'Gravity Red', image: 'seat-next-p7-gravity-red', color: '#a02430' }, { name: 'Space Grey', image: 'seat-next-p7-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#b9d52c 48% 56%,#5b585d 57%)' }], photos: 'next-p7', side: 'side-next-p7', compare: [
+      ['ຂັບເຄື່ອນ', 'Drive', [['ລໍ້ຫຼັງ', 'Rear-wheel'], ['4 ລໍ້', 'All-wheel']]],
+      ['0-100 km/h', '0-100 km/h', [['5.8 ວິນາທີ', '5.8 s'], ['3.7 ວິນາທີ', '3.7 s']]],
+      ['ສາກໄວ 10-80%', 'Fast charging 10-80%', [['12 ນາທີ', '12 min'], ['11.3 ນາທີ', '11.3 min']]],
+      ['ຊິບ Turing AI', 'Turing AI chips', ['1', '3']],
+      ['ວັດສະດຸເບາະ', 'Seat material', ['Nappa', 'Dinamica']],
+      ['ປະຕູໜ້າແບບປີກ ໄຟຟ້າ', 'Powered scissor-style front doors', [false, true]],
+      ['ປະຕູດູດປິດເອງ', 'Soft-close doors', [false, true]],
+      ['ຊຸດແຕ່ງຄາບອນໄຟເບີ', 'Carbon fibre trim kit', [false, true]]
+    ], versions: [
       { name: '702 Max', stock: 'Next P7|702 Max', price: 48000, range: 702, test: 'CLTC', plug: 'GB/T', colors: ['Star Knight Red', 'Midnight Black', 'Crescent Silver', 'Nebula White', 'Star Gray', 'Star Dusk Purple', 'Rhythm Yellow'],
         extraColors: [
           { name: 'Dusk Gold Gray', ask: true },
@@ -378,7 +410,14 @@ window.XPENG_PRICES = {
     ] },
 
     // MPV
-    { name: 'New X9', type: 'MPV', ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, interiors: [{ name: 'Moon Shadow Coffee', image: 'seat-x9-moon-shadow-coffee', color: '#85705f' }, { name: 'Cosmic Gray', image: 'seat-x9-cosmic-gray', color: '#dfe0e3' }, { name: 'Cloud Rose Brown', image: 'seat-x9-cloud-rose-brown', color: 'linear-gradient(150deg,#dcd8d2 49.5%,#5b3a3a 50.5%)' }], photos: 'x9', side: 'side-x9', versions: [
+    { name: 'New X9', type: 'MPV', ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, interiors: [{ name: 'Moon Shadow Coffee', image: 'seat-x9-moon-shadow-coffee', color: '#85705f' }, { name: 'Cosmic Gray', image: 'seat-x9-cosmic-gray', color: '#dfe0e3' }, { name: 'Cloud Rose Brown', image: 'seat-x9-cloud-rose-brown', color: 'linear-gradient(150deg,#dcd8d2 49.5%,#5b3a3a 50.5%)' }], photos: 'x9', side: 'side-x9', compare: [
+      ['ໄລຍະທາງໄຟຟ້າລ້ວນ (CLTC)', 'Electric-only range (CLTC)', ['665 km', '750 km', '452 km']],
+      ['ແບັດເຕີຣີ', 'Battery', ['94.8 kWh', '110 kWh', '63.3 kWh']],
+      ['ເຄື່ອງປັ່ນໄຟ', 'Generator', [false, false, '1.5T']],
+      ['0-100 km/h', '0-100 km/h', [['7.7 ວິນາທີ', '7.7 s'], ['7.7 ວິນາທີ', '7.7 s'], ['8 ວິນາທີ', '8 s']]],
+      ['ຂັບເຄື່ອນ', 'Drive', [['ລໍ້ໜ້າ', 'Front-wheel'], ['ລໍ້ໜ້າ', 'Front-wheel'], ['ລໍ້ຫຼັງ', 'Rear-wheel']]],
+      ['ຊິບ Turing AI', 'Turing AI chips', ['1', '3', '1']]
+    ], versions: [
       { name: 'Long Range Max', stock: 'X9|665 Max', price: 69900, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS,
         includes: ['7 ບ່ອນນັ່ງ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 7.7 ວິນາທີ', 'ຊິບ Turing AI 1 ໂຕ', ...X9_INCLUDES] },
       { name: 'Super Long Range', stock: 'X9|750 Ultra', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS,
