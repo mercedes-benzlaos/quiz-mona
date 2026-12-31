@@ -236,7 +236,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     $('what').textContent = `${full}, ${t(`${s.months} ເດືອນ`, `${s.months} months`)}`;
     const line = (name, value, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, value));
     $('sums').replaceChildren(
-      line(t('ລາຄາລົດ', 'Car price') + (added.length ? t(' (ລວມ option)', ' (with options)') : ''), usd(price)),
+      line(t('ລາຄາລົດ', 'Car price') + (added.length ? t(' (ລວມອອບຊັນ)', ' (with options)') : ''), usd(price)),
       line(t(`ເງິນຈ່າຍກ່ອນ ${share}%`, `Down payment ${share}%`), usd(down)),
       line(t('ຍອດຈັດໄຟແນນ', 'Amount financed'), usd(financed)),
       line(t(`ດອກເບ້ຍ ${rate}% ຕໍ່ເດືອນ (ຄົງທີ່)`, `Interest, ${rate}% flat per month`), cents(interest)),
