@@ -418,7 +418,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
         pick(o, chosen.has(o.name), [], () => { if (!chosen.delete(o.name)) chosen.add(o.name); }))));
       const fold = el('div', { hidden: !moreOpen }, ...inside);
       const more = el('button', { type: 'button', className: 'more', onclick: () => { moreOpen = !moreOpen; fold.hidden = !moreOpen; more.setAttribute('aria-expanded', moreOpen); } },
-        el('span', {}, t('ຕົວເລືອກເພີ່ມເຕີມ', 'More options'), el('small', {}, [extras.length && t('ສີພິເສດ', 'Special colours'), wheels.length && t('ລໍ້', 'Wheels'), addOns.length && t('ອຸປະກອນເສີມ', 'Extras')].filter(Boolean).join(', '))));
+        el('span', {}, t('ອອບຊັນພິເສດ', 'More options'), el('small', {}, [extras.length && t('ສີພິເສດ', 'Special colours'), wheels.length && t('ລໍ້', 'Wheels'), addOns.length && t('ອຸປະກອນເສີມ', 'Extras')].filter(Boolean).join(', '))));
       more.setAttribute('aria-expanded', moreOpen);
       parts.push(more, fold);
       const line = (name, price, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, price));
