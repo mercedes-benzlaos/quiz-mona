@@ -155,7 +155,7 @@ window.XPENG_PRICES = {
     ] },
 
     // MPV
-    { name: 'New X9', type: 'MPV', ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, interiors: [{ name: 'Moon Shadow Coffee', image: 'seat-x9-moon-shadow-coffee', color: '#85705f' }, { name: 'Cloud Rose Brown', image: 'seat-x9-cloud-rose-brown', color: 'linear-gradient(150deg,#dcd8d2 49.5%,#5b3a3a 50.5%)' }], photos: 'x9', side: 'side-x9', versions: [
+    { name: 'New X9', type: 'MPV', ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, interiors: [{ name: 'Moon Shadow Coffee', image: 'seat-x9-moon-shadow-coffee', color: '#85705f' }, { name: 'Cosmic Gray', image: 'seat-x9-cosmic-gray', color: '#dfe0e3' }, { name: 'Cloud Rose Brown', image: 'seat-x9-cloud-rose-brown', color: 'linear-gradient(150deg,#dcd8d2 49.5%,#5b3a3a 50.5%)' }], photos: 'x9', side: 'side-x9', versions: [
       { name: 'Long Range Max', stock: 'X9|665 Max', price: 69900, range: 665, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
       { name: 'Super Long Range', stock: 'X9|750 Ultra', price: 77600, range: 750, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS },
       { name: 'EREV', stock: 'X9 REEV|1602 Max', price: 77600, range: 1602, test: 'CLTC', plug: 'GB/T', erev: true, colors: ['Nebula White', 'Midnight Black'], ...X9_OPTIONS }
