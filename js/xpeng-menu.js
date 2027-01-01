@@ -1,7 +1,6 @@
 // The ☰ menu shared by every XPENG page. Put <button id="burger"></button> in the header and load this after xpeng-prices.js.
-// A page can add links of its own with <ul id="here" data-title="L03" hidden><li><a href="#part">...</a></li></ul>.
 (() => {
-  const data = window.XPENG_PRICES, button = document.getElementById('burger'), here = document.getElementById('here');
+  const data = window.XPENG_PRICES, button = document.getElementById('burger');
   const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
   const page = location.pathname.split('/').pop().replace('.html', '');
 
@@ -89,7 +88,6 @@
     });
     menu.replaceChildren(el('div', { className: 'head' }, el('img', { src: 'images/logo/xpeng-logo-black.svg', alt: 'XPENG' }), close),
       ...types,
-      ...(here ? [group(here.dataset.title, [...here.querySelectorAll('a')].map(a => line(a.cloneNode(true))))] : []),
       line(to('xpeng-price', t('ລາຄາທຸກລຸ້ນ', 'All prices'))),
       line(to('xpeng-compare', t('ທຽບລຸ້ນລົດ', 'Compare cars'))),
       line(to('xpeng-installment', t('ຄິດໄລ່ຄ່າງວດ', 'Calculate payments'))),

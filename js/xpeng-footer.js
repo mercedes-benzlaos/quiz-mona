@@ -2,7 +2,7 @@
 // xpeng-prices.js and lang.js, before model-page.js. data-game="game-l03.html" links to the quiz of that model.
 // The opening hours are also stated in test-drive.html and used in test-drive.js.
 (() => {
-  const data = window.XPENG_PRICES, foot = document.querySelector('footer'), title = document.getElementById('here')?.dataset.title;
+  const data = window.XPENG_PRICES, foot = document.querySelector('footer');
   const page = location.pathname.split('/').pop().replace('.html', '');
 
   const style = document.createElement('style');
@@ -44,7 +44,7 @@
   const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const item = (file, text) => `<li><a href="${file}"${file.split('#')[0] === `${page}.html` && !file.includes('#') ? ' aria-current="page"' : ''}>${text}</a></li>`;
   const call = `tel:+${data.whatsapp}`, hello = encodeURIComponent('ສະບາຍດີ, ຂໍສອບຖາມລົດ XPENG');
-  const game = foot.dataset.game;
+  const game = foot.dataset.game, title = data.models.find(m => m.page === `${page}.html`)?.name.replace('New ', '');
   foot.innerHTML = `<div class="in">
     <div>
       <img class="logo" src="images/logo/xpeng-logo-white.svg" alt="XPENG Laos">
