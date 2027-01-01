@@ -1,4 +1,4 @@
-// Runs the pages of single models (l03.html, gx.html, mona.html, x9.html). Each page sets window.MODEL_PAGE first:
+// Runs the pages of single models (l03.html, gx.html, mona.html, x9.html, next-p7.html, g9.html). Each page sets window.MODEL_PAGE first:
 //   photos   the model in xpeng-prices.js        color   colour shown first
 //   facts    the three big figures               rows    the comparison table, as [Lao, English, cells, 'high' | 'low' | '']
 //   versus   the car to compare with, as in xpeng-compare.html?cars=
@@ -9,7 +9,8 @@
   const swatch = {
     'Arctic White': '#eef0f2', 'Polar Black': '#15171b', 'Rock Gray': '#a39a97', 'Phantom Purple': '#6b5a78',
     'Mount Everest White': '#f1f2f3', 'Danxiahong': '#5f4155', 'Fjord Gray': '#4a4e59', 'Cloud Desert Gold (Matte)': '#8f857a', 'Kunlun Cloud Realm': 'linear-gradient(155deg,#d5d8dc 49.5%,#2c3044 50.5%)',
-    'Nebula White': '#eceef0', 'Matte Gray': '#54575c', 'Midnight Black': '#17191c', 'Star Beige': '#c4aa9c', 'Avocado Green': '#b3c069', 'Stellar Purple': '#8d7a92', 'Yingluo Pink': '#c17f96'
+    'Nebula White': '#eceef0', 'Matte Gray': '#54575c', 'Midnight Black': '#17191c', 'Star Beige': '#c4aa9c', 'Avocado Green': '#b3c069', 'Stellar Purple': '#8d7a92', 'Yingluo Pink': '#c17f96',
+    'Star Knight Red': '#c4141f', 'Crescent Silver': '#a9adb5', 'Crescent Silver (Matte)': '#a3a7af', 'Star Gray': '#8495a8', 'Star Dusk Purple': '#8b7889', 'Rhythm Yellow': '#b7c840', 'Dusk Gold Gray': '#7f7263', 'Dawn Pink': '#bfa29b', 'Star Green': '#1f5f6b', 'Black Edition': '#101113'
   };
   const $ = id => document.getElementById(id);
   const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
@@ -21,7 +22,7 @@
   const tr = s => t(s, data.english[s] || s);
   // Some colours cost extra; those come after the included ones.
   const extra = (v, c) => (v.extraColors || []).find(x => x.name === c), colorsOf = v => [...v.colors, ...(v.extraColors || []).map(x => x.name)];
-  const shot = (v, c) => `images/cars/${v.wheelOptions?.[0]?.photos || v.photos || model.photos}-${slug(c)}.jpg`;
+  const shot = (v, c) => `images/cars/${v.wheelOptions?.find(w => (!w.only || w.only.includes(c)) && !w.except?.includes(c))?.photos || v.photos || model.photos}-${slug(c)}.jpg`;
 
   const q = new URLSearchParams(location.search);
   let version = versions[q.get('version')] || versions.find(v => v.colors.includes(page.color)) || versions[0], color = q.get('color') || page.color, touched = q.has('version') || q.has('color');
