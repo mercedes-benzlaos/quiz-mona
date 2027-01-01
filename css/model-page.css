@@ -17,7 +17,14 @@ section { padding-block:64px; }
 svg.i { flex:none; width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 
 /* Header and menu */
-header { position:sticky; top:0; z-index:6; background:#fff; }
+header { position:sticky; top:0; z-index:6; background:#fff; transition:background .25s,color .25s; }
+/* At the top of the page the bar lies on the picture, with only the white mark. model-page.js removes .over on scrolling. */
+main { margin-top:-64px; }
+header.over { background:none; color:#fff; }
+header.over #burger { color:#fff; }
+.bar a { display:grid; justify-items:start; }
+.bar a img { grid-area:1/1; transition:opacity .25s; }
+header.over .bar a img:first-child, header:not(.over) .bar a img + img { opacity:0; }
 .bar { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:64px; padding-inline:20px; }
 .bar img { height:18px; }
 .bar div { display:flex; align-items:center; gap:10px; }
@@ -40,7 +47,9 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 .stop.first[hidden] { display:none; }
 .stop.first > span { display:block; }
 .film::after { content:''; position:absolute; inset:0; background:linear-gradient(#0a1420b0,#0a142000 34%); }
-.name { position:absolute; z-index:1; top:34px; left:16px; right:16px; }
+/* On phones the picture starts lower and comes out of the dark, so the title stays clear of the car. */
+@media (max-width:759px) { .hero .film { padding-top:52px; } .hero .film video { top:52px; height:calc(100% - 52px); } .hero .film::after { background:linear-gradient(#0c0a0c 52px,#0c0a0cb8 110px,#0c0a0c59 190px,#0c0a0c00 270px); } }
+.name { position:absolute; z-index:1; top:82px; left:16px; right:16px; }
 .name h1 { font-size:clamp(3.4rem,17vw,6.5rem); line-height:1; font-weight:600; letter-spacing:-.02em; }
 .name p { margin-top:10px; font-size:1.15rem; }
 .facts { position:relative; z-index:1; margin-top:-24vw; padding:24vw 16px 32px; background:linear-gradient(#0c0a0c00,#0c0a0c 23vw); }
@@ -56,7 +65,7 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 .hero .btn.main:hover { border-color:#beff55; background:#beff55; }
 @media (min-width:760px) {
   .stop { right:24px; bottom:100px; }
-  .film picture img { height:min(calc(100vh - 210px),50vw); min-height:420px; object-fit:cover; object-position:50% 62%; }
+  .film picture img { height:min(calc(100vh - 146px),54vw); min-height:420px; object-fit:cover; object-position:50% 62%; }
   .film::after { background:linear-gradient(#0a1420b3,#0a142000 46%); }
   .facts { margin-top:-90px; padding:78px 24px 36px; background:linear-gradient(#0c0a0c00,#0c0a0c 88px); }
 }
