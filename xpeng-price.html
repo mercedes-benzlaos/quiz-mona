@@ -290,6 +290,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 </footer>
 <script src="js/xpeng-prices.js?v=31"></script>
 <script src="js/register-config.js"></script>
+<script src="js/live-prices.js"></script>
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="xpeng"></script>
 <script src="js/xpeng-stock.js"></script>
@@ -323,6 +324,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   const fits = (w, color) => (!w.only || w.only.includes(color)) && !w.except?.includes(color);
   const lowest = m => Math.min(...m.versions.filter(v => !v.ask).map(v => v.price));
   const usd = n => '$' + n.toLocaleString('en-US');
+  const fromPrice = m => m.versions.some(v => !v.ask) ? `${t('ເລີ່ມຕົ້ນ', 'From')} ${usd(lowest(m))}` : ASK;
   const slug = s => s.toLowerCase().replace(/[()]/g, '').replace(/ /g, '-');
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const chat = text => `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -489,18 +491,22 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     }
 
     const rows = model.versions.map(v => {
-      const row = el(many ? 'button' : 'div', { className: 'version' },
-        el('b', {}, v.name || model.name), el('span', { className: 'price' }, ...(!v.ask && (v.extraColors || v.wheelOptions || v.addOns) ? [el('small', {}, t('ເລີ່ມຕົ້ນ ', 'From '))] : []), v.ask ? ASK : usd(v.price)));
-      if (v.oldPrice) row.append(el('span', { className: 'sale' }, 'Flash Sale ', el('s', {}, usd(v.oldPrice)), ` ${t('ຫຼຸດ', 'save')} ${usd(v.oldPrice - v.price)}${v.saleNote ? `, ${tr(v.saleNote)}` : ''}`));
-      row.append(el('span', { className: 'spec' }, `${v.range.toLocaleString('en-US')} km (${v.test}), ${t(`ຫົວສາກ ${v.plug}`, `${v.plug} port`)}${v.erev ? ', EREV' : ''}${v.wheels ? t(`, ລໍ້\u00a0${v.wheels}\u00a0ນິ້ວ`, `, ${v.wheels}-inch\u00a0wheels`) : ''}`));
+      const row = el(many ? 'button' : 'div', { className: 'version' });
       if (many) { row.type = 'button'; row.onclick = () => { touched = true; choose(v); }; }
       return row;
+    });
+    const fillRows = () => rows.forEach((row, i) => {
+      const v = model.versions[i];
+      row.replaceChildren(el('b', {}, v.name || model.name), el('span', { className: 'price' }, ...(!v.ask && (v.extraColors || v.wheelOptions || v.addOns) ? [el('small', {}, t('ເລີ່ມຕົ້ນ ', 'From '))] : []), v.ask ? ASK : usd(v.price)));
+      if (v.oldPrice) row.append(el('span', { className: 'sale' }, 'Flash Sale ', el('s', {}, usd(v.oldPrice)), ` ${t('ຫຼຸດ', 'save')} ${usd(v.oldPrice - v.price)}${v.saleNote ? `, ${tr(v.saleNote)}` : ''}`));
+      row.append(el('span', { className: 'spec' }, `${v.range.toLocaleString('en-US')} km (${v.test}), ${t(`ຫົວສາກ ${v.plug}`, `${v.plug} port`)}${v.erev ? ', EREV' : ''}${v.wheels ? t(`, ລໍ້\u00a0${v.wheels}\u00a0ນິ້ວ`, `, ${v.wheels}-inch\u00a0wheels`) : ''}`));
     });
     function choose(v) {
       if (many) rows.forEach((r, i) => r.setAttribute('aria-pressed', model.versions[i] === v));
       paint(v);
     }
     function refresh() {
+      fillRows();
       // Show a colour that is in stock first, unless the visitor has already chosen something.
       if (XS.known && !touched) color = shown.colors.find(c => XS.has(model, shown, c)) || shown.colors[0];
       paint(shown);
@@ -517,9 +523,8 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   document.querySelector('.tel').textContent = data.phone;
 
   data.models.filter(m => m.banner).forEach(m => {
-    const from = lowest(m);
     const slide = el('div', { className: 'new' }, el('img', { src: m.banner, alt: '' }), el('span', { className: 'tag' }, t('ມາໃໝ່', 'New')),
-      el('div', { className: 'say' }, el('div', {}, el('strong', {}, m.name), `${t('ເລີ່ມຕົ້ນ', 'From')} ${usd(from)}`),
+      el('div', { className: 'say' }, el('div', {}, el('strong', {}, m.name), el('span', { className: 'from' }, fromPrice(m))),
         el('div', { className: 'act' }, el('a', { className: 'go', href: '#' + m.photos }, t('ລາຍລະອຽດ', 'Details')), el('a', { className: 'talk', target: '_blank', rel: 'noopener', href: chat(t(`ສະບາຍດີ, ສົນໃຈ XPENG ${m.name}`, `Hello, I am interested in the XPENG ${m.name}`)) }))));
     slide.querySelector('.go').insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
     slide.querySelector('.talk').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/></svg>';
@@ -570,6 +575,11 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   });
 
   XS.load(() => cards.forEach(refresh => refresh()));
+  LivePrices.load(() => {
+    cards.forEach(refresh => refresh());
+    data.models.filter(m => m.banner).forEach((m, i) => { slides[i].querySelector('.from').textContent = fromPrice(m); });
+    close();
+  });
 
   // Menu groups. Each opens a panel of models; hover works with a mouse, tap or Enter everywhere.
   const groups = [[t('ມາໃໝ່', 'New'), data.models.filter(m => m.banner)], ...types].filter(g => g[1].length);
@@ -582,7 +592,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     return el('li', {}, el('a', { href: '#' + m.photos, onclick: close },
       el('img', { src: `images/cars/${m.side || `${v.photos || m.photos}-${slug(v.colors[0])}`}.jpg`, className: m.side ? '' : 'angled', alt: '', width: 700, height: 300 }),
       el('b', {}, m.name), ...(m.banner ? [el('sup', {}, 'NEW')] : []),
-      el('small', {}, `${t('ເລີ່ມຕົ້ນ', 'From')} ${usd(lowest(m))}`)));
+      el('small', {}, fromPrice(m))));
   }
   function open(tab, models) {
     clearTimeout(timer);

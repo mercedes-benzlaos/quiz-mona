@@ -7,9 +7,10 @@
 
 | ຢາກແກ້ | ໄຟລ໌ |
 |---|---|
-| ລາຄາ, ສີ, ໄລຍະທາງ, ອຸປະກອນ, ດອກເບ້ຍ XPENG | `js/xpeng-prices.js` |
+| **ລາຄາລົດ ແລະ ອອບຊັນ** | Google Sheet "Car Prices - XPENG" ແລະ "Car Prices - Mercedes-Benz" (ບໍ່ຢູ່ GitHub). ລາຄາໃນ `js/` ເປັນລາຄາສຳຮອງ ເມື່ອ Google ບໍ່ຕອບ |
+| ສີ, ໄລຍະທາງ, ອຸປະກອນ, ດອກເບ້ຍ XPENG | `js/xpeng-prices.js` |
 | ສະເປັກໃນໜ້າທຽບລົດ XPENG | `js/xpeng-specs.js` |
-| ລາຄາ ແລະ ດອກເບ້ຍ Mercedes-Benz | `js/mercedes-prices.js` |
+| ລຸ້ນ ແລະ ດອກເບ້ຍ Mercedes-Benz | `js/mercedes-prices.js` |
 | ຄຳຖາມໃນເກມ | ໜ້າຂອງລຸ້ນນັ້ນ ເຊັ່ນ `g6.html` |
 
 ## ໜ້າເວັບ

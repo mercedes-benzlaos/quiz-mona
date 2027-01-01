@@ -102,6 +102,8 @@ h2 { margin:22px 0 0; padding-bottom:6px; font-size:1.1rem; line-height:1.4; fon
 </main>
 <script src="js/xpeng-prices.js?v=31"></script>
 <script src="js/xpeng-specs.js?v=2"></script>
+<script src="js/register-config.js"></script>
+<script src="js/live-prices.js"></script>
 <script>
   // Prices, ranges and photos come from xpeng-prices.js, everything else from xpeng-specs.js.
   const data = window.XPENG_PRICES, specs = window.XPENG_SPECS;
@@ -186,6 +188,7 @@ h2 { margin:22px 0 0; padding-bottom:6px; font-size:1.1rem; line-height:1.4; fon
   wide.addEventListener('change', paint);
   document.addEventListener('langchange', paint);
   paint();
+  LivePrices.load(() => $('names').contains(document.activeElement) ? document.activeElement.addEventListener('blur', () => setTimeout(paint), { once: true }) : paint());
 </script>
 </body>
 </html>
