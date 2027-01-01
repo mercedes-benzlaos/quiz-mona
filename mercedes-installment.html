@@ -139,6 +139,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
 <a id="peek" href="#result"><span><span data-l="lo">ຄ່າງວດຕໍ່ເດືອນ</span><span data-l="en" lang="en">Monthly payment</span></span><b></b></a>
 <script src="js/mercedes-prices.js"></script>
 <script src="js/register-config.js"></script>
+<script src="js/live-prices.js"></script>
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="mercedes"></script>
 <script>
@@ -160,7 +161,9 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
   };
 
   const ask = new URLSearchParams(location.search);
-  const model0 = data.models.find(m => m.id === ask.get('model')) || data.models[0];
+  // Cars whose price is "ask us" have no payments to work out.
+  const cars = () => data.models.filter(m => !m.ask);
+  const model0 = cars().find(m => m.id === ask.get('model')) || cars()[0];
   const s = {
     model: model0,
     amount: +ask.get('amount') || null, // typed by the customer; null while one of the % buttons is in use
@@ -175,6 +178,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
   }
 
   function paint() {
+    if (s.model.ask) s.model = cars()[0];
     const { model } = s, full = `${model.brand || 'Mercedes-Benz'} ${model.name}`, price = model.price;
     const lowest = Math.min(...loan.downs), least = Math.ceil(price * lowest / 100);
     const own = s.amount !== null, low = own && s.amount < least, enough = own && s.amount >= price;
@@ -184,7 +188,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
 
     $('photo').src = `images/benz/${model.id}.jpg`;
     $('photo').alt = full;
-    $('car').replaceChildren(pick('model', t('ລຸ້ນລົດ', 'Model'), data.models.map(m => [m.id, `${m.name}, ${usd(m.price)}`]), model.id, v => { s.model = data.models.find(m => m.id === v); }, true));
+    $('car').replaceChildren(pick('model', t('ລຸ້ນລົດ', 'Model'), cars().map(m => [m.id, `${m.name}, ${usd(m.price)}`]), model.id, v => { s.model = data.models.find(m => m.id === v); }, true));
 
     $('down').textContent = `${usd(down)} (${share}%)`;
     $('own').classList.toggle('on', own);
@@ -238,6 +242,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #d5d7d9; color:
   $('amount').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   paint();
   document.addEventListener('langchange', paint);
+  LivePrices.load(() => $('car').contains(document.activeElement) ? document.activeElement.addEventListener('blur', () => setTimeout(paint), { once: true }) : paint());
   // The bar at the bottom of phones steps aside once the full result is on screen.
   new IntersectionObserver(([e]) => { $('peek').hidden = e.isIntersecting; }).observe($('pay'));
 </script>

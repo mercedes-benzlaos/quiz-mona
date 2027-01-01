@@ -137,6 +137,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
 <a id="peek" href="#result"><span><span data-l="lo">ຄ່າງວດຕໍ່ເດືອນ</span><span data-l="en" lang="en">Monthly payment</span></span><b></b></a>
 <script src="js/xpeng-prices.js?v=31"></script>
 <script src="js/register-config.js"></script>
+<script src="js/live-prices.js"></script>
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="xpeng"></script>
 <script src="js/xpeng-stock.js"></script>
@@ -144,7 +145,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
   // Cars, prices and loan terms all come from xpeng-prices.js; nothing is typed in here.
   const data = window.XPENG_PRICES, loan = data.credit;
   // No payments can be worked out for versions and colours whose price is still "ask us".
-  data.models.forEach(m => { m.versions = m.versions.filter(v => !v.ask); m.versions.forEach(v => { v.extraColors = v.extraColors?.filter(c => !c.ask); }); });
+  const sold = m => m.versions.filter(v => !v.ask), cars = () => data.models.filter(m => sold(m).length);
   // Some wheels only go with some body colours.
   const fits = (w, color) => (!w.only || w.only.includes(color)) && !w.except?.includes(color);
   const $ = id => document.getElementById(id);
@@ -165,9 +166,9 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
   };
 
   const ask = new URLSearchParams(location.search);
-  const model0 = data.models.find(m => m.photos === ask.get('model')) || data.models[0];
+  const model0 = cars().find(m => m.photos === ask.get('model')) || cars()[0];
   const s = {
-    model: model0, version: model0.versions[ask.get('version')] || model0.versions[0], color: ask.get('color'), seat: ask.get('seat'), wheel: +ask.get('wheel') || 0,
+    model: model0, version: sold(model0).find(v => v === model0.versions[ask.get('version')]) || sold(model0)[0], color: ask.get('color'), seat: ask.get('seat'), wheel: +ask.get('wheel') || 0,
     extras: new Set((ask.get('extras') || '').split('-').filter(Boolean).map(Number)),
     amount: +ask.get('amount') || null, // typed by the customer; null while one of the % buttons is in use
     down: loan.downs.includes(+ask.get('down')) ? +ask.get('down') : loan.downs[0],
@@ -182,13 +183,16 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
   }
 
   function paint() {
+    // The price sheet can turn a car into "ask us" while it is on screen.
+    if (!sold(s.model).length) { s.model = cars()[0]; s.extras.clear(); }
+    if (!sold(s.model).includes(s.version)) s.version = sold(s.model)[0];
     const { model, version } = s;
-    const special = version.extraColors || [], every = version.wheelOptions || [], addOns = version.addOns || [];
+    const choices = sold(model), special = (version.extraColors || []).filter(c => !c.ask), every = version.wheelOptions || [], addOns = version.addOns || [];
     const colors = [...version.colors.map(name => ({ name, price: 0 })), ...special];
     const color = colors.find(c => c.name === s.color) || colors[0];
     const wheels = every.filter(w => !w.ask && fits(w, color.name));
     const wheel = wheels.includes(every[s.wheel]) ? every[s.wheel] : wheels[0];
-    const picked = addOns.filter((o, i) => s.extras.has(i));
+    const picked = addOns.filter((o, i) => s.extras.has(i) && !o.ask);
     const full = ['XPENG', model.name, version.name].filter(Boolean).join(' ');
     // The seat colour is chosen on the price page; here it only travels along to the message.
     const seat = (version.interiors || model.interiors || []).find(i => i.name === s.seat);
@@ -204,15 +208,16 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
     $('photo').src = `images/cars/${wheel ? wheel.photos : version.photos || model.photos}-${slug(color.name)}.jpg`;
     $('photo').alt = `${full}, ${color.name}`;
     $('car').replaceChildren(
-      pick('model', t('ລຸ້ນລົດ', 'Model'), data.models.map(m => [m.photos, m.name]), model.photos, v => {
-        s.model = data.models.find(m => m.photos === v); s.version = s.model.versions[0]; s.color = null; s.wheel = 0; s.extras.clear();
-      }, model.versions.length < 2),
-      ...(model.versions.length > 1 ? [pick('version', t('ລຸ້ນຍ່ອຍ', 'Version'), model.versions.map((v, i) => [String(i), v.name]), String(model.versions.indexOf(version)), v => {
+      pick('model', t('ລຸ້ນລົດ', 'Model'), cars().map(m => [m.photos, m.name]), model.photos, v => {
+        s.model = data.models.find(m => m.photos === v); s.version = sold(s.model)[0]; s.color = null; s.wheel = 0; s.extras.clear();
+      }, choices.length < 2),
+      ...(choices.length > 1 ? [pick('version', t('ລຸ້ນຍ່ອຍ', 'Version'), choices.map(v => [String(model.versions.indexOf(v)), v.name]), String(model.versions.indexOf(version)), v => {
         s.version = model.versions[v]; s.extras.clear();
       })] : []),
       ...(colors.length > 1 ? [pick('color', t('ສີ', 'Colour'), colors.map(c => [c.name, c.name + plus(c)]), color.name, v => { s.color = v; }, wheels.length < 2)] : []),
       ...(wheels.length > 1 ? [pick('wheel', t('ລໍ້', 'Wheels'), wheels.map(w => [String(every.indexOf(w)), tr(w.name) + plus(w)]), String(every.indexOf(wheel)), v => { s.wheel = +v; })] : []),
-      ...addOns.map((o, i) => {
+      ...addOns.flatMap((o, i) => {
+        if (o.ask) return [];
         const box = el('input', { type: 'checkbox', id: `extra${i}`, checked: s.extras.has(i) });
         box.onchange = () => { if (!s.extras.delete(i)) s.extras.add(i); paint(); $(box.id).focus({ preventScroll: true }); };
         return el('label', { className: 'wide check' }, box, tr(o.name), el('b', {}, `+${usd(o.price)}`));
@@ -271,8 +276,10 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
   $('amount').onblur = () => setTimeout(paint);
   $('amount').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
   paint();
-  // The answer can take a few seconds; a list the visitor has open is left alone until they are done.
-  XpengStock.load(() => $('car').contains(document.activeElement) ? document.activeElement.addEventListener('blur', () => setTimeout(paint), { once: true }) : paint());
+  // The answers can take a few seconds; a list the visitor has open is left alone until they are done.
+  const repaint = () => $('car').contains(document.activeElement) ? document.activeElement.addEventListener('blur', () => setTimeout(paint), { once: true }) : paint();
+  XpengStock.load(repaint);
+  LivePrices.load(repaint);
   document.addEventListener('langchange', paint);
   // The bar at the bottom of phones steps aside once the full result is on screen.
   new IntersectionObserver(([e]) => { $('peek').hidden = e.isIntersecting; }).observe($('pay'));

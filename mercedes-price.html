@@ -134,6 +134,7 @@ footer p { margin:14px 0 0; color:#8d9296; font-size:.9rem; }
 </footer>
 <script src="js/mercedes-prices.js"></script>
 <script src="js/register-config.js"></script>
+<script src="js/live-prices.js"></script>
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="mercedes"></script>
 <script>
@@ -150,16 +151,17 @@ footer p { margin:14px 0 0; color:#8d9296; font-size:.9rem; }
 
   function car(m) {
     const facts = [...(m.range ? [[m.range, 'km', t('ໄລຍະທາງ WLTP', 'WLTP range')]] : []), [m.hp, 'hp', t('ແຮງມ້າ', 'Power')], [m.accel, 's', '0-100 km/h'], ...(m.range ? [] : [[m.top, 'km/h', t('ໄວສຸດ', 'Top speed')]])];
-    const ask = t(`ສະບາຍດີ, ສົນໃຈ ${full(m)} ລາຄາ ${usd(m.price)}`, `Hello, I am interested in the ${full(m)}, price ${usd(m.price)}`);
+    const ASK = t('ສອບຖາມລາຄາ', 'Ask for price');
+    const ask = m.ask ? t(`ສະບາຍດີ, ສົນໃຈ ${full(m)}, ${ASK}`, `Hello, I am interested in the ${full(m)}. ${ASK}`) : t(`ສະບາຍດີ, ສົນໃຈ ${full(m)} ລາຄາ ${usd(m.price)}`, `Hello, I am interested in the ${full(m)}, price ${usd(m.price)}`);
     return `<article class="car" id="${m.id}"><img src="images/benz/${m.id}.jpg" alt="${full(m)}" width="1920" height="1080" loading="lazy">
       <div class="say"><div class="tags"><b class="${m.status}">${m.status === 'ready' ? t('ພ້ອມສົ່ງ', 'In stock') : t('ເປີດຈອງ', 'Order now')}</b>${m.year ? `<span>${t('ປີ', 'Model year')} ${m.year}</span>` : ''}</div>
       ${m.brand ? `<p class="brand serif">${m.brand}</p>` : ''}<h2><img src="images/benz/name-${m.id}.svg" alt="${m.name}"></h2>
-      <p class="price serif">${usd(m.price)}${m.oldPrice ? `<s>${usd(m.oldPrice)}</s>` : ''}</p>
-      ${m.oldPrice ? `<p class="deal"><b>${m.deal}</b> ${t('ຫຼຸດ', 'save')} ${usd(m.oldPrice - m.price)}</p>` : ''}
+      <p class="price serif">${m.ask ? ASK : usd(m.price)}${m.oldPrice ? `<s>${usd(m.oldPrice)}</s>` : ''}</p>
+      ${m.oldPrice ? `<p class="deal">${m.deal ? `<b>${m.deal}</b> ` : ''}${t('ຫຼຸດ', 'save')} ${usd(m.oldPrice - m.price)}</p>` : ''}
       ${m.color ? `<p class="deal">${t(...m.color)}</p>` : ''}
       <dl class="facts">${facts.map(([v, u, n]) => `<div><dt>${n}</dt><dd class="serif">${v} <small>${u}</small></dd></div>`).join('')}</dl>
       <details><summary>${t('ລາຍລະອຽດເພີ່ມ', 'More details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><dl>${m.details.map(([k, v]) => `<div><dt>${t(...label[k])}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
-      <div class="go"><a class="btn" href="${calc(m)}">${icon.calc}${t('ຄິດໄລ່ຄ່າງວດ', 'Payments')}</a><a class="btn main" data-lead='${JSON.stringify({ from: 'ໜ້າລາຄາ', model: full(m), price: m.price })}' href="${chat(ask)}" target="_blank" rel="noopener">${icon.chat}${t('ສອບຖາມ', 'Ask us')}</a></div></div></article>`;
+      <div class="go">${m.ask ? '' : `<a class="btn" href="${calc(m)}">${icon.calc}${t('ຄິດໄລ່ຄ່າງວດ', 'Payments')}</a>`}<a class="btn main" data-lead='${JSON.stringify({ from: 'ໜ້າລາຄາ', model: full(m), price: m.price })}' href="${chat(ask)}" target="_blank" rel="noopener">${icon.chat}${t('ສອບຖາມ', 'Ask us')}</a></div></div></article>`;
   }
 
   function paint() {
@@ -182,6 +184,11 @@ footer p { margin:14px 0 0; color:#8d9296; font-size:.9rem; }
   // The cars are drawn by script, so jump to the one in the address (#g63) once they exist.
   document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
   document.addEventListener('langchange', paint);
+  LivePrices.load(() => {
+    const open = [...document.querySelectorAll('.car details[open]')].map(d => d.closest('.car').id);
+    paint();
+    open.forEach(id => { document.querySelector(`[id="${id}"] details`).open = true; });
+  });
 </script>
 </body>
 </html>
