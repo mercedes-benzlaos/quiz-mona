@@ -215,7 +215,6 @@
   }, { rootMargin: '-35% 0px -15%' });
   document.querySelectorAll('.hero, [data-clear], footer').forEach(x => watch.observe(x));
 
-  $('tel').href = 'tel:+' + data.whatsapp; $('tel').textContent = data.phone;
   document.querySelectorAll('[data-call]').forEach(a => { a.href = 'tel:+' + data.whatsapp; });
   paint();
   XS.load(paint);
