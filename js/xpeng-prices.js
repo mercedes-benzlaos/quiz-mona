@@ -413,7 +413,7 @@ window.XPENG_PRICES = {
       { name: 'Performance', stock: 'G6|AWD Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'],
         includes: ['ແບັດເຕີຣີ 87.5 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 4.0 ວິນາທີ', ...G6_INCLUDES] }
     ] },
-    { name: 'G9', type: 'SUV', testDrive: true, ready: true, stockColors: { 'Black Edition': ['Midnight Black'] }, interiors: [{ name: 'Black Nappa Leather', image: 'seat-g9-black-nappa', color: '#2b2b2e' }], photos: 'g9', side: 'side-g9', versions: [
+    { name: 'G9', type: 'SUV', testDrive: true, page: 'g9.html', ready: true, stockColors: { 'Black Edition': ['Midnight Black'] }, interiors: [{ name: 'Black Nappa Leather', image: 'seat-g9-black-nappa', color: '#2b2b2e' }], photos: 'g9', side: 'side-g9', versions: [
       { name: 'Performance', stock: 'G9|680 AWD Max', price: 74300, range: 540, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'],
         includes: [
           'ແບັດເຕີຣີ 92.2 kWh, ສາກໄວ 10-80% ໃນ 12 ນາທີ',
@@ -471,7 +471,7 @@ window.XPENG_PRICES = {
           'ຖົງລົມ 6 ໜ່ວຍ'
         ] }
     ] },
-    { name: 'The Next P7', type: 'Sedan', ready: true, stockColors: { 'Star Knight Red': ['Starshine Red'], 'Crescent Silver (Matte)': ['Moon Matte Silver'] }, interiors: [{ name: 'Lava Grey', image: 'seat-next-p7-lava-grey', color: 'linear-gradient(150deg,#5b585d 47%,#c22b33 48% 56%,#5b585d 57%)' }, { name: 'Gravity Red', image: 'seat-next-p7-gravity-red', color: '#a02430' }, { name: 'Space Grey', image: 'seat-next-p7-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#b9d52c 48% 56%,#5b585d 57%)' }], photos: 'next-p7', side: 'side-next-p7', compare: [
+    { name: 'The Next P7', type: 'Sedan', page: 'next-p7.html', ready: true, stockColors: { 'Star Knight Red': ['Starshine Red'], 'Crescent Silver (Matte)': ['Moon Matte Silver'] }, interiors: [{ name: 'Lava Grey', image: 'seat-next-p7-lava-grey', color: 'linear-gradient(150deg,#5b585d 47%,#c22b33 48% 56%,#5b585d 57%)' }, { name: 'Gravity Red', image: 'seat-next-p7-gravity-red', color: '#a02430' }, { name: 'Space Grey', image: 'seat-next-p7-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#b9d52c 48% 56%,#5b585d 57%)' }], photos: 'next-p7', side: 'side-next-p7', compare: [
       ['ຂັບເຄື່ອນ', 'Drive', [['ລໍ້ຫຼັງ', 'Rear-wheel'], ['4 ລໍ້', 'All-wheel']]],
       ['0-100 km/h', '0-100 km/h', [['5.8 ວິນາທີ', '5.8 s'], ['3.7 ວິນາທີ', '3.7 s']]],
       ['ສາກໄວ 10-80%', 'Fast charging 10-80%', [['12 ນາທີ', '12 min'], ['11.3 ນາທີ', '11.3 min']]],

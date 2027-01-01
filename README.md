@@ -21,11 +21,11 @@
 | ໜ້າຫຼັກ | `index.html` |
 | ລາຄາ / ຄ່າງວດ / ທຽບລົດ XPENG | `xpeng-price.html`, `xpeng-installment.html`, `xpeng-compare.html` |
 | ລາຄາ / ຄ່າງວດ Mercedes-Benz | `mercedes-price.html`, `mercedes-installment.html` |
-| ໜ້າລົດສະເພາະລຸ້ນ | `l03.html`, `gx.html`, `mona.html`, `x9.html` (ໃຊ້ `js/model-page.js` ແລະ `css/model-page.css` ຮ່ວມກັນ) |
+| ໜ້າລົດສະເພາະລຸ້ນ | `l03.html`, `gx.html`, `mona.html`, `x9.html`, `next-p7.html`, `g9.html` (ໃຊ້ `js/model-page.js` ແລະ `css/model-page.css` ຮ່ວມກັນ) |
 | ນັດທົດລອງຂັບ XPENG | `test-drive.html` (ລົດທີ່ມີໃຫ້ລອງ: `testDrive: true` ໃນ `js/xpeng-prices.js`) |
 | ລົງທະບຽນຢູ່ບູດ | `booth.html` |
 | ເກມ XPENG | `xpeng.html` (ລວມທຸກລຸ້ນ), `game-l03.html`, `game-gx.html`, `game-g6.html`, `game-g9.html`, `game-mona.html`, `game-next-p7.html`, `game-p7.html`, `game-x9.html` |
-| ພາລິ້ງເກົ່າໄປໜ້າເກມ | `g6.html`, `g9.html`, `next-p7.html`, `p7.html` (ຈະກາຍເປັນໜ້າລົດຂອງລຸ້ນນັ້ນ) |
+| ພາລິ້ງເກົ່າໄປໜ້າເກມ | `g6.html`, `p7.html` (ຈະກາຍເປັນໜ້າລົດຂອງລຸ້ນນັ້ນ) |
 | ເກມ Mercedes-Benz | `mercedes-benz.html` |
 | ພາລິ້ງເກົ່າໄປໜ້າລາຄາ | `pirce-xpenglaos.html` |
 
