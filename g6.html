@@ -3,11 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XPENG Laos</title>
-<!-- The quiz moved to game-g6.html. This page sends old links and QR codes there, until it becomes the car's own page. -->
-<link rel="canonical" href="game-g6.html">
-<script>location.replace('game-g6.html' + location.search + location.hash);</script>
-<noscript><meta http-equiv="refresh" content="0; url=game-g6.html"></noscript>
+<title>XPENG G6 | XPENG Laos</title>
+<meta name="description" content="XPENG G6, SUV Coupe ໄຟຟ້າ 3 ລຸ້ນ. ລາຄາ, ໄລຍະທາງ, ສີ, ສະເປັກ ແລະ ນັດທົດລອງຂັບ">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPENG Laos">
+<meta property="og:title" content="XPENG G6">
+<meta property="og:description" content="XPENG G6, SUV Coupe ໄຟຟ້າ 3 ລຸ້ນ. ລາຄາ, ໄລຍະທາງ, ສີ, ສະເປັກ ແລະ ນັດທົດລອງຂັບ">
+<meta property="og:url" content="https://smpauto.la/g6">
+<meta property="og:image" content="https://smpauto.la/images/share/xpeng-g6.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPENG G6">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="images/logo/XPENG-Logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
+<script src="js/lang.js"></script>
+<link rel="stylesheet" href="css/model-page.css?v=3">
 </head>
-<body><a href="game-g6.html">ໄປໜ້າເກມ</a></body>
+<body>
+<header><div class="bar">
+  <a href="xpeng-price.html" data-home><img src="images/logo/xpeng-logo-black.svg" alt="XPENG"></a>
+  <div><button data-lang-switch></button><button id="burger"></button></div>
+</div>
+<ul id="here" data-title="G6" hidden>
+  <li><a href="#choose"><span data-l="lo">ລາຄາ ແລະ ສີ</span><span data-l="en" lang="en">Price and colour</span></a></li>
+  <li><a href="#looks"><span data-l="lo">ອອກແບບ ແລະ ຫ້ອງໂດຍສານ</span><span data-l="en" lang="en">Design and cabin</span></a></li>
+  <li><a href="#specs"><span data-l="lo">ທຽບ 3 ລຸ້ນ</span><span data-l="en" lang="en">Compare versions</span></a></li>
+  <li><a href="#safety"><span data-l="lo">ຄວາມປອດໄພ</span><span data-l="en" lang="en">Safety</span></a></li>
+  <li><a href="#app"><span data-l="lo">XPENG App</span><span data-l="en" lang="en">XPENG App</span></a></li>
+  <li><a href="#drive"><span data-l="lo">ນັດທົດລອງຂັບ</span><span data-l="en" lang="en">Book a test drive</span></a></li>
+</ul></header>
+
+<main>
+<section class="hero">
+  <div class="film"><picture><source media="(min-width:760px)" srcset="images/models/g6-hero-wide.jpg" width="1513" height="784"><img src="images/models/g6-hero-tall.jpg" alt="" width="940" height="1246" fetchpriority="high"></picture></div>
+  <div class="name"><h1>XPENG G6</h1><p>Ultra Smart Coupe SUV</p></div>
+  <div class="facts">
+    <dl id="facts"></dl>
+    <div class="acts"><a class="btn main" href="#drive"><span data-l="lo">ນັດທົດລອງຂັບ</span><span data-l="en" lang="en">Book a test drive</span></a><a class="btn" href="#choose" id="from"></a></div>
+  </div>
+</section>
+
+<section id="choose" class="grey" data-clear><div class="wrap">
+  <h2><span data-l="lo">ເລືອກ G6 ຂອງທ່ານ</span><span data-l="en" lang="en">Choose your G6</span></h2>
+  <div class="seg" id="versions"></div>
+  <div class="stage"><img id="photo" alt="" width="1100" height="480"></div>
+  <p id="color"></p>
+  <div class="colors" id="colors"></div>
+  <div class="shown" aria-live="polite"><strong id="price"></strong><span class="tag" id="status" hidden></span></div>
+  <p id="plus" hidden></p>
+  <p id="sale" hidden></p>
+  <p id="range"></p>
+  <div class="pair"><a class="btn" id="pay" data-pay><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span data-l="lo">ຄິດໄລ່ຄ່າງວດ</span><span data-l="en" lang="en">Payments</span></a><a class="btn main" id="ask" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span data-l="lo">ສອບຖາມ</span><span data-l="en" lang="en">Ask us</span></a></div>
+</div></section>
+
+<section id="seats" class="grey" data-clear>
+  <div class="pic wide" style="max-width:1152px;margin-inline:auto"><img id="seat" src="images/models/seat-g6-black.jpg" alt="" width="1152" height="558" loading="lazy"></div>
+  <div class="pick">
+    <h2><span data-l="lo">ສີເບາະ</span><span data-l="en" lang="en">Seat colour</span></h2>
+    <p class="which" id="seat-name" aria-live="polite"></p>
+    <div class="colors" id="seat-colors"></div>
+    <div class="seg" id="seat-versions"></div>
+  </div>
+</section>
+
+<section id="looks" data-clear>
+  <div class="head"><h2><span data-l="lo">ຊົງ Coupe, ກວ້າງທັງຄັນ</span><span data-l="en" lang="en">Coupe shape, room for everyone</span></h2>
+  <div class="seg" id="groups"><button type="button"><span data-l="lo">ພາຍນອກ</span><span data-l="en" lang="en">Exterior</span></button><button type="button"><span data-l="lo">ພາຍໃນ</span><span data-l="en" lang="en">Interior</span></button><button type="button"><span data-l="lo">ໃຊ້ງານ</span><span data-l="en" lang="en">Utility</span></button></div></div>
+  <div class="rail"><div id="track" tabindex="0">
+    <figure class="pic big" data-group="0"><img src="images/models/g6-side.jpg" alt="" width="898" height="634" loading="lazy"><figcaption><span data-l="lo">ຍາວ 4,753 mm, ກວ້າງ 1,920 mm, ສູງ 1,650 mm</span><span data-l="en" lang="en">4,753 mm long, 1,920 mm wide, 1,650 mm high</span></figcaption></figure>
+    <figure class="pic tall" data-group="0"><img src="images/models/g6-light.jpg" alt="" width="898" height="634" loading="lazy"><figcaption><span data-l="lo">ໄຟໜ້າ LED</span><span data-l="en" lang="en">LED headlights</span></figcaption></figure>
+    <figure class="pic big" data-group="0"><img src="images/models/g6-front.jpg" alt="" width="898" height="634" loading="lazy"><figcaption><span data-l="lo">ລໍ້ 20 ນິ້ວ ໃນທຸກລຸ້ນ</span><span data-l="en" lang="en">20-inch wheels on every version</span></figcaption></figure>
+    <figure class="pic big" data-group="0"><img src="images/models/g6-rear.jpg" alt="" width="898" height="634" loading="lazy" style="object-position:90% 50%"><figcaption><span data-l="lo">ສີສົ້ມ Fiery Orange ມີໃນລຸ້ນ Long Range</span><span data-l="en" lang="en">Fiery Orange comes on the Long Range</span></figcaption></figure>
+    <figure class="pic big" data-group="1"><img src="images/models/g6-cabin.jpg" alt="" width="898" height="634" loading="lazy"><figcaption><span data-l="lo">ຈໍ 14.96 ນິ້ວ, ໃຊ້ Apple CarPlay ແລະ Android Auto ໄດ້</span><span data-l="en" lang="en">14.96-inch screen with Apple CarPlay and Android Auto</span></figcaption></figure>
+    <figure class="pic big" data-group="1"><img src="images/models/g6-room.jpg" alt="" width="898" height="634" loading="lazy"><figcaption><span data-l="lo">ເບາະໜ້າລົມເຢັນ, ເບາະໜ້າ ແລະ ຫຼັງມີລະບົບອຸ່ນ</span><span data-l="en" lang="en">Ventilated front seats, heated front and rear</span></figcaption></figure>
+    <div class="two-up" data-group="1"><figure class="pic"><img src="images/models/g6-sound.jpg" alt="" width="898" height="634" loading="lazy"><figcaption><span data-l="lo">ລຳໂພງ XOPERA 18 ໜ່ວຍ</span><span data-l="en" lang="en">18 XOPERA speakers</span></figcaption></figure><figure class="pic"><img src="images/models/g6-console.jpg" alt="" width="898" height="634" loading="lazy"><figcaption><span data-l="lo">ສາກໂທລະສັບໄຮ້ສາຍ 50 W, 2 ບ່ອນ</span><span data-l="en" lang="en">Two 50 W wireless phone chargers</span></figcaption></figure></div>
+    <figure class="pic big" data-group="2"><img src="images/models/g6-inside.jpg" alt="" width="898" height="634" loading="lazy"><figcaption><span data-l="lo">ບ່ອນໃສ່ເຄື່ອງ 571 ລິດ, ພັບເບາະແລ້ວ 1,374 ລິດ</span><span data-l="en" lang="en">571 L of boot space, 1,374 L with the seats folded</span></figcaption></figure>
+    <figure class="pic big" data-group="2"><img src="images/models/g6-road.jpg" alt="" width="898" height="634" loading="lazy"><figcaption><span data-l="lo">ຊ່ວຍຈອດ, ຮັກສາເລນ ແລະ ເບຣກສຸກເສີນອັດຕະໂນມັດ</span><span data-l="en" lang="en">Parking and lane assist, and automatic emergency braking</span></figcaption></figure>
+  </div><button type="button" class="arrow" id="prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="arrow" id="next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+</section>
+
+<section id="power" class="full" data-clear>
+  <picture><source media="(min-width:760px)" srcset="images/models/g6-power-wide.jpg"><img src="images/models/g6-power-tall.jpg" alt="" width="1000" height="1000" loading="lazy"></picture>
+  <div class="text"><h2><span data-l="lo">0-100 km/h ໃນ 4.0 ວິນາທີ</span><span data-l="en" lang="en">0-100 km/h in 4.0 seconds</span></h2><p class="sub"><span data-l="lo">ລຸ້ນ Performance ຂັບເຄື່ອນ 4 ລໍ້. ລຸ້ນ Long Range ໄປໄດ້ໄກສຸດ <b data-km="ev"></b> km (WLTP).</span><span data-l="en" lang="en">Performance with all-wheel drive. The Long Range goes furthest, up to <b data-km="ev"></b> km (WLTP).</span></p></div>
+</section>
+
+<section id="specs" class="grey" data-clear><div class="wrap">
+  <h2><span data-l="lo">ທຽບ G6 ທັງ 3 ລຸ້ນ</span><span data-l="en" lang="en">Compare the three G6 versions</span></h2>
+  <div class="card" id="table"></div>
+  <p class="note"><span data-l="lo">ໄລຍະທາງຕົວຈິງຂຶ້ນກັບການຂັບຂີ່ ແລະ ສະພາບອາກາດ. ບາງຮູບສະແດງລົດ ຫຼື ເບາະສີອື່ນ. ລົດຂອງເຮົາເບາະໜັງສີດຳ. ກະລຸນາຢືນຢັນສະເປັກກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">Actual range depends on driving style and weather. Some pictures show other body or seat colours. Our cars have black leather seats. Please confirm specifications with our sales team.</span></p>
+  <p class="center"><a class="btn" id="versus"><span data-l="lo">ທຽບກັບລຸ້ນອື່ນ</span><span data-l="en" lang="en">Compare with other models</span></a></p>
+</div></section>
+
+<section id="charge" class="full" data-clear>
+  <picture><img src="images/models/g6-charge.jpg" alt="" width="1512" height="791" loading="lazy"></picture>
+  <div class="text"><h2><span data-l="lo">ສາກໄວ 20 ນາທີ</span><span data-l="en" lang="en">Fast charging in 20 minutes</span></h2><p class="sub"><span data-l="lo">10-80% ດ້ວຍລະບົບ 800V ແລະ ຫົວສາກ CCS2. ເວລາຈິງຂຶ້ນກັບຕູ້ສາກ.</span><span data-l="en" lang="en">10 to 80% with the 800V system and a CCS2 plug. Actual time depends on the charger.</span></p></div>
+</section>
+
+<section id="safety" data-clear><div class="wrap">
+  <h2><span data-l="lo">ປອດໄພທຸກການເດີນທາງ</span><span data-l="en" lang="en">Safety on every trip</span></h2>
+  <div class="stack">
+    <figure class="pic"><img src="images/models/g6-body.jpg" alt="" width="898" height="634" loading="lazy"><figcaption><b><span data-l="lo">ໂຄງລົດແຂງແຮງ</span><span data-l="en" lang="en">Strong body</span></b><span data-l="lo">ສ່ວນໜ້າ ແລະ ຫຼັງ ຫຼໍ່ເປັນຊິ້ນດຽວ, ພ້ອມຖົງລົມ 7 ໜ່ວຍ</span><span data-l="en" lang="en">Front and rear sections cast in one piece, with seven airbags</span></figcaption></figure>
+    <figure class="pic"><img src="images/models/g6-battery.jpg" alt="" width="898" height="634" loading="lazy"><figcaption><b><span data-l="lo">ແບັດເຕີຣີຢູ່ກາງໂຄງລົດ</span><span data-l="en" lang="en">Battery inside the frame</span></b><span data-l="lo">ຕິດຕັ້ງຢູ່ພື້ນລົດ, ລະຫວ່າງລໍ້ໜ້າ ແລະ ລໍ້ຫຼັງ</span><span data-l="en" lang="en">Set low in the floor between the front and rear wheels</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="app" data-clear><div class="wrap">
+  <div>
+    <h2><span data-l="lo">ສັ່ງງານລົດຜ່ານແອັບ “XPENG App”</span><span data-l="en" lang="en">Control your car with the “XPENG App”</span></h2>
+    <p class="sub"><span data-l="lo">ລັອກລົດ, ເປີດແອ ແລະ ເບິ່ງໄລຍະທາງທີ່ຍັງແລ່ນໄດ້ ຈາກໂທລະສັບຂອງທ່ານ</span><span data-l="en" lang="en">Lock the car, turn on the air conditioning and check your remaining range from your phone</span></p>
+    <div class="stores"><a href="https://apps.apple.com/app/id1538089870" target="_blank" rel="noopener"><img src="images/app-store.webp" width="672" height="224" alt="Download on the App Store" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.xiaopeng.globalcarinfo" target="_blank" rel="noopener"><img src="images/google-play.webp" width="756" height="224" alt="Get it on Google Play" loading="lazy"></a></div>
+  </div>
+  <img class="phones" src="images/models/l03-app.webp" width="1040" height="775" alt="XPENG App" loading="lazy">
+</div></section>
+
+<section id="drive" class="grey" data-clear><div class="wrap">
+  <h2><span data-l="lo">ນັດທົດລອງຂັບ G6</span><span data-l="en" lang="en">Book a G6 test drive</span></h2>
+  <p class="sub"><span data-l="lo">ເລືອກມື້ທີ່ສະດວກ ແລ້ວສົ່ງຫາທີມຂາຍທາງ WhatsApp. ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລາ.</span><span data-l="en" lang="en">Pick a day and send it to our sales team on WhatsApp. We will reply to confirm the time.</span></p>
+  <form onsubmit="return false">
+    <div class="two">
+      <label><span data-l="lo">ມື້</span><span data-l="en" lang="en">Day</span><select id="day"></select></label>
+      <label><span data-l="lo">ເວລາ</span><span data-l="en" lang="en">Time</span><select id="time"></select></label>
+    </div>
+    <div class="two">
+      <div><label><span data-l="lo">ຊື່</span><span data-l="en" lang="en">Name</span><input id="lead-name" autocomplete="name" maxlength="80" required aria-describedby="name-warn"></label>
+      <p class="warn" id="name-warn" role="status" hidden><span data-l="lo">ກະລຸນາໃສ່ຊື່</span><span data-l="en" lang="en">Please enter your name</span></p></div>
+      <div><label><span data-l="lo">ເບີໂທ</span><span data-l="en" lang="en">Phone</span><input id="lead-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="020 XXXX XXXX" required aria-describedby="lead-warn"></label>
+      <p class="warn" id="lead-warn" role="status" hidden><span data-l="lo">ກະລຸນາໃສ່ເບີໂທໃຫ້ຖືກຕ້ອງ</span><span data-l="en" lang="en">Please enter a valid phone number</span></p></div>
+    </div>
+    <a class="btn main" id="book" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span data-l="lo">ສົ່ງທາງ WhatsApp</span><span data-l="en" lang="en">Send on WhatsApp</span></a>
+    <a class="more" href="test-drive.html"><span data-l="lo">ຢາກທົດລອງຂັບລຸ້ນອື່ນ</span><span data-l="en" lang="en">Test drive another model</span></a>
+  </form>
+</div></section>
+</main>
+
+<div id="side" class="away"><a href="#drive"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="13" r="2"/><path d="M3 10.5c5.5-3 12.5-3 18 0M10.2 14 6.5 19.7M13.8 14l3.7 5.7"/></svg><span data-l="lo">ທົດລອງຂັບ</span><span data-l="en" lang="en">Test drive</span></a><a data-pay><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span data-l="lo">ຄ່າງວດ</span><span data-l="en" lang="en">Payments</span></a></div>
+
+<footer><div class="wrap">
+  <img src="images/logo/xpeng-logo-white.svg" alt="XPENG Laos">
+  <nav><a class="tel" id="tel"></a><a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" rel="noopener">Facebook</a><a href="xpeng-price.html" data-home><span data-l="lo">ລາຄາທຸກລຸ້ນ</span><span data-l="en" lang="en">All prices</span></a><a href="game-g6.html"><span data-l="lo">ຫຼິ້ນເກມ G6</span><span data-l="en" lang="en">G6 quiz</span></a></nav>
+</div></footer>
+
+<script src="js/xpeng-prices.js?v=39"></script>
+<script src="js/xpeng-specs.js?v=3"></script>
+<script src="js/register-config.js"></script>
+<script src="js/live-prices.js"></script>
+<script src="js/register-core.js"></script>
+<script src="js/leads.js" data-brand="xpeng"></script>
+<script src="js/test-drive.js?v=5"></script>
+<script src="js/xpeng-stock.js"></script>
+<script src="js/xpeng-menu.js?v=2"></script>
+<script>
+  window.MODEL_PAGE = {
+    photos: 'g6', color: 'Fiery Orange', versus: 'l03.2',
+    facts: ({ electric, t }) => [
+      [electric, 'km', t('Long Range (WLTP)', 'Long Range (WLTP)')],
+      ['20', t('ນາທີ', 'min'), t('ສາກໄວ 10-80%', 'Fast charge 10-80%')],
+      ['4.0', t('ວິນາທີ', 's'), t('0-100, Performance', '0-100, Performance')]
+    ],
+    rows: ({ of, all, model, versions }) => [
+      ['ໄລຍະທາງ (WLTP)', 'Range (WLTP)', versions.map(v => `${v.range} km`), 'high'],
+      ...model.compare.map(([lo, en, cells]) => [lo, en, cells, en === 'Drive' ? '' : en === '0-100 km/h' ? 'low' : 'high']),
+      ['ສາກໄວ 10-80%', 'Fast charging 10-80%', of('charge')],
+      ['ລໍ້', 'Wheels', of('wheels')],
+      ['ບ່ອນນັ່ງ', 'Seats', of('seats')],
+      ['ຈໍກາງ', 'Centre screen', of('screen')],
+      ['ຖົງລົມ', 'Airbags', of('airbags')],
+      ['ຍາວ x ກວ້າງ x ສູງ', 'Length x width x height', all('4,753 x 1,920 x 1,650 mm')],
+      ['ໄລຍະຫ່າງລໍ້ໜ້າ-ຫຼັງ', 'Wheelbase', all('2,890 mm')]
+    ]
+  };
+</script>
+<script src="js/model-page.js?v=9"></script>
+</body>
 </html>

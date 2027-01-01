@@ -399,7 +399,7 @@ window.XPENG_PRICES = {
           ...GX_INCLUDES
         ] }
     ] },
-    { name: 'G6', type: 'SUV', testDrive: true, ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, interiors: [{ name: 'Black Leather', image: 'seat-g6-black', color: '#2b2b2e' }], photos: 'g6', side: 'side-g6', compare: [
+    { name: 'G6', type: 'SUV', testDrive: true, page: 'g6.html', ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, interiors: [{ name: 'Black Leather', image: 'seat-g6-black', color: '#2b2b2e' }], photos: 'g6', side: 'side-g6', compare: [
       ['ແບັດເຕີຣີ', 'Battery', ['66 kWh', '87.5 kWh', '87.5 kWh']],
       ['0-100 km/h', '0-100 km/h', [['6.6 ວິນາທີ', '6.6 s'], ['6.2 ວິນາທີ', '6.2 s'], ['4.0 ວິນາທີ', '4.0 s']]],
       ['ແຮງມ້າ', 'Horsepower', ['258', '286', '476']],
