@@ -528,7 +528,7 @@ window.XPENG_PRICES = {
     ] },
 
     // MPV
-    { name: 'New X9', type: 'MPV', testDrive: true, ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, interiors: [{ name: 'Moon Shadow Coffee', image: 'seat-x9-moon-shadow-coffee', color: '#85705f' }, { name: 'Cosmic Gray', image: 'seat-x9-cosmic-gray', color: '#dfe0e3' }, { name: 'Cloud Rose Brown', image: 'seat-x9-cloud-rose-brown', color: 'linear-gradient(150deg,#dcd8d2 49.5%,#5b3a3a 50.5%)' }], photos: 'x9', side: 'side-x9', compare: [
+    { name: 'New X9', type: 'MPV', testDrive: true, page: 'x9.html', ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, interiors: [{ name: 'Moon Shadow Coffee', image: 'seat-x9-moon-shadow-coffee', color: '#85705f' }, { name: 'Cosmic Gray', image: 'seat-x9-cosmic-gray', color: '#dfe0e3' }, { name: 'Cloud Rose Brown', image: 'seat-x9-cloud-rose-brown', color: 'linear-gradient(150deg,#dcd8d2 49.5%,#5b3a3a 50.5%)' }], photos: 'x9', side: 'side-x9', compare: [
       ['ໄລຍະທາງໄຟຟ້າລ້ວນ (CLTC)', 'Electric-only range (CLTC)', ['665 km', '750 km', '452 km']],
       ['ແບັດເຕີຣີ', 'Battery', ['94.8 kWh', '110 kWh', '63.3 kWh']],
       ['ເຄື່ອງປັ່ນໄຟ', 'Generator', [false, false, '1.5T']],
