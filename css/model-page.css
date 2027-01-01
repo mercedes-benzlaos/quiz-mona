@@ -93,6 +93,15 @@ header.over .bar a img:first-child, header:not(.over) .bar a img + img { opacity
 .colors button { width:52px; height:52px; padding:8px; border:0; background:none; cursor:pointer; }
 .colors button::before { content:''; display:block; width:36px; height:36px; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px #0000002e; }
 .colors button[aria-pressed=true]::before { outline:2px solid var(--ink); outline-offset:3px; }
+.wheels { display:grid; grid-template-columns:1fr 1fr; gap:8px; max-width:520px; margin:14px auto 4px; }
+.wheels[hidden] { display:none; }
+.wheels button { display:flex; align-items:center; gap:10px; min-width:0; padding:10px; border:1px solid #d9d9d9; border-radius:14px; background:#fff; color:var(--ink); font:inherit; line-height:1.35; text-align:left; cursor:pointer; transition:border-color .2s,box-shadow .2s; }
+.wheels button[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.wheels img { flex:none; width:48px; height:48px; border-radius:50%; }
+.wheels span { min-width:0; }
+.wheels b { display:block; font-size:.95rem; font-weight:600; }
+.wheels small { color:var(--muted); font-size:.875rem; }
+@media (max-width:374px) { .wheels button { gap:7px; padding:8px; } .wheels img { width:38px; height:38px; } .wheels b { font-size:.875rem; } }
 #color { margin-bottom:6px; text-align:center; font-weight:600; }
 .pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:520px; margin:22px auto 0; }
 .pair .btn { padding-inline:10px; }
