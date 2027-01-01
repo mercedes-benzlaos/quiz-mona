@@ -60,6 +60,23 @@
     }));
   }
 
+  // Show another seat picture: the old one stays on top and fades away once the new one is ready.
+  function seatPhoto(src) {
+    const photo = $('seat');
+    if (photo.getAttribute('src') === src) return;
+    const box = photo.parentElement, old = photo.complete && photo.naturalWidth && !matchMedia('(prefers-reduced-motion:reduce)').matches && photo.cloneNode();
+    box.querySelectorAll('.old').forEach(i => i.remove());
+    photo.src = src;
+    if (!old) return;
+    old.removeAttribute('id'); old.alt = ''; old.className = 'old';
+    photo.after(old);
+    photo.decode().catch(() => {}).then(() => {
+      old.addEventListener('transitionend', () => old.remove());
+      old.getBoundingClientRect(); old.style.opacity = 0;
+      setTimeout(() => old.remove(), 900);
+    });
+  }
+
   function paint() {
     // Until the visitor chooses, show a car that is ready to go, if there is one.
     if (XS.known && !touched && !XS.ready(model, version, color, null)) {
@@ -102,20 +119,22 @@
     if (!seatTouched) seat = (XS.knowsSeats && seatList.find(i => XS.hasSeat(model, version, color, i))) || seatList.find(i => i.name === page.seat) || seatList[0];
     $('seats').hidden = !seat;
     if (seat) {
-      const src = `images/models/${seat.image}.jpg`;
-      if ($('seat').getAttribute('src') !== src) $('seat').src = src;
+      seatPhoto(`images/models/${seat.image}.jpg`);
       $('seat').alt = t(`ພາຍໃນ XPENG ${model.name}, ເບາະ ${seat.name}`, `XPENG ${model.name} interior, ${seat.name} seats`);
-      $('seat-name').textContent = seat.name;
-      // A single seat colour is named on the picture itself; more than one gets buttons below it.
-      $('seats').classList.toggle('one', seatList.length < 2);
-      const tag = $('seats').querySelector('.seat-tag') || $('seat').parentElement.appendChild(Object.assign(document.createElement('p'), { className: 'seat-tag' }));
-      tag.style.setProperty('--c', seat.color);
-      tag.textContent = seat.name;
-      keep($('seat-colors'), seatList.map(i => {
-        const b = option({ title: i.name }, i === seat, () => { seat = i; seatTouched = true; });
-        b.style.setProperty('--c', i.color); b.setAttribute('aria-label', i.name);
-        return b;
-      }));
+      // The buttons stay in place between colours, so that they can move. A single colour is only named.
+      const box = $('seat-colors'), names = seatList.map(i => i.name).join();
+      if (box.dataset.names !== names) {
+        box.dataset.names = names;
+        box.classList.toggle('one', seatList.length < 2);
+        box.replaceChildren(...seatList.map(i => {
+          const b = el(seatList.length < 2 ? 'p' : 'button', seatList.length < 2 ? {} : { type: 'button', onclick: () => { seat = i; seatTouched = touched = true; paint(); } });
+          b.style.setProperty('--c', i.color);
+          b.append(el('span', {}, el('b', {}, i.name)));
+          if (seatList.length > 1) b.setAttribute('aria-label', i.name);
+          return b;
+        }));
+      }
+      if (seatList.length > 1) [...box.children].forEach((b, n) => b.setAttribute('aria-pressed', seatList[n] === seat));
     }
 
     const here = XS.known && XS.ready(model, version, color, seatTouched ? seat : null);

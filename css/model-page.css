@@ -97,15 +97,25 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 .pic b { display:block; font-size:1.3rem; line-height:1.4; font-weight:600; }
 .wide { aspect-ratio:4/3; }
 @media (min-width:760px) { .wide { aspect-ratio:auto; height:min(60vw,720px); } .pic b { font-size:1.5rem; } }
-.pick { padding:26px 20px 44px; text-align:center; }
-.pick h2 { font-size:1.5rem; }
-.pick .which { margin:10px 0 6px; font-weight:600; }
 #seats { padding:0; }
-.seat-tag { display:none; }
-#seats.one .pick { display:none; }
-#seats.one .seat-tag { position:absolute; left:20px; bottom:17px; display:flex; align-items:center; gap:7px; margin:0; padding:9px 14px 9px 9px; border-radius:99px; background:#1212176b; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); color:#fff; font-size:1.1rem; font-weight:700; line-height:1.4; }
-.seat-tag::before { content:''; flex:none; width:30px; height:30px; border-radius:50%; background:url(../images/models/leather.png) center/cover,var(--c); background-blend-mode:hard-light; }
-@media (min-width:760px) { #seats.one .seat-tag { left:64px; bottom:48px; gap:16px; padding:14px 22px 14px 14px; font-size:1.5rem; } }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.old { position:absolute; inset:0; transition:opacity .6s ease; }
+#seat-colors { position:absolute; left:20px; bottom:17px; max-width:calc(100% - 40px); display:flex; gap:4px; padding:5px; border-radius:99px; background:#1212176b; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+#seat-colors > * { display:flex; align-items:center; min-width:0; margin:0; padding:7px; border:0; background:none; color:#fff; font:inherit; font-size:1.1rem; line-height:1.3; text-align:left; }
+#seat-colors button { cursor:pointer; }
+#seat-colors > *::before { content:''; flex:none; width:30px; height:30px; border-radius:50%; background:url(../images/models/leather.png) center/cover,var(--c); background-blend-mode:hard-light; transition:box-shadow .35s ease; }
+#seat-colors button[aria-pressed=true]::before { box-shadow:0 0 0 5px #fff; }
+#seat-colors button:focus-visible { outline:2px solid #fff; outline-offset:-1px; border-radius:99px; }
+/* The name slides open next to the chosen colour and pushes the other colours along. */
+#seat-colors span { display:grid; grid-template-columns:0fr; min-width:0; opacity:0; transition:grid-template-columns .5s cubic-bezier(.3,.8,.3,1),opacity .3s; }
+#seat-colors b { min-width:0; overflow:hidden; font-size:inherit; font-weight:700; line-height:inherit; white-space:nowrap; }
+#seat-colors b::before { content:''; display:inline-block; width:13px; }
+#seat-colors button[aria-pressed=true] span, #seat-colors.one span { grid-template-columns:1fr; opacity:1; }
+#seat-colors.one b { padding-right:7px; }
+#seat-colors.one b::before { width:7px; }
+@media (max-width:374px) { #seat-colors { left:12px; bottom:12px; max-width:calc(100% - 24px); gap:0; } #seat-colors > * { font-size:.9rem; } }
+@media (min-width:760px) { #seat-colors { left:64px; bottom:48px; gap:10px; padding:9px; } #seat-colors > * { font-size:1.5rem; } #seat-colors b::before, #seat-colors.one b::before { width:16px; } }
+@media (prefers-reduced-motion:reduce) { #seat-colors *, #seat-colors *::before { transition:none; } }
 #seats .pic::after { content:none; }
 
 /* Swipe through the pictures */
