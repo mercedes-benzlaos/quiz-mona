@@ -169,37 +169,102 @@
   document.addEventListener('langchange', () => { names(); films.forEach(f => label(f.querySelector('.stop'))); paint(); });
 
   function turntable() {
-    // Turntable: 36 pictures, ten degrees apart. They load when the visitor comes near.
-    const spin = $('spin'), paper = spin.getContext('2d'), views = [], TURN = 36;
-    let view = 31, turning = 0;
-    const draw = () => { if (views[view]?.complete && views[view].naturalWidth) { paper.clearRect(0, 0, spin.width, spin.height); paper.drawImage(views[view], 0, 0); } spin.setAttribute('aria-valuenow', view * 10); };
-    const turn = by => { view = ((view + by) % TURN + TURN) % TURN; draw(); };
-    const load = n => { const i = new Image(); i.onload = () => { if (n === view) draw(); }; i.src = `images/models/${model.photos}-360/${String(n).padStart(2, '0')}.webp?v=2`; views[n] = i; return i; };
-    const rest = () => { clearInterval(turning); turning = 0; };
-    new IntersectionObserver(([e], me) => {
+    // Turntable: 72 pictures, five degrees apart. The even ones are XPENG's own, the odd ones are worked out in
+    // between and only show while the car moves. Pictures are unpacked before use, so turning never waits for them.
+    const TURN = 72, START = 62, spin = $('spin'), paper = spin.getContext('2d'), views = [];
+    const calm = matchMedia('(prefers-reduced-motion:reduce)');
+    let at = START, goal = START, speed = 0, shown = -1, frame = 0, last = 0, hold = null, tour = null;
+
+    // Phones get smaller copies, which keeps memory low.
+    const full = [spin.width, spin.height], scale = Math.min(1, (spin.clientWidth || full[0]) * Math.min(devicePixelRatio || 1, 2) / full[0]);
+    spin.width = Math.round(full[0] * scale); spin.height = Math.round(full[1] * scale);
+
+    function draw(force) {
+      let n = ((Math.round(at) % TURN) + TURN) % TURN;
+      if (!views[n]) n = (n + 1) % TURN & ~1;
+      if (!views[n] || (n === shown && !force)) return;
+      shown = n;
+      paper.clearRect(0, 0, spin.width, spin.height);
+      paper.drawImage(views[n], 0, 0, spin.width, spin.height);
+      spin.setAttribute('aria-valuenow', n * 5);
+    }
+    async function load(n) {
+      const i = new Image();
+      i.src = `images/models/${model.photos}-spin/${String(n).padStart(2, '0')}.webp`;
+      try {
+        await i.decode();
+        views[n] = self.createImageBitmap ? await createImageBitmap(i, { resizeWidth: spin.width, resizeHeight: spin.height, resizeQuality: 'high' }).catch(() => i) : i;
+      } catch (e) { return; }
+      if (n === ((Math.round(at) % TURN) + TURN) % TURN || shown < 0) draw(true);
+    }
+
+    function step(now) {
+      const dt = Math.min(now - last, 50) / 16.7;
+      last = now;
+      if (tour) {
+        const p = Math.min((now - tour.at) / 4200, 1);
+        at = goal = START + TURN * (p < .5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2);
+        if (p === 1) { at = goal = START; tour = null; }
+      } else if (!hold) {
+        // Let go: the car keeps turning, slows down and stops on one of the real pictures.
+        goal += speed * dt;
+        speed *= .94 ** dt;
+        if (Math.abs(speed) < .06) { speed = 0; goal = Math.round(goal / 2) * 2; }
+      }
+      at += (goal - at) * (1 - .6 ** dt);
+      if (Math.abs(goal - at) < .02) at = goal;
+      draw();
+      frame = tour || hold || speed || at !== goal ? requestAnimationFrame(step) : 0;
+    }
+    const run = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); } };
+
+    new IntersectionObserver(async ([e], me) => {
       if (!e.isIntersecting) return;
       me.disconnect();
-      load(view);
-      for (let n = 1; n < TURN; n++) load((view + n) % TURN);
+      await load(START);
+      const order = [...Array(TURN).keys()].map(n => (START + n) % TURN), even = order.filter(n => n % 2 === 0);
+      await Promise.all(even.map(load));
+      spin.ready = true;
+      begin();
+      order.filter(n => n % 2).forEach(load);
     }, { rootMargin: '900px 0px' }).observe(spin);
+
     // One slow turn the first time it is seen, to show that it moves.
-    new IntersectionObserver(([e], me) => {
-      if (!e.isIntersecting) return rest();
-      Promise.all(views.map(i => i?.decode().catch(() => {}))).then(() => {
-        if (me.done || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-        me.done = true;
-        let left = TURN;
-        turning = setInterval(() => { turn(1); if (!--left) rest(); }, 90);
-      });
+    let seen = false, done = false;
+    function begin() {
+      if (done || !seen || !spin.ready || hold || calm.matches) return;
+      done = true;
+      tour = { at: performance.now() };
+      run();
+    }
+    new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (seen) begin(); else if (tour) { tour = null; at = goal = START; draw(); }
     }, { threshold: .6 }).observe(spin);
-    let from = null;
-    spin.addEventListener('pointerdown', e => { rest(); from = e.clientX; spin.setPointerCapture(e.pointerId); });
-    spin.addEventListener('pointermove', e => {
-      if (from === null) return;
-      const step = Math.max(spin.clientWidth / TURN, 9), by = Math.trunc((from - e.clientX) / step);
-      if (by) { turn(by); from -= by * step; }
+
+    spin.addEventListener('pointerdown', e => {
+      tour = null; done = true; speed = 0; goal = at;
+      hold = { x: e.clientX, t: e.timeStamp };
+      spin.setPointerCapture(e.pointerId);
     });
-    ['pointerup', 'pointercancel'].forEach(x => spin.addEventListener(x, () => { from = null; }));
-    spin.addEventListener('keydown', e => { const by = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (by) { e.preventDefault(); rest(); turn(by); } });
+    spin.addEventListener('pointermove', e => {
+      if (!hold) return;
+      const by = (hold.x - e.clientX) * TURN / Math.max(spin.clientWidth, 560), dt = Math.max(e.timeStamp - hold.t, 1);
+      goal += by;
+      speed = speed * .6 + Math.max(-3, Math.min(3, by / dt * 16.7)) * .4;
+      hold = { x: e.clientX, t: e.timeStamp };
+      run();
+    });
+    ['pointerup', 'pointercancel'].forEach(x => spin.addEventListener(x, e => {
+      if (!hold) return;
+      // A finger that rested before letting go does not throw the car.
+      if (e.timeStamp - hold.t > 80 || calm.matches) speed = 0;
+      hold = null;
+      run();
+    }));
+    spin.addEventListener('keydown', e => {
+      const by = { ArrowLeft: 2, ArrowRight: -2 }[e.key];
+      if (by) { e.preventDefault(); tour = null; done = true; speed = 0; goal = Math.round(goal / 2) * 2 + by; run(); }
+    });
   }
 })();
