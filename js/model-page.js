@@ -129,7 +129,7 @@
   // Films come from XPENG's own server and start by themselves, as on xpeng.com. A play button takes over
   // when the browser refuses to start them (an iPhone saving power) or the visitor has data saving on.
   const tall = matchMedia('(max-width:759px)'), auto = !navigator.connection?.saveData;
-  const films = [...document.querySelectorAll('.film')];
+  const films = [...document.querySelectorAll('.film[data-film]')];
   const label = b => b.setAttribute('aria-label', b.classList.contains('off') ? t('ຫຼິ້ນວິດີໂອ', 'Play film') : t('ຢຸດວິດີໂອ', 'Pause film'));
   const offer = f => { const stop = f.querySelector('.stop'); stop.classList.add('off', 'first'); stop.hidden = false; label(stop); };
   const start = f => {
