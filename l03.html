@@ -66,10 +66,15 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 /* The film lies over the picture and fades in once it really plays. */
 .film video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s; }
 .film video.on { opacity:1; }
-.stop { position:absolute; z-index:2; right:14px; bottom:26vw; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:#0006; color:#fff; cursor:pointer; }
+.stop { position:absolute; z-index:2; right:14px; bottom:10vw; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:#0006; color:#fff; cursor:pointer; }
 .stop:hover { background:#000b; }
 .stop svg { width:20px; height:20px; fill:currentColor; }
 .stop .go, .stop.off .hold { display:none; } .stop.off .go { display:block; }
+.stop > span { display:none; }
+/* Before the first play the button says what it does. */
+.stop.first { display:flex; align-items:center; gap:8px; width:auto; padding:0 18px 0 14px; border-radius:99px; background:#000a; font:inherit; font-size:.95rem; font-weight:600; }
+.stop.first[hidden] { display:none; }
+.stop.first > span { display:block; }
 .film::after { content:''; position:absolute; inset:0; background:linear-gradient(#0a1420b0,#0a142000 34%); }
 .name { position:absolute; z-index:1; top:34px; left:16px; right:16px; }
 .name h1 { font-size:clamp(3.4rem,17vw,6.5rem); line-height:1; font-weight:600; letter-spacing:-.02em; }
@@ -172,7 +177,7 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 #air .film { margin-top:28px; background:#120c18; }
 #air .film::after { display:none; }
 #air .film picture img { height:auto; min-height:0; aspect-ratio:16/9; max-height:calc(100vh - 64px); object-fit:cover; object-position:50% 70%; }
-#air .stop { bottom:14px; }
+#air .stop { top:14px; bottom:auto; }
 .stack { display:grid; gap:16px; margin-top:28px; }
 .stack .pic { aspect-ratio:8/7; }
 #charge .pic { margin-top:28px; }
@@ -230,7 +235,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 
 <main>
 <section class="hero">
-  <div class="film" data-film="46b4dd7bd03a45b0aa85d7bf1b20397a" data-tall="87c6462eaa79443f9a4fbd981ec44ec3"><picture><source media="(min-width:760px)" srcset="images/models/l03-hero-wide.jpg" width="1500" height="778"><img src="images/models/l03-hero-tall.jpg" alt="" width="940" height="1246" fetchpriority="high"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
+  <div class="film" data-film="46b4dd7bd03a45b0aa85d7bf1b20397a" data-tall="87c6462eaa79443f9a4fbd981ec44ec3"><picture><source media="(min-width:760px)" srcset="images/models/l03-hero-wide.jpg" width="1500" height="778"><img src="images/models/l03-hero-tall.jpg" alt="" width="940" height="1246" fetchpriority="high"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><span data-l="lo">ຫຼິ້ນວິດີໂອ</span><span data-l="en" lang="en">Play film</span></span></button></div>
   <div class="name"><h1>XPENG L03</h1><p>Next-Gen AI SUV Coupe</p></div>
   <div class="facts">
     <dl id="facts"></dl>
@@ -275,7 +280,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 <section id="air">
   <div class="wrap"><h2><span data-l="lo">ລູ່ລົມ Cd 0.228</span><span data-l="en" lang="en">Slippery shape, Cd 0.228</span></h2>
   <p class="sub"><span data-l="lo">ລົມໄຫຼຜ່ານໂຕລົດໄດ້ດີ, ຈຶ່ງງຽບກວ່າ ແລະ ປະຢັດໄຟກວ່າ.</span><span data-l="en" lang="en">Air flows past with less resistance, for a quieter drive that uses less energy.</span></p></div>
-  <div class="film" data-film="9a38d4046d9140609ae26ed51a6a90a6"><picture><img src="images/models/l03-side.jpg" alt="" width="1200" height="895" loading="lazy"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
+  <div class="film" data-film="9a38d4046d9140609ae26ed51a6a90a6"><picture><img src="images/models/l03-side.jpg" alt="" width="1200" height="895" loading="lazy"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><span data-l="lo">ຫຼິ້ນວິດີໂອ</span><span data-l="en" lang="en">Play film</span></span></button></div>
 </section>
 
 <section id="specs" class="grey" data-clear><div class="wrap">
@@ -483,22 +488,28 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   const names = () => { track.setAttribute('aria-label', t('ຮູບ L03', 'L03 pictures')); $('prev').setAttribute('aria-label', t('ຮູບກ່ອນ', 'Previous picture')); $('next').setAttribute('aria-label', t('ຮູບຕໍ່ໄປ', 'Next picture')); };
   names();
 
-  // Films come from XPENG's own server. Without them, on a slow line, or when the visitor asks for
-  // less data or less movement, the picture underneath simply stays.
+  // Films come from XPENG's own server and are large (15 to 19 MB). They start by themselves only on
+  // wide screens; phones, slow lines and visitors who ask for less movement get a play button.
   const line = navigator.connection || {}, tall = matchMedia('(max-width:759px)');
-  const films = matchMedia('(prefers-reduced-motion:reduce)').matches || line.saveData || /2g|3g/.test(line.effectiveType) ? [] : [...document.querySelectorAll('.film')];
-  const seen = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
-    const video = target.querySelector('video');
-    if (!isIntersecting) return video.pause();
-    if (!video.src) video.src = `https://s-cdn.xpeng.com/commoncms/prod/2026-10-29/${tall.matches && target.dataset.tall || target.dataset.film}.mp4`;
-    if (!target.querySelector('.stop').classList.contains('off')) video.play().catch(() => {});
+  const auto = !tall.matches && !matchMedia('(prefers-reduced-motion:reduce)').matches && !line.saveData && !/2g|3g/.test(line.effectiveType);
+  const films = [...document.querySelectorAll('.film')];
+  const label = b => b.setAttribute('aria-label', b.classList.contains('off') ? t('ຫຼິ້ນວິດີໂອ', 'Play film') : t('ຢຸດວິດີໂອ', 'Pause film'));
+  const start = f => {
+    const video = f.querySelector('video');
+    if (!video.src) video.src = `https://s-cdn.xpeng.com/commoncms/prod/2026-10-29/${tall.matches && f.dataset.tall || f.dataset.film}.mp4`;
+    video.play().catch(() => {});
+  };
+  const seen = new IntersectionObserver(list => list.forEach(({ target: f, isIntersecting }) => {
+    if (!isIntersecting) f.querySelector('video').pause();
+    else if (!f.querySelector('.stop').classList.contains('off')) start(f);
   }), { threshold: .25 });
-  const label = b => b.setAttribute('aria-label', b.classList.contains('off') ? t('ຫຼິ້ນວິດີໂອ', 'Play the film') : t('ຢຸດວິດີໂອ', 'Pause the film'));
   films.forEach(f => {
     const video = f.querySelector('video'), stop = f.querySelector('.stop');
     video.muted = true;
+    if (!auto) { stop.classList.add('off', 'first'); stop.hidden = false; }
     video.addEventListener('playing', () => { video.classList.add('on'); stop.hidden = false; });
-    stop.onclick = () => { stop.classList.toggle('off') ? video.pause() : video.play().catch(() => {}); label(stop); };
+    video.addEventListener('error', () => { stop.hidden = true; });
+    stop.onclick = () => { stop.classList.remove('first'); stop.classList.toggle('off') ? video.pause() : start(f); label(stop); };
     label(stop); seen.observe(f);
   });
 
