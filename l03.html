@@ -60,8 +60,17 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 
 /* First screen */
 .hero { position:relative; padding:0; background:#0c0a0c; color:#fff; text-align:center; isolation:isolate; overflow:hidden; }
-.hero picture img { width:100%; height:auto; }
-.hero picture::after { content:''; position:absolute; inset:0; background:linear-gradient(#0a1420b0,#0a142000 34%); }
+.film { position:relative; overflow:hidden; }
+.film picture { display:block; }
+.film picture img { width:100%; height:auto; }
+/* The film lies over the picture and fades in once it really plays. */
+.film video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s; }
+.film video.on { opacity:1; }
+.stop { position:absolute; z-index:2; right:14px; bottom:26vw; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:#0006; color:#fff; cursor:pointer; }
+.stop:hover { background:#000b; }
+.stop svg { width:20px; height:20px; fill:currentColor; }
+.stop .go, .stop.off .hold { display:none; } .stop.off .go { display:block; }
+.film::after { content:''; position:absolute; inset:0; background:linear-gradient(#0a1420b0,#0a142000 34%); }
 .name { position:absolute; z-index:1; top:34px; left:16px; right:16px; }
 .name h1 { font-size:clamp(3.4rem,17vw,6.5rem); line-height:1; font-weight:600; letter-spacing:-.02em; }
 .name p { margin-top:10px; font-size:1.15rem; }
@@ -77,8 +86,9 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 .hero .btn.main, .hero .btn:hover { border-color:#fff; background:#fff; color:var(--ink); }
 .hero .btn.main:hover { border-color:#beff55; background:#beff55; }
 @media (min-width:760px) {
-  .hero picture img { height:min(calc(100vh - 210px),50vw); min-height:420px; object-fit:cover; object-position:50% 62%; }
-  .hero picture::after { background:linear-gradient(#0a1420b3,#0a142000 46%); }
+  .stop { right:24px; bottom:100px; }
+  .film picture img { height:min(calc(100vh - 210px),50vw); min-height:420px; object-fit:cover; object-position:50% 62%; }
+  .film::after { background:linear-gradient(#0a1420b3,#0a142000 46%); }
   .facts { margin-top:-90px; padding:78px 24px 36px; background:linear-gradient(#0c0a0c00,#0c0a0c 88px); }
 }
 
@@ -158,13 +168,15 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 .center { margin-top:22px; text-align:center; }
 @media (min-width:760px) { .card { padding:28px 32px; } .row { grid-template-columns:1.1fr repeat(3,1fr); gap:12px; align-items:center; margin-top:12px; } .row h3 { grid-column:1; margin:0; text-align:left; font-size:1.05rem; font-weight:400; } .top { margin:0 -32px; padding-inline:32px; } .top > :first-child { grid-column:2; } .top b { font-size:1.1rem; } .cell { min-height:52px; border-radius:26px; } }
 
+#air { padding-bottom:0; }
+#air .film { margin-top:28px; background:#120c18; }
+#air .film::after { display:none; }
+#air .film picture img { height:auto; min-height:0; aspect-ratio:16/9; max-height:calc(100vh - 64px); object-fit:cover; object-position:50% 70%; }
+#air .stop { bottom:14px; }
 .stack { display:grid; gap:16px; margin-top:28px; }
 .stack .pic { aspect-ratio:8/7; }
 #charge .pic { margin-top:28px; }
 @media (min-width:760px) { .stack { grid-template-columns:1fr 1fr; } .stack .pic { aspect-ratio:4/3; } }
-.plain { margin:20px 0 0; padding:0; list-style:none; text-align:center; }
-.plain li { padding:12px 0; border-bottom:1px solid var(--line); }
-@media (min-width:760px) { .plain { display:grid; grid-template-columns:1fr 1fr; column-gap:16px; } }
 
 /* Two shortcuts on the edge of the screen; they step aside where they would cover something. */
 #side { position:fixed; z-index:4; right:0; bottom:calc(110px + env(safe-area-inset-bottom)); display:grid; border-radius:12px 0 0 12px; background:#f4f4f4f2; box-shadow:0 1px 8px #0003; transition:transform .25s,visibility .25s; }
@@ -218,7 +230,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 
 <main>
 <section class="hero">
-  <picture><source media="(min-width:760px)" srcset="images/models/l03-hero-wide.jpg" width="1500" height="778"><img src="images/models/l03-hero-tall.jpg" alt="" width="940" height="1246" fetchpriority="high"></picture>
+  <div class="film" data-film="46b4dd7bd03a45b0aa85d7bf1b20397a" data-tall="87c6462eaa79443f9a4fbd981ec44ec3"><picture><source media="(min-width:760px)" srcset="images/models/l03-hero-wide.jpg" width="1500" height="778"><img src="images/models/l03-hero-tall.jpg" alt="" width="940" height="1246" fetchpriority="high"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
   <div class="name"><h1>XPENG L03</h1><p>Next-Gen AI SUV Coupe</p></div>
   <div class="facts">
     <dl id="facts"></dl>
@@ -260,10 +272,16 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   </div><button type="button" class="arrow" id="prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="arrow" id="next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
 </section>
 
+<section id="air">
+  <div class="wrap"><h2><span data-l="lo">ລູ່ລົມ Cd 0.228</span><span data-l="en" lang="en">Slippery shape, Cd 0.228</span></h2>
+  <p class="sub"><span data-l="lo">ລົມໄຫຼຜ່ານໂຕລົດໄດ້ດີ, ຈຶ່ງງຽບກວ່າ ແລະ ປະຢັດໄຟກວ່າ.</span><span data-l="en" lang="en">Air flows past with less resistance, for a quieter drive that uses less energy.</span></p></div>
+  <div class="film" data-film="9a38d4046d9140609ae26ed51a6a90a6"><picture><img src="images/models/l03-side.jpg" alt="" width="1200" height="895" loading="lazy"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
+</section>
+
 <section id="specs" class="grey" data-clear><div class="wrap">
   <h2><span data-l="lo">ທຽບ L03 ທັງ 3 ລຸ້ນ</span><span data-l="en" lang="en">Compare the three L03 versions</span></h2>
   <div class="card" id="table"></div>
-  <p class="note"><span data-l="lo">✓ ມີ, – ບໍ່ມີ. REEV ມີເຄື່ອງປັ່ນໄຟໃນລົດ, ໄລຍະທາງລວມທັງໄຟຟ້າ ແລະ ນ້ຳມັນ. ໄລຍະທາງຕົວຈິງຂຶ້ນກັບການຂັບຂີ່ ແລະ ສະພາບອາກາດ. ຮູບອາດຕ່າງຈາກລົດຈິງ, ກະລຸນາຢືນຢັນສະເປັກກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">✓ yes, – no. REEV has an on-board generator and its range combines battery and fuel. Actual range depends on driving style and weather. Pictures may differ from the car, please confirm specifications with our sales team.</span></p>
+  <p class="note"><span data-l="lo">✓ ມີ, – ບໍ່ມີ. REEV ມີເຄື່ອງປັ່ນໄຟໃນລົດ, ໄລຍະທາງລວມທັງໄຟຟ້າ ແລະ ນ້ຳມັນ. ໄລຍະທາງຕົວຈິງຂຶ້ນກັບການຂັບຂີ່ ແລະ ສະພາບອາກາດ. Cd ແມ່ນຄ່າທົດສອບຂອງໂຮງງານ. ຮູບ ແລະ ວິດີໂອ ອາດຕ່າງຈາກລົດຈິງ, ກະລຸນາຢືນຢັນສະເປັກກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">✓ yes, – no. REEV has an on-board generator and its range combines battery and fuel. Actual range depends on driving style and weather. The Cd figure is from the maker's tests. Pictures and films may differ from the car, please confirm specifications with our sales team.</span></p>
   <p class="center"><a class="btn" id="versus"><span data-l="lo">ທຽບກັບລຸ້ນອື່ນ</span><span data-l="en" lang="en">Compare with other models</span></a></p>
 </div></section>
 
@@ -279,7 +297,6 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
     <figure class="pic"><img src="images/models/l03-body.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ໂຄງລົດເຫຼັກກ້າຄວາມແຂງສູງ</span><span data-l="en" lang="en">High-strength steel body</span></b></figcaption></figure>
     <figure class="pic"><img src="images/models/l03-airbags.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ຖົງລົມ 7 ໜ່ວຍ</span><span data-l="en" lang="en">Seven airbags</span></b><span data-l="lo">ມີໃຫ້ໃນທຸກລຸ້ນ</span><span data-l="en" lang="en">Standard on every version</span></figcaption></figure>
   </div>
-  <ul class="plain"><li><span data-l="lo">ເບຣກສຸກເສີນອັດຕະໂນມັດ</span><span data-l="en" lang="en">Automatic emergency braking</span></li><li><span data-l="lo">ກ້ອງ 360 ອົງສາ</span><span data-l="en" lang="en">360-degree camera</span></li><li><span data-l="lo">ເຕືອນຈຸດບອດ</span><span data-l="en" lang="en">Blind spot warning</span></li><li><span data-l="lo">ຊ່ວຍຈອດ ແລະ ຮັກສາເລນ (XPILOT)</span><span data-l="en" lang="en">Parking and lane assist (XPILOT)</span></li></ul>
 </div></section>
 
 <section id="drive" class="grey" data-clear><div class="wrap">
@@ -466,6 +483,25 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   const names = () => { track.setAttribute('aria-label', t('ຮູບ L03', 'L03 pictures')); $('prev').setAttribute('aria-label', t('ຮູບກ່ອນ', 'Previous picture')); $('next').setAttribute('aria-label', t('ຮູບຕໍ່ໄປ', 'Next picture')); };
   names();
 
+  // Films come from XPENG's own server. Without them, on a slow line, or when the visitor asks for
+  // less data or less movement, the picture underneath simply stays.
+  const line = navigator.connection || {}, tall = matchMedia('(max-width:759px)');
+  const films = matchMedia('(prefers-reduced-motion:reduce)').matches || line.saveData || /2g|3g/.test(line.effectiveType) ? [] : [...document.querySelectorAll('.film')];
+  const seen = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+    const video = target.querySelector('video');
+    if (!isIntersecting) return video.pause();
+    if (!video.src) video.src = `https://s-cdn.xpeng.com/commoncms/prod/2026-10-29/${tall.matches && target.dataset.tall || target.dataset.film}.mp4`;
+    if (!target.querySelector('.stop').classList.contains('off')) video.play().catch(() => {});
+  }), { threshold: .25 });
+  const label = b => b.setAttribute('aria-label', b.classList.contains('off') ? t('ຫຼິ້ນວິດີໂອ', 'Play the film') : t('ຢຸດວິດີໂອ', 'Pause the film'));
+  films.forEach(f => {
+    const video = f.querySelector('video'), stop = f.querySelector('.stop');
+    video.muted = true;
+    video.addEventListener('playing', () => { video.classList.add('on'); stop.hidden = false; });
+    stop.onclick = () => { stop.classList.toggle('off') ? video.pause() : video.play().catch(() => {}); label(stop); };
+    label(stop); seen.observe(f);
+  });
+
   // The two shortcuts hide on the first screen, the price, the table and the form.
   const clear = new Set(), watch = new IntersectionObserver(list => {
     list.forEach(e => clear[e.isIntersecting ? 'add' : 'delete'](e.target));
@@ -478,7 +514,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   paint();
   XS.load(paint);
   LivePrices.load(paint);
-  document.addEventListener('langchange', () => { days(); names(); paint(); });
+  document.addEventListener('langchange', () => { days(); names(); films.forEach(f => label(f.querySelector('.stop'))); paint(); });
 </script>
 </body>
 </html>
