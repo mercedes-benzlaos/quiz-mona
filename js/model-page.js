@@ -23,10 +23,12 @@
   const tr = s => t(s, data.english[s] || s);
   // Some colours cost extra; those come after the included ones.
   const extra = (v, c) => (v.extraColors || []).find(x => x.name === c), colorsOf = v => [...v.colors, ...(v.extraColors || []).map(x => x.name)];
-  const shot = (v, c) => `images/cars/${v.wheelOptions?.find(w => (!w.only || w.only.includes(c)) && !w.except?.includes(c))?.photos || v.photos || model.photos}-${slug(c)}.jpg`;
+  // Some wheels only go with some colours. The first that fits comes with the car.
+  const wheelsOf = (v, c) => (v.wheelOptions || []).filter(w => (!w.only || w.only.includes(c)) && !w.except?.includes(c));
+  const shot = (v, c, w = wheelsOf(v, c)[0]) => `images/cars/${w?.photos || v.photos || model.photos}-${slug(c)}.jpg`;
 
   const q = new URLSearchParams(location.search);
-  let version = versions[q.get('version')] || versions.find(v => v.colors.includes(page.color)) || versions[0], color = q.get('color') || page.color, touched = q.has('version') || q.has('color'), seat, seatTouched = false;
+  let version = versions[q.get('version')] || versions.find(v => v.colors.includes(page.color)) || versions[0], color = q.get('color') || page.color, touched = q.has('version') || q.has('color'), seat, seatTouched = false, wheel;
 
   const word = x => x === true ? '✓' : x === false ? '–' : x === null || x === undefined ? t('ສອບຖາມ', 'Ask us') : Array.isArray(x) ? t(...x) : x;
   const say = x => x === true ? t('ມີ', 'Yes') : x === false ? t('ບໍ່ມີ', 'No') : '';
@@ -84,7 +86,9 @@
       if (ready) { [version, color] = ready; }
     }
     if (!colorsOf(version).includes(color)) color = version.colors[0];
-    const special = extra(version, color), cost = version.ask || special?.ask ? null : version.price + (special?.price || 0);
+    const wheels = wheelsOf(version, color);
+    wheel = wheels.find(w => w.name === wheel?.name) || wheels[0];
+    const special = extra(version, color), cost = version.ask || special?.ask || wheel?.ask ? null : version.price + (special?.price || 0) + (wheel?.price || 0);
     const name = `XPENG ${model.name} ${version.name}`;
     const electric = Math.max(...versions.filter(v => !v.erev).map(v => v.range)), hybrid = Math.max(...versions.filter(v => v.erev).map(v => v.range));
     $('facts').replaceChildren(...page.facts({ electric, hybrid, versions, t }).map(([n, unit, label]) => el('div', {}, el('dt', {}, label), el('dd', {}, String(n), ' ', el('small', {}, unit)))));
@@ -92,13 +96,15 @@
     const priced = versions.filter(v => !v.ask).map(v => v.price);
     $('from').textContent = priced.length ? `${t('ເລີ່ມຕົ້ນ', 'From')} ${usd(Math.min(...priced))}` : t('ເບິ່ງລຸ້ນ', 'See versions');
 
-    $('photo').src = shot(version, color);
+    $('photo').src = shot(version, color, wheel);
     $('photo').alt = `${name}, ${color}`;
     $('color').textContent = color;
     $('price').textContent = cost === null ? ASK() : usd(cost);
     if ($('plus')) {
-      $('plus').hidden = !special || cost === null;
-      if (special) $('plus').textContent = [`${t('ລວມສີພິເສດແລ້ວ', 'Includes the special colour')} +${usd(special.price || 0)}`, special.note && tr(special.note)].filter(Boolean).join(', ');
+      const added = [special?.price && [t('ສີພິເສດ', 'special colour'), special.price], wheel?.price && [t('ລໍ້', 'wheels'), wheel.price]].filter(Boolean);
+      const parts = [added.length && `${t('ລວມ', 'Includes')} ${added.map(([what, n]) => `${what} +${usd(n)}`).join(', ')}${t(' ແລ້ວ', '')}`, special?.note && tr(special.note)].filter(Boolean);
+      $('plus').hidden = !parts.length || cost === null;
+      $('plus').textContent = parts.join(', ');
     }
     $('sale').hidden = !version.oldPrice;
     $('sale').replaceChildren(...(version.oldPrice ? ['Flash Sale ', el('s', {}, usd(version.oldPrice)), ` ${t('ຫຼຸດ', 'save')} ${usd(version.oldPrice - version.price)}`] : []));
@@ -110,6 +116,14 @@
       b.style.setProperty('--c', swatch[c] || '#999'); b.setAttribute('aria-label', c);
       return b;
     }));
+    if ($('wheels')) {
+      $('wheels').hidden = wheels.length < 2;
+      keep($('wheels'), wheels.map(w => {
+        const b = option({}, w === wheel, () => { wheel = w; });
+        b.append(el('img', { src: `images/cars/wheels/${w.image}.jpg`, alt: '', width: 48, height: 48 }), el('span', {}, el('b', {}, t(`ລໍ້ ${w.name}`, `${tr(w.name)} wheels`)), el('small', {}, w.ask ? ASK() : w.price ? `+${usd(w.price)}` : t('ມາພ້ອມລົດ', 'Included'))));
+        return b;
+      }));
+    }
     $('versions').hidden = versions.length === 1;
     keep($('versions'), versions.map(v => option({ textContent: v.name }, v === version, () => { version = v; })));
 
@@ -143,9 +157,9 @@
     $('status').textContent = here ? t('ພ້ອມສົ່ງ', 'In stock') : t('ສັ່ງຈອງ', 'To order');
     // As on the price page: no payments for cars to order or without a price.
     $('pay').hidden = cost === null || (XS.known && !here);
-    document.querySelectorAll('[data-pay]').forEach(a => { a.href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: versions.indexOf(version), color, ...(seatTouched ? { seat: seat.name } : {}) }); });
-    $('ask').href = chat([t(`ສະບາຍດີ, ສົນໃຈ ${name}`, `Hello, I am interested in the ${name}`), `${t('ສີ', 'Colour')}: ${color}`, ...(seatTouched ? [`${t('ສີເບາະ', 'Seat colour')}: ${seat.name}`] : []), `${t('ລາຄາ', 'Price')}: ${$('price').textContent}`, ...(XS.known ? [`${t('ສະຖານະ', 'Status')}: ${$('status').textContent}`] : [])]);
-    $('ask').dataset.lead = JSON.stringify({ from: `ໜ້າ ${model.name}`, model: name, options: [color, seatTouched && `ເບາະ ${seat.name}`, XS.known && (here ? 'ພ້ອມສົ່ງ' : 'ສັ່ງຈອງ')].filter(Boolean).join(', '), price: cost });
+    document.querySelectorAll('[data-pay]').forEach(a => { a.href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: versions.indexOf(version), color, ...(seatTouched ? { seat: seat.name } : {}), ...(wheel ? { wheel: version.wheelOptions.indexOf(wheel) } : {}) }); });
+    $('ask').href = chat([t(`ສະບາຍດີ, ສົນໃຈ ${name}`, `Hello, I am interested in the ${name}`), `${t('ສີ', 'Colour')}: ${color}`, ...(wheel ? [`${t('ລໍ້', 'Wheels')}: ${tr(wheel.name)}`] : []), ...(seatTouched ? [`${t('ສີເບາະ', 'Seat colour')}: ${seat.name}`] : []), `${t('ລາຄາ', 'Price')}: ${$('price').textContent}`, ...(XS.known ? [`${t('ສະຖານະ', 'Status')}: ${$('status').textContent}`] : [])]);
+    $('ask').dataset.lead = JSON.stringify({ from: `ໜ້າ ${model.name}`, model: name, options: [color, wheel && `ລໍ້ ${wheel.name}`, seatTouched && `ເບາະ ${seat.name}`, XS.known && (here ? 'ພ້ອມສົ່ງ' : 'ສັ່ງຈອງ')].filter(Boolean).join(', '), price: cost });
     document.querySelectorAll('[data-chat]').forEach(a => { a.href = $('ask').href; a.dataset.lead = $('ask').dataset.lead; });
     table();
     $('versus').href = `xpeng-compare.html?lang=${t('lo', 'en')}&cars=${model.photos}.${versions.indexOf(version)},${page.versus}`;
