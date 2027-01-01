@@ -5,15 +5,15 @@ window.TestDrive = car => {
   const WEEK = ['ວັນອາທິດ', 'ວັນຈັນ', 'ວັນອັງຄານ', 'ວັນພຸດ', 'ວັນພະຫັດ', 'ວັນສຸກ', 'ວັນເສົາ'];
   const MONTH = ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ', 'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ'];
 
-  // Showroom hours by weekday (0 = Sunday), as [opens, closes] in hours: 8.5 is 8:30. No lunch break.
-  // A day without hours here offers morning or afternoon. The last test drive starts an hour before closing.
-  const HOURS = { 6: [8.5, 15] };
+  // Showroom hours by weekday (0 = Sunday, closed), as [opens, closes] in hours: 8.5 is 8:30. No lunch break.
+  // The last test drive starts an hour before closing. test-drive.html also states these hours.
+  const WEEKDAY = [8.5, 17.5], HOURS = { 1: WEEKDAY, 2: WEEKDAY, 3: WEEKDAY, 4: WEEKDAY, 5: WEEKDAY, 6: [8.5, 15] };
 
   // The next 30 days by name, starting tomorrow, so nobody mixes up the day and the month.
-  // The showroom is open Monday to Saturday, so Sundays are left out.
+  // Days without hours are left out.
   function days() {
     const picked = Math.max($('day').selectedIndex, 0), today = new Date();
-    const open = Array.from({ length: 30 }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + i + 1)).filter(d => d.getDay() !== 0);
+    const open = Array.from({ length: 30 }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + i + 1)).filter(d => HOURS[d.getDay()]);
     $('day').replaceChildren(...open.map((d, i) => {
       const name = t(`${WEEK[d.getDay()]}, ${d.getDate()} ${MONTH[d.getMonth()]} ${d.getFullYear()}`, d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
       const o = new Option(name, name, false, i === picked);
@@ -23,11 +23,9 @@ window.TestDrive = car => {
   }
 
   function times() {
-    const hours = HOURS[$('day').selectedOptions[0].dataset.weekday], before = $('time').value, same = $('time').selectedIndex;
-    const list = hours ? Array.from({ length: (hours[1] - 1 - hours[0]) * 2 + 1 }, (_, i) => hours[0] + i / 2).map(h => `${Math.floor(h)}:${h % 1 ? '30' : '00'}`)
-      : [t('ຕອນເຊົ້າ', 'Morning'), t('ຕອນບ່າຍ', 'Afternoon')];
-    const pick = list.includes(before) ? list.indexOf(before) : !hours && same === 1 && !/\d/.test(before) ? 1 : 0;
-    $('time').replaceChildren(...list.map((x, i) => new Option(x, x, false, i === pick)));
+    const [opens, closes] = HOURS[$('day').selectedOptions[0].dataset.weekday], before = $('time').value;
+    const list = Array.from({ length: (closes - 1 - opens) * 2 + 1 }, (_, i) => opens + i / 2).map(h => `${Math.floor(h)}:${h % 1 ? '30' : '00'}`);
+    $('time').replaceChildren(...list.map(x => new Option(x, x, false, x === before)));
   }
 
   function book() {
