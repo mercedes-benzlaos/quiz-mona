@@ -150,7 +150,7 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 .spin { position:relative; max-width:var(--spin,1114px); margin:16px auto 0; padding-top:min(9.5%,106px); isolation:isolate; }
 .spin canvas { display:block; width:100%; height:auto; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
 .spin canvas:active { cursor:grabbing; }
-.ghost { position:absolute; z-index:-1; left:7%; top:0; width:40%; height:auto; fill:#f2f2f2; }
+.ghost { position:absolute; z-index:-1; left:var(--ghost-left,7%); top:0; width:var(--ghost,40%); height:auto; fill:#f2f2f2; }
 /* The curve under the car, as on xpeng.com: it says "this turns" without an icon or an instruction. */
 .arc { position:relative; max-width:850px; margin:clamp(20px,3vw,36px) auto 0; padding-inline:5%; }
 .arc svg { display:block; width:100%; height:auto; overflow:visible; }

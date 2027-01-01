@@ -174,7 +174,7 @@
     let view = 31, turning = 0;
     const draw = () => { if (views[view]?.complete && views[view].naturalWidth) { paper.clearRect(0, 0, spin.width, spin.height); paper.drawImage(views[view], 0, 0); } spin.setAttribute('aria-valuenow', view * 10); };
     const turn = by => { view = ((view + by) % TURN + TURN) % TURN; draw(); };
-    const load = n => { const i = new Image(); i.onload = () => { if (n === view) draw(); }; i.src = `images/models/${model.photos}-360/${String(n).padStart(2, '0')}.webp`; views[n] = i; return i; };
+    const load = n => { const i = new Image(); i.onload = () => { if (n === view) draw(); }; i.src = `images/models/${model.photos}-360/${String(n).padStart(2, '0')}.webp?v=2`; views[n] = i; return i; };
     const rest = () => { clearInterval(turning); turning = 0; };
     new IntersectionObserver(([e], me) => {
       if (!e.isIntersecting) return;
