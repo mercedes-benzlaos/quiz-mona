@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ນັດທົດລອງຂັບ XPENG | XPENG Laos</title>
+<meta name="description" content="ເລືອກລົດ XPENG ແລະ ມື້ທີ່ສະດວກ ເພື່ອນັດທົດລອງຂັບ">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPENG Laos">
+<meta property="og:title" content="ນັດທົດລອງຂັບ XPENG">
+<meta property="og:description" content="ເລືອກລົດ ແລະ ມື້ທີ່ສະດວກ">
+<meta property="og:url" content="https://smpauto.la/test-drive">
+<meta property="og:image" content="https://smpauto.la/images/share/xpeng-l03.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPENG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="images/logo/XPENG-Logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
+<script src="js/lang.js"></script>
+<style>
+:root { --ink:#0e0e0c; --muted:#5c5c60; --line:#e4e4e4; --bg:#f4f4f4; --green:#4f6d17; --pale:#eef2e0; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:#fff; color:var(--ink); font:17px/1.6 'Figtree','Noto Sans Lao',sans-serif; }
+img { display:block; max-width:100%; }
+h1, h2, h3, p, dl, dd { margin:0; }
+h2 { font-size:clamp(1.9rem,5vw,3rem); line-height:1.35; font-weight:600; text-align:center; text-wrap:balance; }
+.sub { max-width:36em; margin:8px auto 0; color:var(--muted); font-size:1.05rem; text-align:center; text-wrap:balance; }
+.wrap { max-width:1120px; margin:0 auto; padding-inline:16px; }
+.grey { background:var(--bg); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:8px 26px; border:1px solid #5c5c60; border-radius:99px; background:none; color:var(--ink); font:inherit; font-weight:600; line-height:1.35; text-align:center; text-decoration:none; cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+.btn.main { border-color:var(--ink); background:var(--ink); color:#fff; }
+.btn:hover { border-color:var(--green); background:var(--green); color:#fff; }
+svg.i { flex:none; width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+
+header { position:sticky; top:0; z-index:6; background:#fff; }
+.bar { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:64px; padding-inline:20px; }
+.bar img { height:18px; }
+main { padding-block:32px 64px; }
+h1 { font-size:clamp(1.9rem,5vw,3rem); line-height:1.35; font-weight:600; text-align:center; text-wrap:balance; }
+
+/* The cars that can be driven; the whole card is the button. */
+#cars { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin-top:6px; }
+#cars label { position:relative; display:block; padding:14px 10px 12px; border:1px solid var(--line); border-radius:16px; background:#fff; text-align:center; cursor:pointer; transition:border-color .2s; }
+#cars label:hover { border-color:#8a8a8a; }
+#cars img { width:100%; height:auto; }
+#cars input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; }
+#cars label:has(:checked) { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+#cars label:has(:focus-visible) { outline:3px solid #6d9427; outline-offset:2px; }
+
+form { display:grid; gap:16px; max-width:720px; margin:28px auto 0; }
+fieldset { margin:0; padding:0; border:0; }
+label, legend { padding:0; font-weight:600; }
+input:not([type=radio]), select { display:block; width:100%; min-height:54px; margin-top:4px; padding:10px 18px; border:1px solid #8a8a8a; border-radius:14px; background:#fff; color:inherit; font:inherit; font-weight:400; }
+select { padding-right:42px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e0c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/20px; appearance:none; text-overflow:ellipsis; }
+.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:16px; }
+.slots { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
+.slots label { position:relative; display:flex; align-items:center; justify-content:center; min-height:54px; border:1px solid #8a8a8a; border-radius:14px; background:#fff; font-weight:400; cursor:pointer; }
+.slots input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; }
+.slots label:has(:checked) { border-color:var(--ink); background:var(--ink); color:#fff; }
+.slots label:has(:focus-visible) { outline:3px solid #6d9427; outline-offset:2px; }
+.opt { color:var(--muted); font-weight:400; }
+#lead-warn { margin-top:6px; color:#b3261e; font-weight:400; font-size:.95rem; }
+
+footer { background:var(--ink); color:#fff; }
+footer .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; padding-block:28px calc(28px + env(safe-area-inset-bottom)); }
+footer img { height:18px; }
+footer nav { display:flex; flex-wrap:wrap; gap:4px 24px; }
+footer a { padding:8px 0; color:#fff; text-decoration:none; }
+footer a:hover { text-decoration:underline; text-underline-offset:4px; }
+footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums; }
+:focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
+@media (min-width:640px) { #cars { grid-template-columns:repeat(6,1fr); } #cars label { grid-column:span 2; } #cars label:nth-child(3n+1):nth-last-child(2) { grid-column:2/span 2; } }
+@media (max-width:374px) { .bar img { height:15px; } }
+@media (prefers-reduced-motion:reduce) { .btn, #cars label { transition:none; } }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a href="xpeng-price.html" data-home><img src="images/logo/xpeng-logo-black.svg" alt="XPENG"></a>
+  <button data-lang-switch></button>
+</div></header>
+
+<main><div class="wrap">
+  <h1><span data-l="lo">ນັດທົດລອງຂັບ XPENG</span><span data-l="en" lang="en">Book an XPENG test drive</span></h1>
+  <p class="sub"><span data-l="lo">ເລືອກລົດ ແລະ ມື້ທີ່ສະດວກ ແລ້ວສົ່ງຫາທີມຂາຍທາງ WhatsApp. ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລາ.</span><span data-l="en" lang="en">Pick a car and a day, then send it to our sales team on WhatsApp. We will reply to confirm the time.</span></p>
+  <form onsubmit="return false">
+    <fieldset><legend><span data-l="lo">ລົດ</span><span data-l="en" lang="en">Car</span></legend><div id="cars"></div></fieldset>
+    <div class="two">
+      <label><span data-l="lo">ມື້</span><span data-l="en" lang="en">Day</span><select id="day"></select></label>
+      <fieldset><legend><span data-l="lo">ເວລາ</span><span data-l="en" lang="en">Time</span></legend><div class="slots">
+        <label><input type="radio" name="slot" value="0" checked><span data-l="lo">ຕອນເຊົ້າ</span><span data-l="en" lang="en">Morning</span></label>
+        <label><input type="radio" name="slot" value="1"><span data-l="lo">ຕອນບ່າຍ</span><span data-l="en" lang="en">Afternoon</span></label>
+      </div></fieldset>
+    </div>
+    <div class="two">
+      <label><span data-l="lo">ຊື່ <span class="opt">(ບໍ່ບັງຄັບ)</span></span><span data-l="en" lang="en">Name <span class="opt">(optional)</span></span><input id="lead-name" autocomplete="name" maxlength="80"></label>
+      <div><label><span data-l="lo">ເບີໂທ <span class="opt">(ບໍ່ບັງຄັບ)</span></span><span data-l="en" lang="en">Phone <span class="opt">(optional)</span></span><input id="lead-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="020 XXXX XXXX" aria-describedby="lead-warn"></label>
+      <p id="lead-warn" role="status" hidden><span data-l="lo">ກະລຸນາກວດເບີໂທອີກຄັ້ງ</span><span data-l="en" lang="en">Please check your phone number</span></p></div>
+    </div>
+    <a class="btn main" id="book" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span data-l="lo">ສົ່ງທາງ WhatsApp</span><span data-l="en" lang="en">Send on WhatsApp</span></a>
+  </form>
+</div></main>
+
+<footer><div class="wrap">
+  <img src="images/logo/xpeng-logo-white.svg" alt="XPENG Laos">
+  <nav><a class="tel" id="tel"></a><a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" rel="noopener">Facebook</a><a href="xpeng-price.html" data-home><span data-l="lo">ລາຄາທຸກລຸ້ນ</span><span data-l="en" lang="en">All prices</span></a></nav>
+</div></footer>
+<script src="js/xpeng-prices.js?v=34"></script>
+<script src="js/register-config.js"></script>
+<script src="js/register-core.js"></script>
+<script src="js/leads.js" data-brand="xpeng"></script>
+<script src="js/test-drive.js"></script>
+<script>
+  // Cars come from xpeng-prices.js: every model with testDrive. ?model=g6 picks one in advance.
+  const data = window.XPENG_PRICES, cars = data.models.filter(m => m.testDrive);
+  const label = m => m.name.replace('New ', ''), asked = new URLSearchParams(location.search).get('model');
+  const first = cars.find(m => m.photos === asked) || cars[0];
+  document.getElementById('cars').append(...cars.map(m => {
+    const card = document.createElement('label');
+    const pick = Object.assign(document.createElement('input'), { type: 'radio', name: 'car', value: `XPENG ${label(m)}` });
+    pick.defaultChecked = m === first;
+    card.append(Object.assign(document.createElement('img'), { src: `images/cars/${m.side}.jpg`, alt: '', width: 700, height: 300 }), label(m), pick);
+    return card;
+  }));
+  TestDrive(() => document.querySelector('[name=car]:checked').value);
+  Object.assign(document.getElementById('tel'), { href: 'tel:+' + data.whatsapp, textContent: data.phone });
+  const home = () => document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html?lang=${document.documentElement.lang}`; });
+  document.addEventListener('langchange', home); home();
+</script>
+</body>
+</html>

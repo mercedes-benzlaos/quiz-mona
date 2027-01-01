@@ -14,6 +14,7 @@
 //   ready     true = ຂຶ້ນປ້າຍ "ພ້ອມສົ່ງ" ໃນເວລາທີ່ເປີດ Sheet stock ບໍ່ໄດ້. ປົກກະຕິປ້າຍມາຈາກ Sheet "Stock - XPENG" ເອງ
 //   stock     ຊື່ຂອງລຸ້ນຍ່ອຍນີ້ໃນ Sheet stock: 'Model|Version'. ຖ້າຊື່ໃນ Sheet ປ່ຽນ ຕ້ອງແກ້ບ່ອນນີ້ນຳ
 //   stockColors   ສີທີ່ Sheet stock ໃຊ້ຊື່ອື່ນ: { 'ຊື່ໃນເວັບ': ['ຊື່ໃນ Sheet'] }
+//   testDrive  true = ມີລົດໃຫ້ທົດລອງຂັບ, ສະແດງໃນ test-drive.html
 //   side      ຮູບດ້ານຂ້າງໃນ tab ເມນູ: images/cars/<side>.jpg (700×300). ບໍ່ໃສ່ກໍໄດ້, ຈະໃຊ້ຮູບລົດປົກກະຕິແທນ
 //   banner    ຮູບໃຫຍ່ຂ້າງເທິງໜ້າ. ໃສ່ໃຫ້ລຸ້ນໃດ ລຸ້ນນັ້ນຈະຂຶ້ນປ້າຍ "ມາໃໝ່". ລຶບອອກເມື່ອບໍ່ໃໝ່ແລ້ວ
 //   interiors ສີເບາະທີ່ນຳເຂົ້າ: ຊື່ຕາມ Sheet stock, ຮູບ images/cars/<image>.jpg, ສີຂອງວົງ ແລະ stock (ຊື່ອື່ນຂອງສີນີ້ໃນ Sheet, ບໍ່ໃສ່ກໍໄດ້)
@@ -313,7 +314,7 @@ window.XPENG_PRICES = {
   // ລຽງຈາກໃໝ່ໄປເກົ່າໃນແຕ່ລະໝວດ. ໜ້າເວັບ ແລະ tab ສະແດງຕາມລຳດັບນີ້. ລຸ້ນໃໝ່ໃຫ້ໃສ່ໄວ້ເທິງສຸດຂອງໝວດ
   models: [
     // SUV
-    { name: 'L03', type: 'SUV', ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, interiors: [{ name: 'Gris Graphite', image: 'seat-l03-gris-graphite', color: '#55525a', stock: ['Dark Gray'] }], photos: 'l03', page: 'l03.html', side: 'side-l03', banner: 'images/cars/new-l03.jpg', compare: [
+    { name: 'L03', type: 'SUV', testDrive: true, ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, interiors: [{ name: 'Gris Graphite', image: 'seat-l03-gris-graphite', color: '#55525a', stock: ['Dark Gray'] }], photos: 'l03', page: 'l03.html', side: 'side-l03', banner: 'images/cars/new-l03.jpg', compare: [
       ['ແບັດເຕີຣີ', 'Battery', ['58.2 kWh', '37.2 kWh', '71.1 kWh']],
       ['ເຄື່ອງປັ່ນໄຟ', 'Generator', [false, '1.5 L', false]],
       ['ລໍ້', 'Wheels', [['18 ນິ້ວ', '18-inch'], ['18 ນິ້ວ', '18-inch'], ['20 ນິ້ວ', '20-inch']]],
@@ -398,7 +399,7 @@ window.XPENG_PRICES = {
           ...GX_INCLUDES
         ] }
     ] },
-    { name: 'G6', type: 'SUV', ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, interiors: [{ name: 'Black Leather', image: 'seat-g6-black', color: '#2b2b2e' }], photos: 'g6', side: 'side-g6', compare: [
+    { name: 'G6', type: 'SUV', testDrive: true, ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, interiors: [{ name: 'Black Leather', image: 'seat-g6-black', color: '#2b2b2e' }], photos: 'g6', side: 'side-g6', compare: [
       ['ແບັດເຕີຣີ', 'Battery', ['66 kWh', '87.5 kWh', '87.5 kWh']],
       ['0-100 km/h', '0-100 km/h', [['6.6 ວິນາທີ', '6.6 s'], ['6.2 ວິນາທີ', '6.2 s'], ['4.0 ວິນາທີ', '4.0 s']]],
       ['ແຮງມ້າ', 'Horsepower', ['258', '286', '476']],
@@ -412,7 +413,7 @@ window.XPENG_PRICES = {
       { name: 'Performance', stock: 'G6|AWD Performance', price: 56800, range: 550, test: 'WLTP', plug: 'CCS2', colors: ['Midnight Black'],
         includes: ['ແບັດເຕີຣີ 87.5 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 4.0 ວິນາທີ', ...G6_INCLUDES] }
     ] },
-    { name: 'G9', type: 'SUV', ready: true, stockColors: { 'Black Edition': ['Midnight Black'] }, interiors: [{ name: 'Black Nappa Leather', image: 'seat-g9-black-nappa', color: '#2b2b2e' }], photos: 'g9', side: 'side-g9', versions: [
+    { name: 'G9', type: 'SUV', testDrive: true, ready: true, stockColors: { 'Black Edition': ['Midnight Black'] }, interiors: [{ name: 'Black Nappa Leather', image: 'seat-g9-black-nappa', color: '#2b2b2e' }], photos: 'g9', side: 'side-g9', versions: [
       { name: 'Performance', stock: 'G9|680 AWD Max', price: 74300, range: 540, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'],
         includes: [
           'ແບັດເຕີຣີ 92.2 kWh, ສາກໄວ 10-80% ໃນ 12 ນາທີ',
@@ -441,7 +442,7 @@ window.XPENG_PRICES = {
     ] },
 
     // Sedan
-    { name: 'MONA M03', type: 'Sedan', ready: true, stockColors: { 'Star Beige': ['Star Gray'], 'Stellar Purple': ['Roland Purple'] }, interiors: [{ name: 'Night Gray', image: 'seat-m03-night-gray', color: '#4a494d' }, { name: 'Morning Gray', image: 'seat-m03-morning-gray', color: '#b8b2ab' }, { name: 'Dawn Purple', image: 'seat-m03-dawn-purple', color: '#b59b98' }, { name: 'Light Gray', image: 'seat-m03-light-gray', color: '#dcdde2' }], photos: 'm03', side: 'side-m03', versions: [
+    { name: 'MONA M03', type: 'Sedan', testDrive: true, ready: true, stockColors: { 'Star Beige': ['Star Gray'], 'Stellar Purple': ['Roland Purple'] }, interiors: [{ name: 'Night Gray', image: 'seat-m03-night-gray', color: '#4a494d' }, { name: 'Morning Gray', image: 'seat-m03-morning-gray', color: '#b8b2ab' }, { name: 'Dawn Purple', image: 'seat-m03-dawn-purple', color: '#b59b98' }, { name: 'Light Gray', image: 'seat-m03-light-gray', color: '#dcdde2' }], photos: 'm03', side: 'side-m03', versions: [
       { name: 'Long Range Plus', stock: 'M03|540 Long Range Plus', price: 29800, range: 540, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black', 'Star Beige'],
         extraColors: [
           { name: 'Avocado Green', price: 1000 },
@@ -527,7 +528,7 @@ window.XPENG_PRICES = {
     ] },
 
     // MPV
-    { name: 'New X9', type: 'MPV', ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, interiors: [{ name: 'Moon Shadow Coffee', image: 'seat-x9-moon-shadow-coffee', color: '#85705f' }, { name: 'Cosmic Gray', image: 'seat-x9-cosmic-gray', color: '#dfe0e3' }, { name: 'Cloud Rose Brown', image: 'seat-x9-cloud-rose-brown', color: 'linear-gradient(150deg,#dcd8d2 49.5%,#5b3a3a 50.5%)' }], photos: 'x9', side: 'side-x9', compare: [
+    { name: 'New X9', type: 'MPV', testDrive: true, ready: true, stockColors: { 'Midnight Black': ['Polar Black'] }, interiors: [{ name: 'Moon Shadow Coffee', image: 'seat-x9-moon-shadow-coffee', color: '#85705f' }, { name: 'Cosmic Gray', image: 'seat-x9-cosmic-gray', color: '#dfe0e3' }, { name: 'Cloud Rose Brown', image: 'seat-x9-cloud-rose-brown', color: 'linear-gradient(150deg,#dcd8d2 49.5%,#5b3a3a 50.5%)' }], photos: 'x9', side: 'side-x9', compare: [
       ['ໄລຍະທາງໄຟຟ້າລ້ວນ (CLTC)', 'Electric-only range (CLTC)', ['665 km', '750 km', '452 km']],
       ['ແບັດເຕີຣີ', 'Battery', ['94.8 kWh', '110 kWh', '63.3 kWh']],
       ['ເຄື່ອງປັ່ນໄຟ', 'Generator', [false, false, '1.5T']],

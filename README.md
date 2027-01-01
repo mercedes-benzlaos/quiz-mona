@@ -21,6 +21,7 @@
 | ລາຄາ / ຄ່າງວດ / ທຽບລົດ XPENG | `xpeng-price.html`, `xpeng-installment.html`, `xpeng-compare.html` |
 | ລາຄາ / ຄ່າງວດ Mercedes-Benz | `mercedes-price.html`, `mercedes-installment.html` |
 | ໜ້າລົດສະເພາະລຸ້ນ | `l03.html` |
+| ນັດທົດລອງຂັບ XPENG | `test-drive.html` (ລົດທີ່ມີໃຫ້ລອງ: `testDrive: true` ໃນ `js/xpeng-prices.js`) |
 | ລົງທະບຽນຢູ່ບູດ | `booth.html` |
 | ເກມ XPENG | `xpeng.html` (ລວມທຸກລຸ້ນ), `game-l03.html`, `game-gx.html`, `game-g6.html`, `game-g9.html`, `game-mona.html`, `game-next-p7.html`, `game-p7.html`, `game-x9.html` |
 | ພາລິ້ງເກົ່າໄປໜ້າເກມ | `gx.html`, `g6.html`, `g9.html`, `mona.html`, `next-p7.html`, `p7.html`, `x9.html` (ຈະກາຍເປັນໜ້າລົດຂອງລຸ້ນນັ້ນ) |

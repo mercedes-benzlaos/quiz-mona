@@ -239,6 +239,9 @@ select { padding-right:42px; background:#fff url("data:image/svg+xml,%3Csvg xmln
 .opt { color:var(--muted); font-weight:400; }
 #lead-warn { margin-top:6px; color:#b3261e; font-weight:400; font-size:.95rem; }
 
+form .more { justify-self:center; padding:10px; color:var(--ink); text-underline-offset:4px; }
+form .more:hover { color:var(--green); }
+
 footer { background:var(--ink); color:#fff; }
 footer .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; padding-block:28px calc(28px + env(safe-area-inset-bottom)); }
 footer img { height:18px; }
@@ -370,7 +373,6 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   <h2><span data-l="lo">ນັດທົດລອງຂັບ L03</span><span data-l="en" lang="en">Book an L03 test drive</span></h2>
   <p class="sub"><span data-l="lo">ເລືອກມື້ທີ່ສະດວກ ແລ້ວສົ່ງຫາທີມຂາຍທາງ WhatsApp. ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລາ.</span><span data-l="en" lang="en">Pick a day and send it to our sales team on WhatsApp. We will reply to confirm the time.</span></p>
   <form onsubmit="return false">
-    <label><span data-l="lo">ລຸ້ນ</span><span data-l="en" lang="en">Version</span><select id="want"></select></label>
     <div class="two">
       <label><span data-l="lo">ມື້</span><span data-l="en" lang="en">Day</span><select id="day"></select></label>
       <fieldset><legend><span data-l="lo">ເວລາ</span><span data-l="en" lang="en">Time</span></legend><div class="slots">
@@ -384,6 +386,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
       <p id="lead-warn" role="status" hidden><span data-l="lo">ກະລຸນາກວດເບີໂທອີກຄັ້ງ</span><span data-l="en" lang="en">Please check your phone number</span></p></div>
     </div>
     <a class="btn main" id="book" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span data-l="lo">ສົ່ງທາງ WhatsApp</span><span data-l="en" lang="en">Send on WhatsApp</span></a>
+    <a class="more" href="test-drive.html"><span data-l="lo">ຢາກທົດລອງຂັບລຸ້ນອື່ນ</span><span data-l="en" lang="en">Test drive another model</span></a>
   </form>
 </div></section>
 </main>
@@ -395,12 +398,13 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   <nav><a class="tel" id="tel"></a><a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" rel="noopener">Facebook</a><a href="xpeng-price.html" data-home><span data-l="lo">ລາຄາທຸກລຸ້ນ</span><span data-l="en" lang="en">All prices</span></a></nav>
 </div></footer>
 
-<script src="js/xpeng-prices.js?v=33"></script>
+<script src="js/xpeng-prices.js?v=34"></script>
 <script src="js/xpeng-specs.js?v=2"></script>
 <script src="js/register-config.js"></script>
 <script src="js/live-prices.js"></script>
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="xpeng"></script>
+<script src="js/test-drive.js"></script>
 <script src="js/xpeng-stock.js"></script>
 <script>
   // Prices, colours and versions come from the price sheet and xpeng-prices.js, the rest of the table from xpeng-specs.js.
@@ -456,31 +460,11 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
     }));
   }
 
-  // The next 30 days by name, starting tomorrow, so nobody mixes up the day and the month.
-  const WEEK = ['ວັນອາທິດ', 'ວັນຈັນ', 'ວັນອັງຄານ', 'ວັນພຸດ', 'ວັນພະຫັດ', 'ວັນສຸກ', 'ວັນເສົາ'];
-  const MONTH = ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ', 'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ'];
-  function days() {
-    const picked = Math.max($('day').selectedIndex, 0), today = new Date();
-    $('day').replaceChildren(...Array.from({ length: 30 }, (_, i) => {
-      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i + 1);
-      const name = t(`${WEEK[d.getDay()]}, ${d.getDate()} ${MONTH[d.getMonth()]} ${d.getFullYear()}`, d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
-      return el('option', { value: name, selected: i === picked }, name);
-    }));
-  }
-
-  function book() {
-    const v = versions[$('want').value] || version, name = `XPENG ${model.name} ${v.name}`;
-    const slot = +document.querySelector('[name=slot]:checked').value;
-    const when = [$('day').value, [t('ຕອນເຊົ້າ', 'morning'), t('ຕອນບ່າຍ', 'afternoon')][slot]].join(', ');
-    $('book').href = chat([t(`ສະບາຍດີ, ຂໍນັດທົດລອງຂັບ ${name}`, `Hello, I would like to test drive the ${name}`), `${t('ມື້', 'Day')}: ${when}`]);
-    $('book').dataset.lead = JSON.stringify({ from: 'ນັດທົດລອງຂັບ', model: name, options: when });
-  }
-
   function paint() {
     // Until the visitor chooses, show a car that is ready to go, if there is one.
     if (XS.known && !touched && !XS.ready(model, version, color, null)) {
       const ready = [...versions].reverse().flatMap(v => v.colors.map(c => [v, c])).find(([v, c]) => XS.ready(model, v, c, null));
-      if (ready) { [version, color] = ready; $('want').value = versions.indexOf(version); }
+      if (ready) { [version, color] = ready; }
     }
     if (!version.colors.includes(color)) color = version.colors[0];
     const name = `XPENG ${model.name} ${version.name}`;
@@ -508,7 +492,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
       b.style.setProperty('--c', swatch[c] || '#999'); b.setAttribute('aria-label', c);
       return b;
     }));
-    keep($('versions'), versions.map(v => option({ textContent: v.name }, v === version, () => { version = v; $('want').value = versions.indexOf(v); })));
+    keep($('versions'), versions.map(v => option({ textContent: v.name }, v === version, () => { version = v; })));
 
     const here = XS.known && XS.ready(model, version, color, null);
     $('status').hidden = !XS.known;
@@ -520,14 +504,11 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
     $('ask').href = chat([t(`ສະບາຍດີ, ສົນໃຈ ${name}`, `Hello, I am interested in the ${name}`), `${t('ສີ', 'Colour')}: ${color}`, `${t('ລາຄາ', 'Price')}: ${price(version)}`, ...(XS.known ? [`${t('ສະຖານະ', 'Status')}: ${$('status').textContent}`] : [])]);
     $('ask').dataset.lead = JSON.stringify({ from: 'ໜ້າ L03', model: name, options: [color, XS.known && (here ? 'ພ້ອມສົ່ງ' : 'ສັ່ງຈອງ')].filter(Boolean).join(', '), price: version.ask ? null : version.price });
     table();
-    book();
     $('versus').href = `xpeng-compare.html?lang=${t('lo', 'en')}&cars=l03.${versions.indexOf(version)},g6.0`;
     document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html?lang=${t('lo', 'en')}`; });
   }
 
-  $('want').append(...versions.map((v, i) => el('option', { value: i, selected: v === version }, v.name)));
-  $('want').onchange = $('day').onchange = book;
-  document.querySelectorAll('[name=slot]').forEach(r => { r.onchange = book; });
+  TestDrive(() => `XPENG ${model.name}`);
   // Menu
   const menu = open => { $('menu').hidden = !open; $('burger').setAttribute('aria-expanded', open); };
   $('burger').onclick = () => menu($('menu').hidden);
@@ -617,12 +598,11 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   }, { rootMargin: '-35% 0px -15%' });
   document.querySelectorAll('.hero, [data-clear], footer').forEach(x => watch.observe(x));
 
-  days();
   $('tel').href = 'tel:+' + data.whatsapp; $('tel').textContent = data.phone;
   paint();
   XS.load(paint);
   LivePrices.load(paint);
-  document.addEventListener('langchange', () => { days(); names(); films.forEach(f => label(f.querySelector('.stop'))); paint(); });
+  document.addEventListener('langchange', () => { names(); films.forEach(f => label(f.querySelector('.stop'))); paint(); });
 </script>
 </body>
 </html>
