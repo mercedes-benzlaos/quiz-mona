@@ -190,7 +190,19 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 #power picture img { aspect-ratio:1/1; }
 #power b { font-weight:600; }
 #power .sub { max-width:44em; }
-#app { padding-top:8px; }
+#app { padding-bottom:0; }
+.stores { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:24px; }
+.stores a { border-radius:10px; }
+.stores img { display:block; width:auto; height:48px; }
+.phones { display:block; width:min(100%,460px); height:auto; margin:40px auto 0; }
+@media (min-width:900px) {
+  #app .wrap { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  #app .wrap > div { order:2; padding-bottom:64px; }
+  #app h2, #app .sub { margin-inline:0; text-align:left; }
+  #app .stores { justify-content:flex-start; }
+  .stores img { height:56px; }
+  .phones { width:100%; max-width:520px; margin-top:0; align-self:end; }
+}
 .full::after { content:''; position:absolute; inset:0 0 40%; z-index:0; background:linear-gradient(#0a0810cc,#0a081080 50%,#0a081000); pointer-events:none; }
 .full .film { position:static; }
 .full .film::after { display:none; }
@@ -346,9 +358,12 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 </div></section>
 
 <section id="app" data-clear><div class="wrap">
-  <h2><span data-l="lo">ສັ່ງງານລົດຜ່ານແອັບ “XPENG App”</span><span data-l="en" lang="en">Control your car with the “XPENG App”</span></h2>
-  <p class="sub"><span data-l="lo">ດາວໂຫຼດໄດ້ທັງ iPhone ແລະ Android</span><span data-l="en" lang="en">Available for iPhone and Android</span></p>
-  <div class="pair"><a class="btn" href="https://apps.apple.com/app/id1538089870" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.xiaopeng.globalcarinfo" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Google Play</a></div>
+  <div>
+    <h2><span data-l="lo">ສັ່ງງານລົດຜ່ານແອັບ “XPENG App”</span><span data-l="en" lang="en">Control your car with the “XPENG App”</span></h2>
+    <p class="sub"><span data-l="lo">ລັອກລົດ, ເປີດແອ ແລະ ເບິ່ງໄລຍະທາງທີ່ຍັງແລ່ນໄດ້ ຈາກໂທລະສັບຂອງທ່ານ</span><span data-l="en" lang="en">Lock the car, turn on the air conditioning and check your remaining range from your phone</span></p>
+    <div class="stores"><a href="https://apps.apple.com/app/id1538089870" target="_blank" rel="noopener"><img src="images/app-store.webp" width="672" height="224" alt="Download on the App Store" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=com.xiaopeng.globalcarinfo" target="_blank" rel="noopener"><img src="images/google-play.webp" width="756" height="224" alt="Get it on Google Play" loading="lazy"></a></div>
+  </div>
+  <img class="phones" src="images/models/l03-app.webp" width="1040" height="775" alt="XPENG App" loading="lazy">
 </div></section>
 
 <section id="drive" class="grey" data-clear><div class="wrap">
