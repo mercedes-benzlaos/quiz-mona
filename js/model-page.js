@@ -1,6 +1,7 @@
 // Runs the pages of single models (l03.html, gx.html, mona.html, x9.html, next-p7.html, g9.html). Each page sets window.MODEL_PAGE first:
 //   photos   the model in xpeng-prices.js        color   colour shown first
 //   facts    the three big figures               rows    the comparison table, as [Lao, English, cells, 'high' | 'low' | '']
+//   seat     seat colour shown first
 //   versus   the car to compare with, as in xpeng-compare.html?cars=
 (() => {
   // Prices, colours and versions come from the price sheet and xpeng-prices.js, the rest of the table from xpeng-specs.js.
@@ -25,7 +26,7 @@
   const shot = (v, c) => `images/cars/${v.wheelOptions?.find(w => (!w.only || w.only.includes(c)) && !w.except?.includes(c))?.photos || v.photos || model.photos}-${slug(c)}.jpg`;
 
   const q = new URLSearchParams(location.search);
-  let version = versions[q.get('version')] || versions.find(v => v.colors.includes(page.color)) || versions[0], color = q.get('color') || page.color, touched = q.has('version') || q.has('color');
+  let version = versions[q.get('version')] || versions.find(v => v.colors.includes(page.color)) || versions[0], color = q.get('color') || page.color, touched = q.has('version') || q.has('color'), seat, seatTouched = false;
 
   const word = x => x === true ? '✓' : x === false ? '–' : x === null || x === undefined ? t('ສອບຖາມ', 'Ask us') : Array.isArray(x) ? t(...x) : x;
   const say = x => x === true ? t('ມີ', 'Yes') : x === false ? t('ບໍ່ມີ', 'No') : '';
@@ -95,21 +96,47 @@
     $('versions').hidden = versions.length === 1;
     keep($('versions'), versions.map(v => option({ textContent: v.name }, v === version, () => { version = v; })));
 
-    const here = XS.known && XS.ready(model, version, color, null);
+    // Seat colours: until the visitor picks one, show the one in stock with this body colour.
+    const seatList = version.interiors || model.interiors || [];
+    if (!seatList.includes(seat)) { seat = null; seatTouched = false; }
+    if (!seatTouched) seat = (XS.knowsSeats && seatList.find(i => XS.hasSeat(model, version, color, i))) || seatList.find(i => i.name === page.seat) || seatList[0];
+    $('seats').hidden = !seat;
+    if (seat) {
+      const src = `images/models/${seat.image}.jpg`;
+      if ($('seat').getAttribute('src') !== src) $('seat').src = src;
+      $('seat').alt = t(`ພາຍໃນ XPENG ${model.name}, ເບາະ ${seat.name}`, `XPENG ${model.name} interior, ${seat.name} seats`);
+      $('seat-name').textContent = seat.name;
+      $('seat-colors').hidden = seatList.length < 2;
+      keep($('seat-colors'), seatList.map(i => {
+        const b = option({ title: i.name }, i === seat, () => { seat = i; seatTouched = true; });
+        b.style.setProperty('--c', i.color); b.setAttribute('aria-label', i.name);
+        return b;
+      }));
+      $('seat-versions').hidden = versions.length === 1;
+      keep($('seat-versions'), versions.map(v => option({ textContent: v.name }, v === version, () => { version = v; })));
+    }
+
+    const here = XS.known && XS.ready(model, version, color, seatTouched ? seat : null);
     $('status').hidden = !XS.known;
     $('status').className = here ? 'tag' : 'tag order';
     $('status').textContent = here ? t('ພ້ອມສົ່ງ', 'In stock') : t('ສັ່ງຈອງ', 'To order');
     // As on the price page: no payments for cars to order or without a price.
     $('pay').hidden = cost === null || (XS.known && !here);
-    document.querySelectorAll('[data-pay]').forEach(a => { a.href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: versions.indexOf(version), color }); });
-    $('ask').href = chat([t(`ສະບາຍດີ, ສົນໃຈ ${name}`, `Hello, I am interested in the ${name}`), `${t('ສີ', 'Colour')}: ${color}`, `${t('ລາຄາ', 'Price')}: ${$('price').textContent}`, ...(XS.known ? [`${t('ສະຖານະ', 'Status')}: ${$('status').textContent}`] : [])]);
-    $('ask').dataset.lead = JSON.stringify({ from: `ໜ້າ ${model.name}`, model: name, options: [color, XS.known && (here ? 'ພ້ອມສົ່ງ' : 'ສັ່ງຈອງ')].filter(Boolean).join(', '), price: cost });
+    document.querySelectorAll('[data-pay]').forEach(a => { a.href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: versions.indexOf(version), color, ...(seatTouched ? { seat: seat.name } : {}) }); });
+    $('ask').href = chat([t(`ສະບາຍດີ, ສົນໃຈ ${name}`, `Hello, I am interested in the ${name}`), `${t('ສີ', 'Colour')}: ${color}`, ...(seatTouched ? [`${t('ສີເບາະ', 'Seat colour')}: ${seat.name}`] : []), `${t('ລາຄາ', 'Price')}: ${$('price').textContent}`, ...(XS.known ? [`${t('ສະຖານະ', 'Status')}: ${$('status').textContent}`] : [])]);
+    $('ask').dataset.lead = JSON.stringify({ from: `ໜ້າ ${model.name}`, model: name, options: [color, seatTouched && `ເບາະ ${seat.name}`, XS.known && (here ? 'ພ້ອມສົ່ງ' : 'ສັ່ງຈອງ')].filter(Boolean).join(', '), price: cost });
     document.querySelectorAll('[data-chat]').forEach(a => { a.href = $('ask').href; a.dataset.lead = $('ask').dataset.lead; });
     table();
     $('versus').href = `xpeng-compare.html?lang=${t('lo', 'en')}&cars=${model.photos}.${versions.indexOf(version)},${page.versus}`;
     document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html?lang=${t('lo', 'en')}${a.dataset.home}`; });
   }
 
+  // Fetch the other seat pictures as the visitor gets there, so a colour changes at once.
+  new IntersectionObserver((seen, eye) => {
+    if (!seen.some(s => s.isIntersecting)) return;
+    eye.disconnect();
+    [model, ...versions].flatMap(x => x.interiors || []).forEach(i => { new Image().src = `images/models/${i.image}.jpg`; });
+  }, { rootMargin: '300px' }).observe($('seats'));
   if ($('day')) TestDrive(() => `XPENG ${model.name.replace('New ', '')}`);
   // Pictures: the buttons jump to a group, and follow along when the visitor swipes.
   const track = $('track'), slides = [...track.children], groups = [...$('groups').children];
