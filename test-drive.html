@@ -63,13 +63,6 @@ select { padding-right:42px; background:#fff url("data:image/svg+xml,%3Csvg xmln
 .warn { margin-top:6px; color:#b3261e; font-weight:400; font-size:.95rem; }
 input[aria-invalid=true] { border-color:#b3261e !important; }
 
-footer { background:var(--ink); color:#fff; }
-footer .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; padding-block:28px calc(28px + env(safe-area-inset-bottom)); }
-footer img { height:18px; }
-footer nav { display:flex; flex-wrap:wrap; gap:4px 24px; }
-footer a { padding:8px 0; color:#fff; text-decoration:none; }
-footer a:hover { text-decoration:underline; text-underline-offset:4px; }
-footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums; }
 :focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
 @media (min-width:640px) { #cars { grid-template-columns:repeat(6,1fr); } #cars label { grid-column:span 2; } #cars label:nth-child(3n+1):nth-last-child(2) { grid-column:2/span 2; } }
 @media (max-width:374px) { .bar img { height:15px; } }
@@ -102,16 +95,14 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   </form>
 </div></main>
 
-<footer><div class="wrap">
-  <img src="images/logo/xpeng-logo-white.svg" alt="XPENG Laos">
-  <nav><a class="tel" id="tel"></a><a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" rel="noopener">Facebook</a><a href="xpeng-price.html" data-home><span data-l="lo">ລາຄາທຸກລຸ້ນ</span><span data-l="en" lang="en">All prices</span></a></nav>
-</div></footer>
+<footer></footer>
 <script src="js/xpeng-prices.js?v=42"></script>
 <script src="js/register-config.js"></script>
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="xpeng"></script>
 <script src="js/test-drive.js?v=7"></script>
 <script src="js/xpeng-menu.js?v=3"></script>
+<script src="js/xpeng-footer.js?v=1"></script>
 <script>
   // Cars come from xpeng-prices.js: every model with testDrive. ?model=g6 picks one in advance.
   const data = window.XPENG_PRICES, cars = data.models.filter(m => m.testDrive);
@@ -125,7 +116,6 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
     return card;
   }));
   TestDrive(() => document.querySelector('[name=car]:checked').value);
-  Object.assign(document.getElementById('tel'), { href: 'tel:+' + data.whatsapp, textContent: data.phone });
   const home = () => document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html?lang=${document.documentElement.lang}`; });
   document.addEventListener('langchange', home); home();
 </script>

@@ -12,6 +12,7 @@
 | ສະເປັກໃນໜ້າທຽບລົດ XPENG | `js/xpeng-specs.js` |
 | ລຸ້ນ ແລະ ດອກເບ້ຍ Mercedes-Benz | `js/mercedes-prices.js` |
 | ເມນູ ☰ ຂອງໜ້າ XPENG | `js/xpeng-menu.js` |
+| Footer ຂອງໜ້າລຸ້ນລົດ ແລະ ໜ້ານັດທົດລອງຂັບ | `js/xpeng-footer.js` |
 | ເວລາເປີດ-ປິດ ແລະ ການນັດລ່ວງໜ້າຂອງການທົດລອງຂັບ | `js/test-drive.js` (ລາຍຊື່ນັດຢູ່ Google Sheet "Test Drive - XPENG") |
 | ຄຳຖາມໃນເກມ | ໜ້າຂອງລຸ້ນນັ້ນ ເຊັ່ນ `game-g6.html` |
 
