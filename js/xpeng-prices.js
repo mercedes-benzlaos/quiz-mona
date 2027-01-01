@@ -301,7 +301,7 @@ window.XPENG_PRICES = {
   // ລຽງຈາກໃໝ່ໄປເກົ່າໃນແຕ່ລະໝວດ. ໜ້າເວັບ ແລະ tab ສະແດງຕາມລຳດັບນີ້. ລຸ້ນໃໝ່ໃຫ້ໃສ່ໄວ້ເທິງສຸດຂອງໝວດ
   models: [
     // SUV
-    { name: 'L03', type: 'SUV', ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, interiors: [{ name: 'Gris Graphite', image: 'seat-l03-gris-graphite', color: '#55525a', stock: ['Dark Gray'] }], photos: 'l03', side: 'side-l03', banner: 'images/cars/new-l03.jpg', compare: [
+    { name: 'L03', type: 'SUV', ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, interiors: [{ name: 'Gris Graphite', image: 'seat-l03-gris-graphite', color: '#55525a', stock: ['Dark Gray'] }], photos: 'l03', page: 'l03.html', side: 'side-l03', banner: 'images/cars/new-l03.jpg', compare: [
       ['ແບັດເຕີຣີ', 'Battery', ['58.2 kWh', '37.2 kWh', '71.1 kWh']],
       ['ເຄື່ອງປັ່ນໄຟ', 'Generator', [false, '1.5 L', false]],
       ['ລໍ້', 'Wheels', [['18 ນິ້ວ', '18-inch'], ['18 ນິ້ວ', '18-inch'], ['20 ນິ້ວ', '20-inch']]],

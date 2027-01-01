@@ -11,7 +11,7 @@
 | ສີ, ໄລຍະທາງ, ອຸປະກອນ, ດອກເບ້ຍ XPENG | `js/xpeng-prices.js` |
 | ສະເປັກໃນໜ້າທຽບລົດ XPENG | `js/xpeng-specs.js` |
 | ລຸ້ນ ແລະ ດອກເບ້ຍ Mercedes-Benz | `js/mercedes-prices.js` |
-| ຄຳຖາມໃນເກມ | ໜ້າຂອງລຸ້ນນັ້ນ ເຊັ່ນ `g6.html` |
+| ຄຳຖາມໃນເກມ | ໜ້າຂອງລຸ້ນນັ້ນ ເຊັ່ນ `game-g6.html` |
 
 ## ໜ້າເວັບ
 
@@ -20,8 +20,10 @@
 | ໜ້າຫຼັກ | `index.html` |
 | ລາຄາ / ຄ່າງວດ / ທຽບລົດ XPENG | `xpeng-price.html`, `xpeng-installment.html`, `xpeng-compare.html` |
 | ລາຄາ / ຄ່າງວດ Mercedes-Benz | `mercedes-price.html`, `mercedes-installment.html` |
+| ໜ້າລົດສະເພາະລຸ້ນ | `l03.html` |
 | ລົງທະບຽນຢູ່ບູດ | `booth.html` |
-| ເກມ XPENG | `xpeng.html` (ລວມທຸກລຸ້ນ), `l03.html`, `gx.html`, `g6.html`, `g9.html`, `mona.html`, `next-p7.html`, `p7.html`, `x9.html` |
+| ເກມ XPENG | `xpeng.html` (ລວມທຸກລຸ້ນ), `game-l03.html`, `game-gx.html`, `game-g6.html`, `game-g9.html`, `game-mona.html`, `game-next-p7.html`, `game-p7.html`, `game-x9.html` |
+| ພາລິ້ງເກົ່າໄປໜ້າເກມ | `gx.html`, `g6.html`, `g9.html`, `mona.html`, `next-p7.html`, `p7.html`, `x9.html` (ຈະກາຍເປັນໜ້າລົດຂອງລຸ້ນນັ້ນ) |
 | ເກມ Mercedes-Benz | `mercedes-benz.html` |
 | ພາລິ້ງເກົ່າໄປໜ້າລາຄາ | `pirce-xpenglaos.html` |
 
@@ -32,6 +34,7 @@
 | `js/` | ຂໍ້ມູນລາຄາ ແລະ ໂຄດທີ່ຫຼາຍໜ້າໃຊ້ຮ່ວມກັນ |
 | `images/cars/` | ຮູບລົດ, ເບາະ ແລະ ລໍ້ XPENG |
 | `images/benz/` | ຮູບລົດ ແລະ ຊື່ລຸ້ນ Mercedes-Benz |
+| `images/models/` | ຮູບໃນໜ້າລົດສະເພາະລຸ້ນ |
 | `images/quiz/` | ຮູບພື້ນຫຼັງໃນເກມ |
 | `images/thumbs/` | ຮູບນ້ອຍໃນໜ້າຫຼັກ ແລະ ໜ້າເລືອກເກມ |
 | `images/share/` | ຮູບທີ່ຂຶ້ນເວລາແຊຣ໌ລິ້ງ |
