@@ -7,7 +7,7 @@
 //   photos    ໃສ່ໃນລຸ້ນຍ່ອຍ ຖ້າລໍ້ຂອງ Spec ນັ້ນຕ່າງຈາກລຸ້ນຍ່ອຍອື່ນ (ໃຊ້ຮູບຄົນລະຊຸດ)
 //   wheels    ຂະໜາດລໍ້ (ນິ້ວ), ໃສ່ເມື່ອຢາກໃຫ້ສະແດງ
 //   extraColors   ສີທີ່ຕ້ອງຈ່າຍເພີ່ມ: ຊື່, ລາຄາເພີ່ມ ແລະ note (ຄຳອະທິບາຍ, ບໍ່ໃສ່ກໍໄດ້)
-//   wheelOptions  ລໍ້ໃຫ້ເລືອກ: ຊື່, ລາຄາເພີ່ມ (0 = ລວມແລ້ວ), ຊຸດຮູບລົດ ແລະ image (ຮູບລໍ້ images/cars/<image>.jpg). ອັນທຳອິດແມ່ນອັນທີ່ມາກັບລົດ
+//   wheelOptions  ລໍ້ໃຫ້ເລືອກ: ຊື່, ລາຄາເພີ່ມ (0 = ລວມແລ້ວ), ຊຸດຮູບລົດ ແລະ image (ຮູບລໍ້ images/cars/wheels/<image>.jpg). ອັນທຳອິດແມ່ນອັນທີ່ມາກັບລົດ
 //   addOns        ອຸປະກອນເສີມທີ່ເລືອກເພີ່ມໄດ້: ຊື່ ແລະ ລາຄາ
 //   includes      ອຸປະກອນທີ່ລວມໃນລາຄາ
 //   type      ໝວດໃນເມນູ: SUV, Sedan ຫຼື MPV
@@ -15,10 +15,10 @@
 //   stock     ຊື່ຂອງລຸ້ນຍ່ອຍນີ້ໃນ Sheet stock: 'Model|Version'. ຖ້າຊື່ໃນ Sheet ປ່ຽນ ຕ້ອງແກ້ບ່ອນນີ້ນຳ
 //   stockColors   ສີທີ່ Sheet stock ໃຊ້ຊື່ອື່ນ: { 'ຊື່ໃນເວັບ': ['ຊື່ໃນ Sheet'] }
 //   testDrive  true = ມີລົດໃຫ້ທົດລອງຂັບ, ສະແດງໃນ test-drive.html
-//   side      ຮູບດ້ານຂ້າງໃນ tab ເມນູ: images/cars/<side>.jpg (700×300). ບໍ່ໃສ່ກໍໄດ້, ຈະໃຊ້ຮູບລົດປົກກະຕິແທນ
+//   side      ຮູບດ້ານຂ້າງໃນ tab ເມນູ: images/cars/side/<side>.jpg (700×300). ບໍ່ໃສ່ກໍໄດ້, ຈະໃຊ້ຮູບລົດປົກກະຕິແທນ
 //   page      ໜ້າຂອງລຸ້ນນັ້ນ ເຊັ່ນ g6.html
 //   banner    ຮູບໃຫຍ່ຂ້າງເທິງໜ້າ. ໃສ່ໃຫ້ລຸ້ນໃດ ລຸ້ນນັ້ນຈະຂຶ້ນປ້າຍ "ມາໃໝ່". ລຶບອອກເມື່ອບໍ່ໃໝ່ແລ້ວ
-//   interiors ສີເບາະທີ່ນຳເຂົ້າ: ຊື່ຕາມ Sheet stock, ຮູບ images/cars/<image>.jpg, ສີຂອງວົງ ແລະ stock (ຊື່ອື່ນຂອງສີນີ້ໃນ Sheet, ບໍ່ໃສ່ກໍໄດ້)
+//   interiors ສີເບາະທີ່ນຳເຂົ້າ: ຊື່ຕາມ Sheet stock, ຮູບ images/cars/seats/<image>.jpg, ສີຂອງວົງ ແລະ stock (ຊື່ອື່ນຂອງສີນີ້ໃນ Sheet, ບໍ່ໃສ່ກໍໄດ້)
 //   wheelOptions ລໍ້ທີ່ເລືອກໄດ້. only / except = ໃສ່ໄດ້ສະເພາະສີ / ທຸກສີຍົກເວັ້ນສີເຫຼົ່ານີ້. ask ໃຊ້ໄດ້ຄືກັນ
 //   colors    ຊື່ໄຟລ໌ໃນ images/cars/<photos>-<ສີ>.jpg. ປ່ອຍ [] ຖ້າຍັງບໍ່ຢືນຢັນສີ
 
@@ -315,7 +315,7 @@ window.XPENG_PRICES = {
   // ລຽງຈາກໃໝ່ໄປເກົ່າໃນແຕ່ລະໝວດ. ໜ້າເວັບ ແລະ tab ສະແດງຕາມລຳດັບນີ້. ລຸ້ນໃໝ່ໃຫ້ໃສ່ໄວ້ເທິງສຸດຂອງໝວດ
   models: [
     // SUV
-    { name: 'L03', type: 'SUV', testDrive: true, ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, interiors: [{ name: 'Gris Graphite', image: 'seat-l03-gris-graphite', color: '#55525a', stock: ['Dark Gray'] }], photos: 'l03', page: 'l03.html', side: 'side-l03', banner: 'images/cars/new-l03.jpg', compare: [
+    { name: 'L03', type: 'SUV', testDrive: true, ready: true, stockColors: { 'Rock Gray': ['Star Gray'], 'Polar Black': ['Midnight Black'] }, interiors: [{ name: 'Gris Graphite', image: 'seat-l03-gris-graphite', color: '#55525a', stock: ['Dark Gray'] }], photos: 'l03', page: 'l03.html', side: 'side-l03', banner: 'images/banners/new-l03.jpg', compare: [
       ['ແບັດເຕີຣີ', 'Battery', ['58.2 kWh', '37.2 kWh', '71.1 kWh']],
       ['ເຄື່ອງປັ່ນໄຟ', 'Generator', [false, '1.5 L', false]],
       ['ລໍ້', 'Wheels', [['18 ນິ້ວ', '18-inch'], ['18 ນິ້ວ', '18-inch'], ['20 ນິ້ວ', '20-inch']]],
@@ -334,7 +334,7 @@ window.XPENG_PRICES = {
       { name: 'Long Range Ultra', stock: 'L03|Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 480, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'],
         includes: ['ແບັດເຕີຣີ 71.1 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.6 ວິນາທີ', 'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)', 'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ', 'ລຳໂພງ XOPERA 20 ໜ່ວຍ', 'ເບາະໜ້າມີລະບົບນວດ', 'ຊິບ Turing AI 3 ໂຕ', 'ປ່ຽນເລນອັດຕະໂນມັດ', 'ລະບົບຫຼຸດສຽງລົບກວນ', ...L03_INCLUDES] }
     ] },
-    { name: 'GX', type: 'SUV', page: 'gx.html', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, interiors: [{ name: 'Lin Wuzi', image: 'seat-gx-lin-wuzi', color: '#5e424d' }, { name: 'Dawn White', image: 'seat-gx-dawn-white', color: '#d3d2cf' }, { name: 'Platinum Brown', image: 'seat-gx-platinum-brown', color: '#ad8559' }], photos: 'gx', side: 'side-gx', banner: 'images/cars/new-gx.jpg', compare: [
+    { name: 'GX', type: 'SUV', page: 'gx.html', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, interiors: [{ name: 'Lin Wuzi', image: 'seat-gx-lin-wuzi', color: '#5e424d' }, { name: 'Dawn White', image: 'seat-gx-dawn-white', color: '#d3d2cf' }, { name: 'Platinum Brown', image: 'seat-gx-platinum-brown', color: '#ad8559' }], photos: 'gx', side: 'side-gx', banner: 'images/banners/new-gx.jpg', compare: [
       ['ຊິບ Turing AI', 'Turing AI chips', ['1', '3']],
       ['ລຳໂພງ', 'Speakers', ['23', '33']],
       ['ຖົງລົມ', 'Airbags', ['10', '11']],

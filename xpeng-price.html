@@ -290,7 +290,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   </div>
 </main>
 <footer>
-<div class="scene"><img src="images/cars/contact-x9.jpg" alt="" width="1350" height="900" loading="lazy"></div>
+<div class="scene"><img src="images/banners/contact-x9.jpg" alt="" width="1350" height="900" loading="lazy"></div>
 <div class="contact">
   <h2><b data-en="Found one you like?">ສົນໃຈລຸ້ນໃດ?</b> <span data-en="Talk to us today">ລົມກັບພວກເຮົາໄດ້ເລີຍ</span></h2>
   <a class="tel" data-call></a>
@@ -302,13 +302,13 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   <div class="sign"><img src="images/logo/xpeng-logo-white.svg" alt="XPENG Laos"><a href="#top" data-en="Back to top">ກັບຂຶ້ນເທິງ</a></div>
 </div>
 </footer>
-<script src="js/xpeng-prices.js?v=41"></script>
+<script src="js/xpeng-prices.js?v=42"></script>
 <script src="js/register-config.js"></script>
 <script src="js/live-prices.js"></script>
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="xpeng"></script>
 <script src="js/xpeng-stock.js"></script>
-<script src="js/xpeng-menu.js?v=2"></script>
+<script src="js/xpeng-menu.js?v=3"></script>
 <script>
   const data = window.XPENG_PRICES;
   // ?lang=en shows the same page in English. t() holds both texts; tr() looks up text from the price file.
@@ -456,7 +456,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       seatShown = seatOpen ? seat : null;
       const row = el('div', { className: 'colors' }, ...dots, el('span', {}, seat.name));
       // The photo is only downloaded once someone opens it.
-      seats.replaceChildren(el('div', { className: 'head' }, el('h4', {}, t('ສີເບາະ', 'Seat colour')), look), row, ...(seatOpen ? [el('img', { className: fresh ? 'in' : '', src: `images/cars/${seat.image}.jpg`, alt: t(`ພາຍໃນ XPENG ${model.name}, ເບາະ ${seat.name}`, `XPENG ${model.name} interior, ${seat.name} seats`), width: 768, height: 432 })] : []));
+      seats.replaceChildren(el('div', { className: 'head' }, el('h4', {}, t('ສີເບາະ', 'Seat colour')), look), row, ...(seatOpen ? [el('img', { className: fresh ? 'in' : '', src: `images/cars/seats/${seat.image}.jpg`, alt: t(`ພາຍໃນ XPENG ${model.name}, ເບາະ ${seat.name}`, `XPENG ${model.name} interior, ${seat.name} seats`), width: 768, height: 432 })] : []));
       if (focused >= 0) seats.querySelectorAll('button')[focused]?.focus({ preventScroll: true });
     }
 
@@ -507,7 +507,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
         // Tapping a chosen extra colour again goes back to an included one.
         return pick(c, c.name === color, [dot], () => { color = c.name === color ? version.colors[0] : c.name; });
       })));
-      if (wheels.length) inside.push(el('h4', {}, t('ລໍ້', 'Wheels')), el('div', { className: 'picks wheels' }, ...wheels.map(w => pick(w, w === wheel, [el('img', { loading: 'lazy', src: `images/cars/${w.image}.jpg`, alt: '', width: 60, height: 60 })], () => { wheel = w; }))));
+      if (wheels.length) inside.push(el('h4', {}, t('ລໍ້', 'Wheels')), el('div', { className: 'picks wheels' }, ...wheels.map(w => pick(w, w === wheel, [el('img', { loading: 'lazy', src: `images/cars/wheels/${w.image}.jpg`, alt: '', width: 60, height: 60 })], () => { wheel = w; }))));
       if (addOns.length) inside.push(el('h4', {}, t('ອຸປະກອນເສີມ', 'Extras')), el('div', { className: 'picks one' }, ...addOns.map(o =>
         pick(o, chosen.has(o.name), [], () => { if (!chosen.delete(o.name)) chosen.add(o.name); }))));
       const fold = el('div', { hidden: !moreOpen }, ...inside);
@@ -515,7 +515,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
         el('span', {}, t('ອອບຊັນພິເສດ', 'More options'), el('small', {}, [extras.length && t('ສີພິເສດ', 'Special colours'), wheels.length && t('ລໍ້', 'Wheels'), addOns.length && t('ອຸປະກອນເສີມ', 'Extras')].filter(Boolean).join(', '))),
         // A glimpse of what is inside: a few colours, and the wheels that fit the chosen one.
         el('span', { className: 'peek' }, ...extras.slice(-3).map(c => { const i = el('i'); i.style.setProperty('--c', swatch[c.name] || '#999'); return i; }),
-          ...wheels.map(w => el('img', { loading: 'lazy', src: `images/cars/${w.image}.jpg`, alt: '', width: 22, height: 22 }))));
+          ...wheels.map(w => el('img', { loading: 'lazy', src: `images/cars/wheels/${w.image}.jpg`, alt: '', width: 22, height: 22 }))));
       more.setAttribute('aria-expanded', moreOpen);
       if (picks) parts.push(more, fold);
       const line = (name, price, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, price));
@@ -634,7 +634,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   function menuItem(m) {
     const v = m.versions.find(x => x.colors.length) || m.versions[0];
     return el('li', {}, el('a', { href: '#' + m.photos, onclick: close },
-      el('img', { src: `images/cars/${m.side || `${v.photos || m.photos}-${slug(v.colors[0])}`}.jpg`, className: m.side ? '' : 'angled', alt: '', width: 700, height: 300 }),
+      el('img', { src: `images/cars/${m.side ? `side/${m.side}` : `${v.photos || m.photos}-${slug(v.colors[0])}`}.jpg`, className: m.side ? '' : 'angled', alt: '', width: 700, height: 300 }),
       el('b', {}, m.name), ...(m.banner ? [el('sup', {}, 'NEW')] : []),
       el('small', {}, fromPrice(m))));
   }
