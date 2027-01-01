@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
 <script src="js/lang.js"></script>
-<link rel="stylesheet" href="css/model-page.css?v=5">
+<link rel="stylesheet" href="css/model-page.css?v=6">
 </head>
 <body>
 <header><div class="bar">
@@ -68,13 +68,8 @@
 </section>
 
 <section id="seats" class="grey" data-clear>
-  <div class="pic wide"><img id="seat" src="images/models/seat-gx-platinum-brown.jpg" alt="" width="1400" height="678" loading="lazy"></div>
-  <div class="pick">
-    <h2><span data-l="lo">ສີເບາະ</span><span data-l="en" lang="en">Seat colour</span></h2>
-    <p class="sub"><span data-l="lo">6 ບ່ອນນັ່ງ (2+2+2)</span><span data-l="en" lang="en">Six seats (2+2+2)</span></p>
-    <p class="which" id="seat-name" aria-live="polite"></p>
-    <div class="colors" id="seat-colors"></div>
-  </div>
+  <h2 class="sr"><span data-l="lo">ສີເບາະ</span><span data-l="en" lang="en">Seat colour</span></h2>
+  <div class="pic wide"><img id="seat" src="images/models/seat-gx-platinum-brown.jpg" alt="" width="1400" height="678" loading="lazy"><div id="seat-colors" role="group"></div></div>
 </section>
 
 <section id="looks" data-clear>
@@ -180,11 +175,12 @@
       ['ສາກໄວ 10-80%', 'Fast charging 10-80%', of('charge')],
       ['ແບັດເຕີຣີ', 'Battery', of('battery')],
       ...model.compare.map(([lo, en, cells]) => [lo, en, cells, 'high']),
+      ['ບ່ອນນັ່ງ', 'Seats', all(['6 (2+2+2)', '6 (2+2+2)'])],
       ['ຍາວ x ກວ້າງ x ສູງ', 'Length x width x height', all('5,265 x 1,999 x 1,800 mm')],
       ['ໄລຍະຫ່າງລໍ້ໜ້າ-ຫຼັງ', 'Wheelbase', all('3,115 mm')]
     ]
   };
 </script>
-<script src="js/model-page.js?v=12"></script>
+<script src="js/model-page.js?v=13"></script>
 </body>
 </html>
