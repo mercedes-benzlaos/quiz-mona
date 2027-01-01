@@ -23,61 +23,67 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
 <script src="js/lang.js"></script>
 <style>
-:root { --ink:#0e0e0c; --muted:#5c5c56; --line:#e2e2dc; --bg:#f5f6f1; --green:#4f6d17; --n:2; }
+:root { --ink:#0e0e0c; --muted:#5c5c60; --line:#e4e4e4; --bg:#f4f4f4; --green:#4f6d17; --pale:#eef2e0; --n:2; }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
 body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 'Figtree','Noto Sans Lao',sans-serif; }
-header { background:#fff; border-bottom:1px solid var(--line); }
-.bar { max-width:1080px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+header { background:#fff; }
+.bar { padding:13px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .bar img { display:block; height:18px; }
 .bar div { display:flex; align-items:center; gap:16px; }
-.back { color:var(--ink); text-underline-offset:4px; }
-main { max-width:1080px; margin:0 auto; padding:28px 20px 48px; }
-h1 { margin:0; font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.35; font-weight:600; }
-.lead { margin:4px 0 20px; color:var(--muted); }
-#table { background:#fff; border:1px solid var(--line); border-radius:4px; padding:0 18px 18px; }
-.row { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:0 14px; }
-.car { min-width:0; padding-top:16px; }
+.back { color:var(--ink); text-underline-offset:4px; white-space:nowrap; }
+main { max-width:1152px; margin:0 auto; padding:44px 16px 64px; text-align:center; }
+h1 { margin:0; font-size:clamp(1.9rem,5vw,3rem); line-height:1.35; font-weight:600; }
+.lead { margin:6px 0 28px; color:var(--muted); font-size:1.05rem; }
+#table { padding:16px 12px 24px; border-radius:20px; background:#fff; }
+.row { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:6px; }
+.cars { gap:12px; }
+.car { min-width:0; }
 .car img { display:block; width:100%; height:auto; aspect-ratio:1100/480; object-fit:contain; }
 .car label { display:block; margin-top:8px; }
 .car label span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-select { display:block; width:100%; min-height:46px; margin:0; padding:8px 38px 8px 14px; border:1px solid #9a9a92; border-radius:3px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e0c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/20px; color:inherit; font:inherit; font-size:1rem; font-weight:400; appearance:none; text-overflow:ellipsis; }
-.car .drop { display:block; margin:6px 0 0 auto; padding:6px 0; border:0; background:none; color:var(--muted); font:inherit; font-size:.9rem; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+select { display:block; width:100%; min-height:48px; margin:0; padding:8px 36px 8px 16px; border:1px solid #8a8a8a; border-radius:99px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e0c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/18px; color:inherit; font:inherit; font-size:1rem; font-weight:400; appearance:none; text-overflow:ellipsis; }
+.car .drop { min-height:44px; margin-top:4px; padding:6px 12px; border:0; background:none; color:var(--muted); font:inherit; font-size:.95rem; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 /* Names and prices stay in view while the rows scroll. */
-#names { position:sticky; top:0; z-index:2; margin:12px -18px 0; padding:10px 18px; border-block:1px solid var(--line); background:#fff; line-height:1.35; }
-#names b { display:block; font-weight:600; font-size:.95rem; }
+#names { position:sticky; top:0; z-index:2; margin:14px -12px 0; padding:10px 12px 12px; background:#fff; line-height:1.35; }
+#names b { display:block; font-weight:600; font-size:.97rem; }
 #names span { display:block; margin-top:2px; font-size:1.25rem; font-weight:600; font-variant-numeric:tabular-nums; }
 #names s { color:var(--muted); font-size:.85rem; font-weight:400; }
-.only { display:flex; align-items:center; gap:10px; min-height:44px; margin-top:10px; font-size:.95rem; cursor:pointer; }
-.only input { width:20px; height:20px; margin:0; accent-color:var(--green); }
-.warn { margin:10px 0 0; padding:10px 14px; border-radius:3px; background:#f5f8ec; font-size:.9rem; line-height:1.5; }
-h2 { margin:22px 0 0; padding-bottom:6px; font-size:1.1rem; line-height:1.4; font-weight:600; border-bottom:1px solid var(--ink); }
-.item { padding:9px 0 10px; border-bottom:1px solid var(--line); }
-.item h3 { margin:0; color:var(--muted); font-size:.85rem; line-height:1.5; font-weight:400; }
-.item .row > div { min-width:0; overflow-wrap:anywhere; line-height:1.45; }
-.item.diff .row > div { font-weight:600; }
-.item small { color:var(--muted); font-size:.85rem; font-weight:400; }
-.item .yes { color:var(--green); font-weight:600; }
-.item .row > .no, .item .row > .ask { color:#74746d; font-weight:400; }
-.go { align-items:stretch; margin-top:20px; }
-.go a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:6px 8px; border:1px solid var(--ink); border-radius:3px; color:var(--ink); font-weight:600; font-size:.95rem; line-height:1.35; text-align:center; text-decoration:none; }
-.go a:hover { background:var(--ink); color:#fff; }
-.chat { display:flex; align-items:center; justify-content:center; gap:10px; min-height:56px; margin-top:12px; padding:8px 18px; border-radius:3px; background:var(--ink); color:#fff; font-weight:600; line-height:1.4; text-decoration:none; }
-.chat:hover { background:var(--green); }
-.chat svg { flex:none; width:22px; height:22px; fill:none; stroke:#8fbf35; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-.chat:hover svg { stroke:currentColor; }
-.note { margin:14px 0 0; color:var(--muted); font-size:.9rem; }
+.only { position:relative; display:inline-flex; align-items:center; gap:12px; min-height:48px; margin-top:6px; padding:4px 20px 4px 14px; border-radius:99px; background:#f4f4f4; cursor:pointer; }
+.only input { position:relative; flex:none; width:44px; height:26px; margin:0; border-radius:99px; background:#8a8a8a; appearance:none; cursor:pointer; transition:background .2s; }
+.only input::before { content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .2s; }
+.only input:checked { background:var(--green); }
+.only input:checked::before { transform:translateX(18px); }
+.warn { max-width:640px; margin:14px auto 0; padding:12px 18px; border-radius:16px; background:#fdf3d9; font-size:.95rem; line-height:1.55; text-wrap:balance; }
+h2 { margin:30px 0 4px; font-size:1.35rem; line-height:1.4; font-weight:600; }
+.item h3 { margin:12px 0 6px; font-size:.95rem; line-height:1.4; font-weight:600; }
+.cell { display:grid; place-items:center; align-content:center; min-height:44px; padding:7px 8px; border-radius:16px; background:#f4f4f4; color:#45454a; font-size:.97rem; line-height:1.35; overflow-wrap:anywhere; }
+.cell.best { background:var(--pale); color:#33470c; font-weight:600; }
+.cell small { font-size:.85rem; font-weight:400; }
+.go { gap:10px; margin-top:32px; }
+.btn, .add { display:flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:8px 16px; border:1px solid #5c5c60; border-radius:99px; background:none; color:var(--ink); font:inherit; font-weight:600; line-height:1.35; text-align:center; text-decoration:none; cursor:pointer; transition:background .2s,color .2s; }
+.btn:hover, .add:hover { border-color:var(--green); background:var(--green); color:#fff; }
+.btn.main { max-width:520px; margin:10px auto 0; border-color:var(--ink); background:var(--ink); color:#fff; }
+.btn.main:hover { border-color:var(--green); background:var(--green); }
+.btn svg { flex:none; width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.note { max-width:820px; margin:18px auto 0; color:var(--muted); font-size:.9rem; text-wrap:balance; }
 .add { display:none; }
 :focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
 @media (min-width:800px) {
-  .item { display:grid; grid-template-columns:210px 1fr; align-items:baseline; }
-  #names, .cars, .go { padding-left:228px; }
-  .go { padding-left:210px; }
-  .cars { padding-left:210px; }
-  .add { display:block; min-height:44px; margin-top:10px; padding:6px 18px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; font-weight:600; cursor:pointer; }
-  .add:hover { border-color:var(--ink); }
+  #table { padding:32px 32px 36px; }
+  #names { margin-inline:-32px; padding-inline:32px; }
+  .cars, #names, .item { padding-left:calc(230px + 32px); }
+  .cars, .item { padding-left:230px; }
+  .row { gap:12px; }
+  .item { position:relative; margin-top:12px; }
+  .item h3 { position:absolute; left:0; top:0; bottom:0; display:flex; align-items:center; width:218px; margin:0; font-size:1.05rem; font-weight:400; text-align:left; }
+  .cell { min-height:52px; border-radius:26px; }
+  h2 { margin-top:40px; text-align:left; }
+  .add { display:inline-flex; margin-top:16px; }
+  .go { max-width:760px; margin-inline:auto; }
 }
-@media (max-width:374px) { .bar img { height:15px; } .bar, .bar div { gap:10px; } main { padding-inline:12px; } #table { padding-inline:12px; } #names { margin-inline:-12px; padding-inline:12px; } .row { gap:0 10px; } select { padding-left:10px; font-size:.95rem; } }
+@media (max-width:374px) { .bar img { height:15px; } .bar, .bar div { gap:10px; } main { padding-inline:10px; } #table { padding-inline:8px; } #names { margin-inline:-8px; padding-inline:8px; } .cars { gap:8px; } select { padding-left:12px; font-size:.95rem; } .cell { font-size:.92rem; } .btn { padding-inline:10px; } }
+@media (prefers-reduced-motion:reduce) { .btn, .add, .only input, .only input::before { transition:none; } }
 </style>
 </head>
 <body>
@@ -96,8 +102,8 @@ h2 { margin:22px 0 0; padding-bottom:6px; font-size:1.1rem; line-height:1.4; fon
     <p class="warn" id="warn" hidden><span data-l="lo">ໄລຍະທາງວັດຄົນລະມາດຕະຖານ (WLTP ແລະ CLTC). ຕົວເລກ CLTC ມັກສູງກວ່າ, ຈຶ່ງທຽບກັນໂດຍກົງບໍ່ໄດ້.</span><span data-l="en" lang="en">These ranges use different tests (WLTP and CLTC). CLTC figures are usually higher, so they cannot be compared directly.</span></p>
     <div id="rows"></div>
     <div class="row go" id="go"></div>
-    <a class="chat" id="chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.200-4A8 8 0 1 1 8.300 19z"/><path d="M8.500 10.500h7M8.500 13.500h4.500"/></svg><span data-l="lo">ໃຫ້ທີມຂາຍຊ່ວຍເລືອກ</span><span data-l="en" lang="en">Ask our team to help you choose</span></a>
-    <p class="note"><span data-l="lo">✓ ມີ, – ບໍ່ມີ. ສະເປັກອາດປ່ຽນແປງ, ກະລຸນາຢືນຢັນກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">✓ yes, – no. Specifications may change, please confirm with our sales team.</span></p>
+    <a class="btn main" id="chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span data-l="lo">ໃຫ້ທີມຂາຍຊ່ວຍເລືອກ</span><span data-l="en" lang="en">Ask our team to help you choose</span></a>
+    <p class="note"><span data-l="lo">ສີຂຽວໝາຍຄ່າທີ່ດີກວ່າ. ✓ ມີ, – ບໍ່ມີ. ສະເປັກອາດປ່ຽນແປງ, ກະລຸນາຢືນຢັນກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">Green marks the better figure. ✓ yes, – no. Specifications may change, please confirm with our sales team.</span></p>
   </div>
 </main>
 <script src="js/xpeng-prices.js?v=32"></script>
@@ -132,12 +138,16 @@ h2 { margin:22px 0 0; padding-bottom:6px; font-size:1.1rem; line-height:1.4; fon
     list.onchange = () => { change(list.value); paint(); $(id)?.focus({ preventScroll: true }); };
     return el('label', {}, el('span', {}, name), list);
   }
-  function cell(x) {
-    const mark = (sign, label, className) => { const s = el('span', {}, sign); s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); return el('div', { className }, s); };
-    if (x === true) return mark('✓', t('ມີ', 'Yes'), 'yes');
-    if (x === false) return mark('–', t('ບໍ່ມີ', 'No'), 'no');
-    if (x === null || x === undefined) return el('div', { className: 'ask' }, t('ສອບຖາມ', 'Ask us'));
-    return el('div', {}, ...(Array.isArray(x) ? [t(...x)] : [x]));
+  const word = x => x === true ? '✓' : x === false ? '–' : x === null || x === undefined ? t('ສອບຖາມ', 'Ask us') : Array.isArray(x) ? t(...x) : x;
+  // Rows where one figure is simply better. Seats, drive, generator and body type are a matter of taste.
+  const LOW = ['accel', 'charge'], PLAIN = ['seats', 'drive', 'generator', 'top', 'plainRange'];
+  // The cells to tint green: the better figure, or a feature another car lacks. Nothing is better than an unknown.
+  function best(values, key) {
+    if (PLAIN.includes(key) || values.some(x => x === null || x === undefined)) return [];
+    if (values.includes(true)) return values.includes(false) ? values.map(x => x !== false) : [];
+    const n = values.map(x => x === false ? 0 : parseFloat(String(Array.isArray(x) ? x[1] : x).replace(/,/g, '')));
+    const top = Math[LOW.includes(key) ? 'min' : 'max'](...n);
+    return n.some(isNaN) || n.every(x => x === top) ? [] : n.map(x => x === top);
   }
 
   function paint() {
@@ -154,27 +164,38 @@ h2 { margin:22px 0 0; padding-bottom:6px; font-size:1.1rem; line-height:1.4; fon
       el('span', {}, versions[i].ask ? t('ສອບຖາມລາຄາ', 'Ask for price') : usd(versions[i].price), ...(versions[i].oldPrice ? [' ', el('s', {}, usd(versions[i].oldPrice))] : [])))));
 
     const same = list => list.every(x => JSON.stringify(x) === JSON.stringify(list[0]));
-    const row = (lo, en, values, cells = values.map(cell)) => {
+    const mixed = !same(versions.map(v => v.test)); // WLTP against CLTC: no winner
+    const row = (lo, en, values, key) => {
       if (values.every(x => x === false || x === null)) return null; // nothing to tell
-      const diff = !same(values);
-      return !diff && $('only').checked ? null : el('div', { className: diff ? 'item diff' : 'item' }, el('h3', {}, t(lo, en)), el('div', { className: 'row' }, ...cells));
+      if (same(values) && $('only').checked) return null;
+      const good = best(values, key), cells = [];
+      // Neighbours that say the same share one wide cell.
+      for (let i = 0, n; i < values.length; i += n) {
+        for (n = 1; i + n < values.length && word(values[i + n]) === word(values[i]);) n++;
+        const [figure, test] = key === 'range' || key === 'plainRange' ? word(values[i]).split('|') : [word(values[i])];
+        const c = el('div', { className: good[i] ? 'cell best' : 'cell' }, el('span', {}, figure, ...(test ? [' ', el('small', {}, test)] : [])));
+        if (typeof values[i] === 'boolean') { c.firstChild.setAttribute('role', 'img'); c.firstChild.setAttribute('aria-label', `${cars.slice(i, i + n).map(full).join(', ')}: ${values[i] ? t('ມີ', 'Yes') : t('ບໍ່ມີ', 'No')}`); }
+        c.style.gridColumnEnd = `span ${n}`;
+        cells.push(c);
+      }
+      return el('div', { className: 'item' }, el('h3', {}, t(lo, en)), el('div', { className: 'row' }, ...cells));
     };
     const top = [
-      row('ໄລຍະທາງສູງສຸດ', 'Maximum range', versions.map(v => `${v.range} ${v.test}`), versions.map(v => el('div', {}, `${v.range.toLocaleString('en-US')} km `, el('small', {}, v.test)))),
-      row('ຫົວສາກ', 'Charging port', versions.map(v => v.plug)),
-      row('ປະເພດລົດ', 'Body type', cars.map(c => c.model.type))
+      row('ໄລຍະທາງສູງສຸດ', 'Maximum range', versions.map(v => `${v.range.toLocaleString('en-US')} km|${v.test}`), mixed ? 'plainRange' : 'range'),
+      row('ຫົວສາກ', 'Charging port', versions.map(v => v.plug), 'top'),
+      row('ປະເພດລົດ', 'Body type', cars.map(c => c.model.type), 'top')
     ];
     const sheets = versions.map(v => specs.cars[v.stock] || {});
     const groups = [[t('ພາບລວມ', 'Overview'), top], ...specs.groups.map(([lo, en, rows]) => [t(lo, en), rows.map(([key, a, b]) => {
       // A fully electric car drives its whole range on electricity, so this row is only for cars with a generator.
-      if (key === 'electric') return sheets.some(s => s.electric) ? row(a, b, sheets.map((s, i) => s.electric || `${versions[i].range} km`)) : null;
-      return row(a, b, sheets.map(s => s[key] ?? null));
+      if (key === 'electric') return sheets.some(s => s.electric) ? row(a, b, sheets.map((s, i) => s.electric || `${versions[i].range} km`), mixed ? 'top' : key) : null;
+      return row(a, b, sheets.map(s => s[key] ?? null), key);
     })])].map(([title, rows]) => [title, rows.filter(Boolean)]).filter(([, rows]) => rows.length);
     $('rows').replaceChildren(...groups.flatMap(([title, rows]) => [el('h2', {}, title), ...rows]));
     if (!groups.length) $('rows').append(el('p', { className: 'note' }, t('ສອງຄັນນີ້ຄືກັນທຸກຢ່າງ.', 'These cars are the same.')));
-    $('warn').hidden = same(versions.map(v => v.test));
+    $('warn').hidden = !mixed;
 
-    $('go').replaceChildren(...cars.map(c => el('a', { href: `xpeng-price.html${t('', '?lang=en')}#${c.model.photos}` }, t(`ເບິ່ງ ${c.model.name}`, `See ${c.model.name}`))));
+    $('go').replaceChildren(...cars.map(c => el('a', { className: 'btn', href: c.model.page ? `${c.model.page}?lang=${t('lo', 'en')}` : `xpeng-price.html${t('', '?lang=en')}#${c.model.photos}` }, t(`ເບິ່ງ ${c.model.name}`, `See ${c.model.name}`))));
     $('chat').href = `https://wa.me/${data.whatsapp}?text=` + encodeURIComponent([t('ສະບາຍດີ, ກຳລັງທຽບລົດລຸ້ນນີ້ ແລະ ຢາກໃຫ້ຊ່ວຍແນະນຳ:', 'Hello, I am comparing these cars and would like some advice:'), ...cars.map(c => '- ' + full(c))].join('\n'));
     document.title = t('ທຽບລຸ້ນລົດ XPENG Laos', 'Compare XPENG cars | XPENG Laos');
     document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html${t('', '?lang=en')}`; });
