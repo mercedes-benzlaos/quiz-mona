@@ -16,13 +16,14 @@ header { display:flex; align-items:center; gap:28px; padding:16px 32px; backgrou
 header img { height:22px; width:auto; }
 header [data-lang-switch] { margin-left:auto; color:#fff; }
 @media (max-width:480px) { header { gap:12px; } header:has(img + img) img { height:13px; } }
+@media (max-width:359px) { header { gap:10px; } header img { height:17px; } header:has(img + img) img { height:9px; } }
 form { width:100%; max-width:1160px; margin:0 auto; padding:clamp(20px,3.5vw,40px) 32px; display:grid; grid-template-columns:1.15fr 1fr; gap:clamp(28px,4vw,56px); align-content:center; }
 h1 { grid-column:1/-1; margin:0; font-size:clamp(1.8rem,3.6vw,2.6rem); line-height:1.35; font-weight:600; }
 h1 small { display:block; font-size:1.05rem; font-weight:400; color:#5c5c56; }
 fieldset { margin:0; padding:0; border:0; min-width:0; }
 legend, .field { font-weight:600; }
 legend { padding:0; margin-bottom:8px; }
-.cars { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.cars { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .car { position:relative; cursor:pointer; border-radius:6px; overflow:hidden; background:#fff; border:3px solid #dcdcd6; }
 .car.wide { grid-column:1/-1; }
 .car img { display:block; width:100%; aspect-ratio:2.5/1; object-fit:cover; object-position:center 78%; }
@@ -46,7 +47,7 @@ section p { margin:16px 0 24px; }
 [hidden] { display:none !important; }
 button:disabled { opacity:.6; cursor:wait; }
 :focus-visible { outline:3px solid #4b8bd8; outline-offset:2px; }
-@media (max-width:820px) and (orientation:portrait), (max-width:700px) { form { grid-template-columns:1fr; align-content:start; } header { padding:14px 20px; } form { padding-left:20px; padding-right:20px; } }
+@media (max-width:820px) and (orientation:portrait), (max-width:700px) { form { grid-template-columns:minmax(0,1fr); align-content:start; } header { padding:14px 20px; } form { padding-left:20px; padding-right:20px; } }
 </style>
 </head>
 <body>
