@@ -1,5 +1,5 @@
 // ລາຄາ Mercedes-Benz ທັງໝົດຢູ່ໄຟລ໌ນີ້ໄຟລ໌ດຽວ. ແກ້ບ່ອນນີ້ ແລ້ວໜ້າ mercedes-price.html ແລະ mercedes-installment.html ຈະປ່ຽນຕາມ.
-//   id        ຊື່ໄຟລ໌ຮູບ: benz/<id>.jpg (1920×1080) ແລະ benz/name-<id>.svg (ຊື່ລຸ້ນ)
+//   id        ຊື່ໄຟລ໌ຮູບ: images/benz/<id>.jpg (1920×1080) ແລະ images/benz/name-<id>.svg (ຊື່ລຸ້ນ)
 //   year      ປີຜະລິດ              price     ລາຄາຂາຍ (USD)
 //   oldPrice  ລາຄາກ່ອນຫຼຸດ         deal      ຊື່ໂປຣ
 //   status    ready = ພ້ອມສົ່ງ, order = ເປີດຈອງ

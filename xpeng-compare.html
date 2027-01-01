@@ -10,18 +10,18 @@
 <meta property="og:title" content="ທຽບລຸ້ນລົດ XPENG Laos">
 <meta property="og:description" content="ເອົາລົດໄຟຟ້າ XPENG ແຕ່ລະລຸ້ນມາທຽບກັນ: ລາຄາ, ໄລຍະທາງ ແລະ ອຸປະກອນ">
 <meta property="og:url" content="https://smpauto.la/xpeng-compare">
-<meta property="og:image" content="https://smpauto.la/share-xpeng-l03.jpg">
+<meta property="og:image" content="https://smpauto.la/images/share/xpeng-l03.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="XPENG L03">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="XPENG-Logo.svg">
+<link rel="icon" type="image/svg+xml" href="images/logo/XPENG-Logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
-<script src="lang.js"></script>
+<script src="js/lang.js"></script>
 <style>
 :root { --ink:#0e0e0c; --muted:#5c5c56; --line:#e2e2dc; --bg:#f5f6f1; --green:#4f6d17; --n:2; }
 * { box-sizing:border-box; }
@@ -82,7 +82,7 @@ h2 { margin:22px 0 0; padding-bottom:6px; font-size:1.1rem; line-height:1.4; fon
 </head>
 <body>
 <header><div class="bar">
-  <a href="xpeng-price.html" data-home><img src="xpeng-logo-black.svg" alt="XPENG"></a>
+  <a href="xpeng-price.html" data-home><img src="images/logo/xpeng-logo-black.svg" alt="XPENG"></a>
   <div><a class="back" href="xpeng-price.html" data-home><span data-l="lo">ລາຄາລົດ</span><span data-l="en" lang="en">Prices</span></a><button data-lang-switch></button></div>
 </div></header>
 <main>
@@ -100,8 +100,8 @@ h2 { margin:22px 0 0; padding-bottom:6px; font-size:1.1rem; line-height:1.4; fon
     <p class="note"><span data-l="lo">✓ ມີ, – ບໍ່ມີ. ສະເປັກອາດປ່ຽນແປງ, ກະລຸນາຢືນຢັນກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">✓ yes, – no. Specifications may change, please confirm with our sales team.</span></p>
   </div>
 </main>
-<script src="xpeng-prices.js?v=31"></script>
-<script src="xpeng-specs.js?v=2"></script>
+<script src="js/xpeng-prices.js?v=31"></script>
+<script src="js/xpeng-specs.js?v=2"></script>
 <script>
   // Prices, ranges and photos come from xpeng-prices.js, everything else from xpeng-specs.js.
   const data = window.XPENG_PRICES, specs = window.XPENG_SPECS;
@@ -123,7 +123,7 @@ h2 { margin:22px 0 0; padding-bottom:6px; font-size:1.1rem; line-height:1.4; fon
   function photo({ model, n }) {
     const v = model.versions[n], color = v.colors[0];
     const wheel = v.wheelOptions?.find(w => !w.ask && (!w.only || w.only.includes(color)) && !w.except?.includes(color));
-    return `cars/${wheel ? wheel.photos : v.photos || model.photos}-${slug(color)}.jpg`;
+    return `images/cars/${wheel ? wheel.photos : v.photos || model.photos}-${slug(color)}.jpg`;
   }
   function pick(id, name, items, value, change) {
     const list = el('select', { id }, ...items.map(([v, text]) => el('option', { value: v, selected: v === value }, text)));

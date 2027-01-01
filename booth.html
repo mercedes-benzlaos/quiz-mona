@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>ລົງທະບຽນຮ່ວມກິດຈະກຳ</title>
-<script src="lang.js"></script>
+<script src="js/lang.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
@@ -51,8 +51,8 @@ button:disabled { opacity:.6; cursor:wait; }
 </head>
 <body>
 <header>
-  <img src="xpeng-logo-white.svg" alt="XPENG" data-for="xpeng">
-  <img src="mercedes-name.svg" alt="Mercedes-Benz" data-for="mercedes">
+  <img src="images/logo/xpeng-logo-white.svg" alt="XPENG" data-for="xpeng">
+  <img src="images/logo/mercedes-name.svg" alt="Mercedes-Benz" data-for="mercedes">
   <button type="button" data-lang-switch></button>
 </header>
 <form novalidate autocomplete="off">
@@ -60,15 +60,15 @@ button:disabled { opacity:.6; cursor:wait; }
   <fieldset>
     <legend><span data-l="lo">ເລືອກເກມ</span><span data-l="en" lang="en">Choose a quiz</span></legend>
     <div class="cars">
-      <label class="car"><img src="thumbs/l03.jpg" alt=""><span>L03</span><input type="radio" name="game" value="l03.html" data-brand="xpeng" data-quiz="L03"></label>
-      <label class="car"><img src="thumbs/gx.jpg" alt=""><span>GX</span><input type="radio" name="game" value="gx.html" data-brand="xpeng" data-quiz="GX"></label>
-      <label class="car"><img src="thumbs/g6.jpg" alt=""><span>G6</span><input type="radio" name="game" value="g6.html" data-brand="xpeng" data-quiz="G6"></label>
-      <label class="car"><img src="thumbs/g9.jpg" alt=""><span>G9</span><input type="radio" name="game" value="g9.html" data-brand="xpeng" data-quiz="G9"></label>
-      <label class="car"><img src="thumbs/mona.jpg" alt=""><span>MONA M03</span><input type="radio" name="game" value="mona.html" data-brand="xpeng" data-quiz="MONA M03"></label>
-      <label class="car"><img src="thumbs/next-p7.jpg" alt=""><span>The Next P7</span><input type="radio" name="game" value="next-p7.html" data-brand="xpeng" data-quiz="The Next P7"></label>
-      <label class="car"><img src="thumbs/p7.jpg" alt=""><span>P7</span><input type="radio" name="game" value="p7.html" data-brand="xpeng" data-quiz="P7"></label>
-      <label class="car"><img src="thumbs/x9.jpg" alt=""><span>X9</span><input type="radio" name="game" value="x9.html" data-brand="xpeng" data-quiz="X9"></label>
-      <label class="car wide"><img src="thumbs/brand-mercedes.jpg" alt=""><span>Mercedes-Benz</span><input type="radio" name="game" value="mercedes-benz.html" data-brand="mercedes" data-quiz="Mercedes-Benz"></label>
+      <label class="car"><img src="images/thumbs/l03.jpg" alt=""><span>L03</span><input type="radio" name="game" value="l03.html" data-brand="xpeng" data-quiz="L03"></label>
+      <label class="car"><img src="images/thumbs/gx.jpg" alt=""><span>GX</span><input type="radio" name="game" value="gx.html" data-brand="xpeng" data-quiz="GX"></label>
+      <label class="car"><img src="images/thumbs/g6.jpg" alt=""><span>G6</span><input type="radio" name="game" value="g6.html" data-brand="xpeng" data-quiz="G6"></label>
+      <label class="car"><img src="images/thumbs/g9.jpg" alt=""><span>G9</span><input type="radio" name="game" value="g9.html" data-brand="xpeng" data-quiz="G9"></label>
+      <label class="car"><img src="images/thumbs/mona.jpg" alt=""><span>MONA M03</span><input type="radio" name="game" value="mona.html" data-brand="xpeng" data-quiz="MONA M03"></label>
+      <label class="car"><img src="images/thumbs/next-p7.jpg" alt=""><span>The Next P7</span><input type="radio" name="game" value="next-p7.html" data-brand="xpeng" data-quiz="The Next P7"></label>
+      <label class="car"><img src="images/thumbs/p7.jpg" alt=""><span>P7</span><input type="radio" name="game" value="p7.html" data-brand="xpeng" data-quiz="P7"></label>
+      <label class="car"><img src="images/thumbs/x9.jpg" alt=""><span>X9</span><input type="radio" name="game" value="x9.html" data-brand="xpeng" data-quiz="X9"></label>
+      <label class="car wide"><img src="images/thumbs/brand-mercedes.jpg" alt=""><span>Mercedes-Benz</span><input type="radio" name="game" value="mercedes-benz.html" data-brand="mercedes" data-quiz="Mercedes-Benz"></label>
     </div>
   </fieldset>
   <div>
@@ -92,8 +92,8 @@ button:disabled { opacity:.6; cursor:wait; }
   <p><span data-l="lo">ຖ້າຍັງບໍ່ໄດ້ຮັບລາງວັນ, ກະລຸນາແຈ້ງພະນັກງານຢູ່ບູດ.</span><span data-l="en" lang="en">If you have not received your prize, please tell our staff at the booth.</span></p>
   <a class="fb" target="_blank" rel="noopener"><span data-l="lo">ເປີດເພຈ Facebook</span><span data-l="en" lang="en">Open the Facebook page</span></a>
 </section>
-<script src="register-config.js"></script>
-<script src="register-core.js"></script>
+<script src="js/register-config.js"></script>
+<script src="js/register-core.js"></script>
 <script>
   // QR codes open booth.html?brand=xpeng or ?brand=mercedes-benz. Without a brand it shows both.
   const form = document.querySelector('form');
