@@ -501,7 +501,7 @@ window.XPENG_PRICES = {
         includes: ['ສາກໄວ 10-80% ໃນ 11.3 ນາທີ', 'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 3.7 ວິນາທີ', 'ຊິບ Turing AI 3 ໂຕ', 'ປະຕູໜ້າເປີດຂຶ້ນແບບປີກ ລະບົບໄຟຟ້າ', 'ຊຸດແຕ່ງຄາບອນໄຟເບີ', 'ເບາະ Dinamica', 'ປະຕູດູດປິດເອງ 4 ບານ', ...P7_INCLUDES],
         interiors: [{ name: 'Special Space Grey', image: 'seat-next-p7-special-space-grey', color: 'linear-gradient(150deg,#5b585d 47%,#e07b2c 48% 56%,#5b585d 57%)' }] }
     ] },
-    { name: 'P7', type: 'Sedan', ready: true, interiors: [{ name: 'Red Nappa Leather', image: 'seat-p7-red', color: '#9c2a2a' }], photos: 'p7', side: 'side-p7', versions: [
+    { name: 'P7', type: 'Sedan', page: 'p7.html', ready: true, interiors: [{ name: 'Red Nappa Leather', image: 'seat-p7-red', color: '#9c2a2a' }], photos: 'p7', side: 'side-p7', versions: [
       { name: 'Long Range', stock: 'P7|RWD Long Range', price: 52300, oldPrice: 57500, range: 576, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Jet Black'],
         includes: [
           'ແບັດເຕີຣີ 86.2 kWh, ສາກໄວ 10-80% ໃນ 29 ນາທີ',
