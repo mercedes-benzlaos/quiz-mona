@@ -16,6 +16,7 @@
 //   stockColors   ສີທີ່ Sheet stock ໃຊ້ຊື່ອື່ນ: { 'ຊື່ໃນເວັບ': ['ຊື່ໃນ Sheet'] }
 //   testDrive  true = ມີລົດໃຫ້ທົດລອງຂັບ, ສະແດງໃນ test-drive.html
 //   side      ຮູບດ້ານຂ້າງໃນ tab ເມນູ: images/cars/<side>.jpg (700×300). ບໍ່ໃສ່ກໍໄດ້, ຈະໃຊ້ຮູບລົດປົກກະຕິແທນ
+//   page      ໜ້າຂອງລຸ້ນນັ້ນ ເຊັ່ນ g6.html. spin: false ຖ້າໜ້ານັ້ນບໍ່ມີຮູບ 360
 //   banner    ຮູບໃຫຍ່ຂ້າງເທິງໜ້າ. ໃສ່ໃຫ້ລຸ້ນໃດ ລຸ້ນນັ້ນຈະຂຶ້ນປ້າຍ "ມາໃໝ່". ລຶບອອກເມື່ອບໍ່ໃໝ່ແລ້ວ
 //   interiors ສີເບາະທີ່ນຳເຂົ້າ: ຊື່ຕາມ Sheet stock, ຮູບ images/cars/<image>.jpg, ສີຂອງວົງ ແລະ stock (ຊື່ອື່ນຂອງສີນີ້ໃນ Sheet, ບໍ່ໃສ່ກໍໄດ້)
 //   wheelOptions ລໍ້ທີ່ເລືອກໄດ້. only / except = ໃສ່ໄດ້ສະເພາະສີ / ທຸກສີຍົກເວັ້ນສີເຫຼົ່ານີ້. ask ໃຊ້ໄດ້ຄືກັນ
@@ -399,7 +400,7 @@ window.XPENG_PRICES = {
           ...GX_INCLUDES
         ] }
     ] },
-    { name: 'G6', type: 'SUV', testDrive: true, page: 'g6.html', ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, interiors: [{ name: 'Black Leather', image: 'seat-g6-black', color: '#2b2b2e' }], photos: 'g6', side: 'side-g6', compare: [
+    { name: 'G6', type: 'SUV', testDrive: true, page: 'g6.html', spin: false, ready: true, stockColors: { 'Midnight Black': ['Jet Black'], 'Fiery Orange': ['Orange'] }, interiors: [{ name: 'Black Leather', image: 'seat-g6-black', color: '#2b2b2e' }], photos: 'g6', side: 'side-g6', compare: [
       ['ແບັດເຕີຣີ', 'Battery', ['66 kWh', '87.5 kWh', '87.5 kWh']],
       ['0-100 km/h', '0-100 km/h', [['6.6 ວິນາທີ', '6.6 s'], ['6.2 ວິນາທີ', '6.2 s'], ['4.0 ວິນາທີ', '4.0 s']]],
       ['ແຮງມ້າ', 'Horsepower', ['258', '286', '476']],
