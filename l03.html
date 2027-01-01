@@ -173,6 +173,19 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 .center { margin-top:22px; text-align:center; }
 @media (min-width:760px) { .card { padding:28px 32px; } .row { grid-template-columns:1.1fr repeat(3,1fr); gap:12px; align-items:center; margin-top:12px; } .row h3 { grid-column:1; margin:0; text-align:left; font-size:1.05rem; font-weight:400; } .top { margin:0 -32px; padding-inline:32px; } .top > :first-child { grid-column:2; } .top b { font-size:1.1rem; } .cell { min-height:52px; border-radius:26px; } }
 
+/* The car on a turntable. */
+#turn { padding-inline:16px; text-align:center; overflow:hidden; }
+.spin { position:relative; max-width:1114px; margin:20px auto 0; isolation:isolate; }
+.spin canvas { display:block; width:100%; height:auto; aspect-ratio:1114/410; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.spin canvas:active { cursor:grabbing; }
+.ghost { position:absolute; z-index:-1; left:6%; top:-6%; color:#f0f0f0; font-size:min(21vw,250px); line-height:1; font-weight:600; font-style:italic; letter-spacing:-.03em; }
+.spin .arrow { top:auto; bottom:-64px; background:#ededed; color:var(--ink); }
+.spin .arrow:hover { background:var(--green); color:#fff; }
+#spin-left { left:0; } #spin-right { right:0; }
+.hint { display:flex; align-items:center; justify-content:center; gap:10px; min-height:52px; margin:12px 62px 0; font-weight:600; line-height:1.4; }
+#turn .sub { margin-top:4px; }
+@media (min-width:1000px) { .spin .arrow { bottom:calc(50% - 26px); } #spin-left { left:-20px; } #spin-right { right:-20px; } }
+
 /* A picture or film across the whole screen, with the title on top of it. */
 .full { position:relative; padding:0; background:#0c0a0c; color:#fff; text-align:center; isolation:isolate; overflow:hidden; }
 .full picture { display:block; }
@@ -238,6 +251,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 <nav id="menu" hidden><ul>
   <li><a href="#choose"><span data-l="lo">ລາຄາ ແລະ ສີ</span><span data-l="en" lang="en">Price and colour</span></a></li>
   <li><a href="#looks"><span data-l="lo">ອອກແບບ ແລະ ຫ້ອງໂດຍສານ</span><span data-l="en" lang="en">Design and cabin</span></a></li>
+  <li><a href="#turn"><span data-l="lo">ໝຸນເບິ່ງຮອບຄັນ 360</span><span data-l="en" lang="en">360 view</span></a></li>
   <li><a href="#specs"><span data-l="lo">ທຽບ 3 ລຸ້ນ</span><span data-l="en" lang="en">Compare versions</span></a></li>
   <li><a href="#safety"><span data-l="lo">ຄວາມປອດໄພ</span><span data-l="en" lang="en">Safety</span></a></li>
   <li><a href="#drive"><span data-l="lo">ນັດທົດລອງຂັບ</span><span data-l="en" lang="en">Book a test drive</span></a></li>
@@ -283,6 +297,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
     <div class="two-up" data-group="0"><figure class="pic"><img src="images/models/l03-side.jpg" alt="" width="1200" height="895" loading="lazy"><figcaption><span data-l="lo">ເສັ້ນຫຼັງຄາລາດລົງແບບ Coupe</span><span data-l="en" lang="en">Sloping coupe roofline</span></figcaption></figure><figure class="pic"><img src="images/models/l03-rear.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ໄຟທ້າຍຍາວເຕັມຄັນ</span><span data-l="en" lang="en">Full-width tail light</span></figcaption></figure></div>
     <figure class="pic tall" data-group="0"><img src="images/models/l03-wheel.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ລໍ້ 20 ນິ້ວ ແລະ ກ້າມເບຣກສີເຫຼືອງ ໃນລຸ້ນ Long Range Ultra</span><span data-l="en" lang="en">20-inch wheels and yellow calipers on the Long Range Ultra</span></figcaption></figure>
     <figure class="pic big" data-group="0"><img src="images/models/l03-turn.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຊ່ວຍລ້ຽວວົງແຄບ, ວົງລ້ຽວ 10.5 m</span><span data-l="en" lang="en">Tighter low-speed turns, 10.5 m turning circle</span></figcaption></figure>
+    <figure class="pic big" data-group="1"><img src="images/models/l03-cabin.jpg" alt="" width="1200" height="900" loading="lazy"><figcaption><span data-l="lo">ຫ້ອງໂດຍສານໂອບອ້ອມ</span><span data-l="en" lang="en">Wraparound cabin</span></figcaption></figure>
     <figure class="pic big" data-group="1"><img src="images/models/l03-screen.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຈໍກາງ 15.6 ນິ້ວ, ແຜນທີ່ໃຊ້ຂໍ້ມູນຈາກ Google, ໃຊ້ Apple CarPlay ແລະ Android Auto ໄດ້</span><span data-l="en" lang="en">15.6-inch centre screen with Google map data, Apple CarPlay and Android Auto</span></figcaption></figure>
     <div class="two-up" data-group="1"><figure class="pic"><img src="images/models/l03-hud.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຈໍສະທ້ອນແກ້ວໜ້າ (HUD) 26.8 ນິ້ວ</span><span data-l="en" lang="en">26.8-inch head-up display</span></figcaption></figure><figure class="pic"><img src="images/models/l03-light.jpg" alt="" width="1000" height="667" loading="lazy"><figcaption><span data-l="lo">ໄຟຕົບແຕ່ງພາຍໃນ 256 ສີ</span><span data-l="en" lang="en">256-colour ambient light</span></figcaption></figure></div>
     <figure class="pic tall" data-group="1"><img src="images/models/l03-vent.jpg" alt="" width="900" height="948" loading="lazy"><figcaption><span data-l="lo">ເບາະໜ້າລົມເຢັນ, ປັບໄຟຟ້າ ແລະ ຈື່ຕຳແໜ່ງນັ່ງ</span><span data-l="en" lang="en">Ventilated front seats with power adjustment and memory</span></figcaption></figure>
@@ -303,9 +318,12 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   <div class="text"><h2><span data-l="lo">Cd 0.228, ລູ່ລົມ</span><span data-l="en" lang="en">Cd 0.228, low drag</span></h2><p class="sub"><span data-l="lo">ງຽບກວ່າ ແລະ ປະຢັດໄຟກວ່າ</span><span data-l="en" lang="en">Quieter and more efficient</span></p></div>
 </section>
 
-<section id="cabin" class="full">
-  <picture><source media="(min-width:760px)" srcset="images/models/l03-cabin-wide.jpg"><img src="images/models/l03-cabin-tall.jpg" alt="" width="970" height="1203" loading="lazy"></picture>
-  <div class="text"><h2><span data-l="lo">ຫ້ອງໂດຍສານໂອບອ້ອມ</span><span data-l="en" lang="en">Wraparound cabin</span></h2><p class="sub"><span data-l="lo">ຈໍກາງ 15.6 ນິ້ວ ແລະ ໄຟຕົບແຕ່ງ 256 ສີ</span><span data-l="en" lang="en">15.6-inch screen, 256 light colours</span></p></div>
+<section id="turn" data-clear>
+  <h2><span data-l="lo">ໝຸນເບິ່ງ L03 ຮອບຄັນ</span><span data-l="en" lang="en">See the L03 from every side</span></h2>
+  <div class="spin"><span class="ghost" aria-hidden="true">L03</span><canvas id="spin" width="1114" height="410" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="350"></canvas>
+    <button type="button" class="arrow" id="spin-left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="arrow" id="spin-right"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+  <p class="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c5.5 0 9.5 1.8 9.5 4.5S17.5 16 12 16s-9.5-1.8-9.5-4.5c0-1.6 1.5-2.9 3.8-3.7"/><path d="M14.5 13l-3 3 3 3"/></svg><span data-l="lo">ເລື່ອນຊ້າຍ ຫຼື ຂວາ ເພື່ອໝຸນລົດ</span><span data-l="en" lang="en">Drag left or right to turn the car</span></p>
+  <p class="sub">Long Range Ultra, Phantom Purple</p>
 </section>
 
 <section id="specs" class="grey" data-clear><div class="wrap">
@@ -520,7 +538,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   groups.forEach((b, i) => { b.onclick = () => to(slides.findIndex(s => +s.dataset.group === i)); });
   $('prev').onclick = () => to(now() - 1); $('next').onclick = () => to(now() + 1);
   track.addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow); follow();
-  const names = () => { track.setAttribute('aria-label', t('ຮູບ L03', 'L03 pictures')); $('prev').setAttribute('aria-label', t('ຮູບກ່ອນ', 'Previous picture')); $('next').setAttribute('aria-label', t('ຮູບຕໍ່ໄປ', 'Next picture')); };
+  const names = () => { $('spin').setAttribute('aria-label', t('ໝຸນລົດ L03', 'Turn the L03')); $('spin-left').setAttribute('aria-label', t('ໝຸນໄປຊ້າຍ', 'Turn left')); $('spin-right').setAttribute('aria-label', t('ໝຸນໄປຂວາ', 'Turn right')); track.setAttribute('aria-label', t('ຮູບ L03', 'L03 pictures')); $('prev').setAttribute('aria-label', t('ຮູບກ່ອນ', 'Previous picture')); $('next').setAttribute('aria-label', t('ຮູບຕໍ່ໄປ', 'Next picture')); };
   names();
 
   // Films come from XPENG's own server and start by themselves, as on xpeng.com. A play button takes over
@@ -548,6 +566,41 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
     if (!auto) offer(f);
     seen.observe(f);
   });
+
+  // Turntable: 36 pictures, ten degrees apart. They load when the visitor comes near.
+  const spin = $('spin'), paper = spin.getContext('2d'), views = [], TURN = 36;
+  let view = 31, turning = 0;
+  const draw = () => { if (views[view]?.complete && views[view].naturalWidth) { paper.clearRect(0, 0, spin.width, spin.height); paper.drawImage(views[view], 0, 0); } spin.setAttribute('aria-valuenow', view * 10); };
+  const turn = by => { view = ((view + by) % TURN + TURN) % TURN; draw(); };
+  const load = n => { const i = new Image(); i.onload = () => { if (n === view) draw(); }; i.src = `images/models/l03-360/${String(n).padStart(2, '0')}.webp`; views[n] = i; return i; };
+  const rest = () => { clearInterval(turning); turning = 0; };
+  new IntersectionObserver(([e], me) => {
+    if (!e.isIntersecting) return;
+    me.disconnect();
+    load(view);
+    for (let n = 1; n < TURN; n++) load((view + n) % TURN);
+  }, { rootMargin: '900px 0px' }).observe(spin);
+  // One slow turn the first time it is seen, to show that it moves.
+  new IntersectionObserver(([e], me) => {
+    if (!e.isIntersecting) return rest();
+    Promise.all(views.map(i => i?.decode().catch(() => {}))).then(() => {
+      if (me.done || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      me.done = true;
+      let left = TURN;
+      turning = setInterval(() => { turn(1); if (!--left) rest(); }, 90);
+    });
+  }, { threshold: .6 }).observe(spin);
+  let from = null;
+  spin.addEventListener('pointerdown', e => { rest(); from = e.clientX; spin.setPointerCapture(e.pointerId); });
+  spin.addEventListener('pointermove', e => {
+    if (from === null) return;
+    const step = Math.max(spin.clientWidth / TURN, 9), by = Math.trunc((from - e.clientX) / step);
+    if (by) { turn(by); from -= by * step; }
+  });
+  ['pointerup', 'pointercancel'].forEach(x => spin.addEventListener(x, () => { from = null; }));
+  spin.addEventListener('keydown', e => { const by = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (by) { e.preventDefault(); rest(); turn(by); } });
+  $('spin-left').onclick = () => { rest(); turn(3); };
+  $('spin-right').onclick = () => { rest(); turn(-3); };
 
   // The two shortcuts hide on the first screen, the price, the table and the form.
   const clear = new Set(), watch = new IntersectionObserver(list => {
