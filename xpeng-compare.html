@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ທຽບລຸ້ນລົດ XPENG Laos</title>
+<meta name="description" content="ເອົາລົດໄຟຟ້າ XPENG ແຕ່ລະລຸ້ນມາທຽບກັນ: ລາຄາ, ໄລຍະທາງ ແລະ ອຸປະກອນ">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPENG Laos">
+<meta property="og:title" content="ທຽບລຸ້ນລົດ XPENG Laos">
+<meta property="og:description" content="ເອົາລົດໄຟຟ້າ XPENG ແຕ່ລະລຸ້ນມາທຽບກັນ: ລາຄາ, ໄລຍະທາງ ແລະ ອຸປະກອນ">
+<meta property="og:url" content="https://smpauto.la/xpeng-compare">
+<meta property="og:image" content="https://smpauto.la/share-xpeng-l03.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPENG L03">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="XPENG-Logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
+<script src="lang.js"></script>
+<style>
+:root { --ink:#0e0e0c; --muted:#5c5c56; --line:#e2e2dc; --bg:#f5f6f1; --green:#4f6d17; --n:2; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 'Figtree','Noto Sans Lao',sans-serif; }
+header { background:#fff; border-bottom:1px solid var(--line); }
+.bar { max-width:1080px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.bar img { display:block; height:18px; }
+.bar div { display:flex; align-items:center; gap:16px; }
+.back { color:var(--ink); text-underline-offset:4px; }
+main { max-width:1080px; margin:0 auto; padding:28px 20px 48px; }
+h1 { margin:0; font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.35; font-weight:600; }
+.lead { margin:4px 0 20px; color:var(--muted); }
+#table { background:#fff; border:1px solid var(--line); border-radius:4px; padding:0 18px 18px; }
+.row { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:0 14px; }
+.car { min-width:0; padding-top:16px; }
+.car img { display:block; width:100%; height:auto; aspect-ratio:1100/480; object-fit:contain; }
+.car label { display:block; margin-top:8px; }
+.car label span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+select { display:block; width:100%; min-height:46px; margin:0; padding:8px 38px 8px 14px; border:1px solid #9a9a92; border-radius:3px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e0c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/20px; color:inherit; font:inherit; font-size:1rem; font-weight:400; appearance:none; text-overflow:ellipsis; }
+.car .drop { display:block; margin:6px 0 0 auto; padding:6px 0; border:0; background:none; color:var(--muted); font:inherit; font-size:.9rem; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+/* Names and prices stay in view while the rows scroll. */
+#names { position:sticky; top:0; z-index:2; margin:12px -18px 0; padding:10px 18px; border-block:1px solid var(--line); background:#fff; line-height:1.35; }
+#names b { display:block; font-weight:600; font-size:.95rem; }
+#names span { display:block; margin-top:2px; font-size:1.25rem; font-weight:600; font-variant-numeric:tabular-nums; }
+#names s { color:var(--muted); font-size:.85rem; font-weight:400; }
+.only { display:flex; align-items:center; gap:10px; min-height:44px; margin-top:10px; font-size:.95rem; cursor:pointer; }
+.only input { width:20px; height:20px; margin:0; accent-color:var(--green); }
+.warn { margin:10px 0 0; padding:10px 14px; border-radius:3px; background:#f5f8ec; font-size:.9rem; line-height:1.5; }
+h2 { margin:22px 0 0; padding-bottom:6px; font-size:1.1rem; line-height:1.4; font-weight:600; border-bottom:1px solid var(--ink); }
+.item { padding:9px 0 10px; border-bottom:1px solid var(--line); }
+.item h3 { margin:0; color:var(--muted); font-size:.85rem; line-height:1.5; font-weight:400; }
+.item .row > div { min-width:0; overflow-wrap:anywhere; line-height:1.45; }
+.item.diff .row > div { font-weight:600; }
+.item small { color:var(--muted); font-size:.85rem; font-weight:400; }
+.item .yes { color:var(--green); font-weight:600; }
+.item .row > .no, .item .row > .ask { color:#74746d; font-weight:400; }
+.go { align-items:stretch; margin-top:20px; }
+.go a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:6px 8px; border:1px solid var(--ink); border-radius:3px; color:var(--ink); font-weight:600; font-size:.95rem; line-height:1.35; text-align:center; text-decoration:none; }
+.go a:hover { background:var(--ink); color:#fff; }
+.chat { display:flex; align-items:center; justify-content:center; gap:10px; min-height:56px; margin-top:12px; padding:8px 18px; border-radius:3px; background:var(--ink); color:#fff; font-weight:600; line-height:1.4; text-decoration:none; }
+.chat:hover { background:var(--green); }
+.chat svg { flex:none; width:22px; height:22px; fill:none; stroke:#8fbf35; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.chat:hover svg { stroke:currentColor; }
+.note { margin:14px 0 0; color:var(--muted); font-size:.9rem; }
+.add { display:none; }
+:focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
+@media (min-width:800px) {
+  .item { display:grid; grid-template-columns:210px 1fr; align-items:baseline; }
+  #names, .cars, .go { padding-left:228px; }
+  .go { padding-left:210px; }
+  .cars { padding-left:210px; }
+  .add { display:block; min-height:44px; margin-top:10px; padding:6px 18px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; font-weight:600; cursor:pointer; }
+  .add:hover { border-color:var(--ink); }
+}
+@media (max-width:374px) { .bar img { height:15px; } .bar, .bar div { gap:10px; } main { padding-inline:12px; } #table { padding-inline:12px; } #names { margin-inline:-12px; padding-inline:12px; } .row { gap:0 10px; } select { padding-left:10px; font-size:.95rem; } }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a href="xpeng-price.html" data-home><img src="xpeng-logo-black.svg" alt="XPENG"></a>
+  <div><a class="back" href="xpeng-price.html" data-home><span data-l="lo">ລາຄາລົດ</span><span data-l="en" lang="en">Prices</span></a><button data-lang-switch></button></div>
+</div></header>
+<main>
+  <h1><span data-l="lo">ທຽບລຸ້ນລົດ</span><span data-l="en" lang="en">Compare cars</span></h1>
+  <p class="lead"><span data-l="lo">ເລືອກລົດທີ່ສົນໃຈ ມາເບິ່ງຄຽງກັນ</span><span data-l="en" lang="en">Pick the cars you like and see them side by side</span></p>
+  <div id="table">
+    <div class="row cars" id="cars"></div>
+    <button class="add" id="add" type="button"><span data-l="lo">+ ເພີ່ມລົດຄັນທີ 3</span><span data-l="en" lang="en">+ Add a third car</span></button>
+    <div class="row" id="names"></div>
+    <label class="only"><input type="checkbox" id="only"><span data-l="lo">ສະແດງສະເພາະຈຸດທີ່ຕ່າງກັນ</span><span data-l="en" lang="en">Show only the differences</span></label>
+    <p class="warn" id="warn" hidden><span data-l="lo">ໄລຍະທາງວັດຄົນລະມາດຕະຖານ (WLTP ແລະ CLTC). ຕົວເລກ CLTC ມັກສູງກວ່າ, ຈຶ່ງທຽບກັນໂດຍກົງບໍ່ໄດ້.</span><span data-l="en" lang="en">These ranges use different tests (WLTP and CLTC). CLTC figures are usually higher, so they cannot be compared directly.</span></p>
+    <div id="rows"></div>
+    <div class="row go" id="go"></div>
+    <a class="chat" id="chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.200-4A8 8 0 1 1 8.300 19z"/><path d="M8.500 10.500h7M8.500 13.500h4.500"/></svg><span data-l="lo">ໃຫ້ທີມຂາຍຊ່ວຍເລືອກ</span><span data-l="en" lang="en">Ask our team to help you choose</span></a>
+    <p class="note"><span data-l="lo">✓ ມີ, – ບໍ່ມີ. ສະເປັກອາດປ່ຽນແປງ, ກະລຸນາຢືນຢັນກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">✓ yes, – no. Specifications may change, please confirm with our sales team.</span></p>
+  </div>
+</main>
+<script src="xpeng-prices.js?v=30"></script>
+<script src="xpeng-specs.js?v=1"></script>
+<script>
+  // Prices, ranges and photos come from xpeng-prices.js, everything else from xpeng-specs.js.
+  const data = window.XPENG_PRICES, specs = window.XPENG_SPECS;
+  const $ = id => document.getElementById(id);
+  const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
+  const usd = n => '$' + n.toLocaleString('en-US');
+  const slug = s => s.toLowerCase().replace(/[()]/g, '').replace(/ /g, '-');
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const wide = matchMedia('(min-width:800px)');
+
+  // A car is a model and the position of one of its versions; in the address: ?cars=l03.0,g6.1
+  const parse = s => { const [id, n] = s.split('.'), model = data.models.find(m => m.photos === id); return model && { model, n: model.versions[n] ? +n : 0 }; };
+  const q = new URLSearchParams(location.search);
+  let picks = (q.get('cars') || '').split(',').map(parse).filter(Boolean).slice(0, 3);
+  for (const s of ['l03.0', 'g6.0']) if (picks.length < 2) picks.push(parse(s));
+  $('only').checked = q.has('only');
+
+  const full = c => `XPENG ${c.model.name} ${c.model.versions[c.n].name}`;
+  function photo({ model, n }) {
+    const v = model.versions[n], color = v.colors[0];
+    const wheel = v.wheelOptions?.find(w => !w.ask && (!w.only || w.only.includes(color)) && !w.except?.includes(color));
+    return `cars/${wheel ? wheel.photos : v.photos || model.photos}-${slug(color)}.jpg`;
+  }
+  function pick(id, name, items, value, change) {
+    const list = el('select', { id }, ...items.map(([v, text]) => el('option', { value: v, selected: v === value }, text)));
+    list.onchange = () => { change(list.value); paint(); $(id)?.focus({ preventScroll: true }); };
+    return el('label', {}, el('span', {}, name), list);
+  }
+  function cell(x) {
+    const mark = (sign, label, className) => { const s = el('span', {}, sign); s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); return el('div', { className }, s); };
+    if (x === true) return mark('✓', t('ມີ', 'Yes'), 'yes');
+    if (x === false) return mark('–', t('ບໍ່ມີ', 'No'), 'no');
+    if (x === null || x === undefined) return el('div', { className: 'ask' }, t('ສອບຖາມ', 'Ask us'));
+    return el('div', {}, ...(Array.isArray(x) ? [t(...x)] : [x]));
+  }
+
+  function paint() {
+    // Three columns only fit on wide screens; a phone shows the first two.
+    const cars = picks.slice(0, wide.matches ? 3 : 2), versions = cars.map(c => c.model.versions[c.n]);
+    $('table').style.setProperty('--n', cars.length);
+    $('cars').replaceChildren(...cars.map((c, i) => el('div', { className: 'car' },
+      el('img', { src: photo(c), alt: full(c), width: 1100, height: 480 }),
+      pick(`model${i}`, t(`ລົດຄັນທີ ${i + 1}`, `Car ${i + 1}`), data.models.map(m => [m.photos, m.name]), c.model.photos, v => { picks[i] = parse(v + '.0'); }),
+      ...(c.model.versions.length > 1 ? [pick(`version${i}`, t(`ລຸ້ນຍ່ອຍຄັນທີ ${i + 1}`, `Version of car ${i + 1}`), c.model.versions.map((v, n) => [String(n), v.name]), String(c.n), v => { c.n = +v; })] : []),
+      ...(cars.length > 2 ? [el('button', { type: 'button', className: 'drop', onclick: () => { picks.splice(i, 1); paint(); } }, t('ເອົາອອກ', 'Remove'))] : []))));
+    $('add').hidden = picks.length > 2;
+    $('names').replaceChildren(...cars.map((c, i) => el('div', {}, el('b', {}, `${c.model.name} ${versions[i].name}`),
+      el('span', {}, versions[i].ask ? t('ສອບຖາມລາຄາ', 'Ask for price') : usd(versions[i].price), ...(versions[i].oldPrice ? [' ', el('s', {}, usd(versions[i].oldPrice))] : [])))));
+
+    const same = list => list.every(x => JSON.stringify(x) === JSON.stringify(list[0]));
+    const row = (lo, en, values, cells = values.map(cell)) => {
+      if (values.every(x => x === false || x === null)) return null; // nothing to tell
+      const diff = !same(values);
+      return !diff && $('only').checked ? null : el('div', { className: diff ? 'item diff' : 'item' }, el('h3', {}, t(lo, en)), el('div', { className: 'row' }, ...cells));
+    };
+    const top = [
+      row('ໄລຍະທາງສູງສຸດ', 'Maximum range', versions.map(v => `${v.range} ${v.test}`), versions.map(v => el('div', {}, `${v.range.toLocaleString('en-US')} km `, el('small', {}, v.test)))),
+      row('ຫົວສາກ', 'Charging port', versions.map(v => v.plug)),
+      row('ປະເພດລົດ', 'Body type', cars.map(c => c.model.type))
+    ];
+    const sheets = versions.map(v => specs.cars[v.stock] || {});
+    const groups = [[t('ພາບລວມ', 'Overview'), top], ...specs.groups.map(([lo, en, rows]) => [t(lo, en), rows.map(([key, a, b]) => {
+      // A fully electric car drives its whole range on electricity, so this row is only for cars with a generator.
+      if (key === 'electric') return sheets.some(s => s.electric) ? row(a, b, sheets.map((s, i) => s.electric || `${versions[i].range} km`)) : null;
+      return row(a, b, sheets.map(s => s[key] ?? null));
+    })])].map(([title, rows]) => [title, rows.filter(Boolean)]).filter(([, rows]) => rows.length);
+    $('rows').replaceChildren(...groups.flatMap(([title, rows]) => [el('h2', {}, title), ...rows]));
+    if (!groups.length) $('rows').append(el('p', { className: 'note' }, t('ສອງຄັນນີ້ຄືກັນທຸກຢ່າງ.', 'These cars are the same.')));
+    $('warn').hidden = same(versions.map(v => v.test));
+
+    $('go').replaceChildren(...cars.map(c => el('a', { href: `xpeng-price.html${t('', '?lang=en')}#${c.model.photos}` }, t(`ເບິ່ງ ${c.model.name}`, `See ${c.model.name}`))));
+    $('chat').href = `https://wa.me/${data.whatsapp}?text=` + encodeURIComponent([t('ສະບາຍດີ, ກຳລັງທຽບລົດລຸ້ນນີ້ ແລະ ຢາກໃຫ້ຊ່ວຍແນະນຳ:', 'Hello, I am comparing these cars and would like some advice:'), ...cars.map(c => '- ' + full(c))].join('\n'));
+    document.title = t('ທຽບລຸ້ນລົດ XPENG Laos', 'Compare XPENG cars | XPENG Laos');
+    document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html${t('', '?lang=en')}`; });
+    history.replaceState(null, '', `?lang=${t('lo', 'en')}&cars=${picks.map(c => `${c.model.photos}.${c.n}`).join(',')}${$('only').checked ? '&only' : ''}`);
+  }
+  $('only').onchange = paint;
+  $('add').onclick = () => {
+    picks.push(parse(`${(data.models.find(m => !picks.some(c => c.model === m)) || data.models[0]).photos}.0`));
+    paint(); $('model2').focus({ preventScroll: true });
+  };
+  wide.addEventListener('change', paint);
+  document.addEventListener('langchange', paint);
+  paint();
+</script>
+</body>
+</html>
