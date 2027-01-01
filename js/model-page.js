@@ -158,6 +158,11 @@
     eye.disconnect();
     [model, ...versions].flatMap(x => x.interiors || []).forEach(i => { new Image().src = `images/models/${model.photos}/${i.image}.jpg`; });
   }, { rootMargin: '300px' }).observe($('seats'));
+  // The bar turns white before the title slides under it.
+  const bar = document.querySelector('header'), over = () => bar.classList.toggle('over', scrollY < 16);
+  addEventListener('scroll', over, { passive: true });
+  over();
+
   if ($('day')) TestDrive(() => `XPENG ${model.name.replace('New ', '')}`);
   // Pictures: the buttons jump to a group, and follow along when the visitor swipes.
   const track = $('track'), slides = [...track.children], groups = [...$('groups').children];
