@@ -5,6 +5,10 @@ window.TestDrive = car => {
   const WEEK = ['ວັນອາທິດ', 'ວັນຈັນ', 'ວັນອັງຄານ', 'ວັນພຸດ', 'ວັນພະຫັດ', 'ວັນສຸກ', 'ວັນເສົາ'];
   const MONTH = ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ', 'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ'];
 
+  // Showroom hours by weekday (0 = Sunday), as [opens, closes] in hours: 8.5 is 8:30. No lunch break.
+  // A day without hours here offers morning or afternoon. The last test drive starts an hour before closing.
+  const HOURS = { 6: [8.5, 15] };
+
   // The next 30 days by name, starting tomorrow, so nobody mixes up the day and the month.
   // The showroom is open Monday to Saturday, so Sundays are left out.
   function days() {
@@ -12,20 +16,29 @@ window.TestDrive = car => {
     const open = Array.from({ length: 30 }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + i + 1)).filter(d => d.getDay() !== 0);
     $('day').replaceChildren(...open.map((d, i) => {
       const name = t(`${WEEK[d.getDay()]}, ${d.getDate()} ${MONTH[d.getMonth()]} ${d.getFullYear()}`, d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
-      return new Option(name, name, false, i === picked);
+      const o = new Option(name, name, false, i === picked);
+      o.dataset.weekday = d.getDay();
+      return o;
     }));
   }
 
+  function times() {
+    const hours = HOURS[$('day').selectedOptions[0].dataset.weekday], before = $('time').value, same = $('time').selectedIndex;
+    const list = hours ? Array.from({ length: (hours[1] - 1 - hours[0]) * 2 + 1 }, (_, i) => hours[0] + i / 2).map(h => `${Math.floor(h)}:${h % 1 ? '30' : '00'}`)
+      : [t('ຕອນເຊົ້າ', 'Morning'), t('ຕອນບ່າຍ', 'Afternoon')];
+    const pick = list.includes(before) ? list.indexOf(before) : !hours && same === 1 && !/\d/.test(before) ? 1 : 0;
+    $('time').replaceChildren(...list.map((x, i) => new Option(x, x, false, i === pick)));
+  }
+
   function book() {
-    const name = car(), slot = +document.querySelector('[name=slot]:checked').value;
-    const when = [$('day').value, [t('ຕອນເຊົ້າ', 'morning'), t('ຕອນບ່າຍ', 'afternoon')][slot]].join(', ');
+    const name = car(), when = `${$('day').value}, ${$('time').value}`;
     const text = `${t(`ສະບາຍດີ, ຂໍນັດທົດລອງຂັບ ${name}`, `Hello, I would like to test drive the ${name}`)}\n${t('ມື້', 'Day')}: ${when}`;
     $('book').href = `https://wa.me/${window.XPENG_PRICES.whatsapp}?text=${encodeURIComponent(text)}`;
     $('book').dataset.lead = JSON.stringify({ from: 'ນັດທົດລອງຂັບ', model: name, options: when });
   }
 
-  const draw = () => { days(); book(); };
-  $('day').closest('form').addEventListener('change', book);
+  const draw = () => { days(); times(); book(); };
+  $('day').closest('form').addEventListener('change', e => { if (e.target === $('day')) times(); book(); });
   document.addEventListener('langchange', draw);
   draw();
   return draw;

@@ -59,11 +59,6 @@ label, legend { padding:0; font-weight:600; }
 input:not([type=radio]), select { display:block; width:100%; min-height:54px; margin-top:4px; padding:10px 18px; border:1px solid #8a8a8a; border-radius:14px; background:#fff; color:inherit; font:inherit; font-weight:400; }
 select { padding-right:42px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e0c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/20px; appearance:none; text-overflow:ellipsis; }
 .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:16px; }
-.slots { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
-.slots label { position:relative; display:flex; align-items:center; justify-content:center; min-height:54px; border:1px solid #8a8a8a; border-radius:14px; background:#fff; font-weight:400; cursor:pointer; }
-.slots input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; }
-.slots label:has(:checked) { border-color:var(--ink); background:var(--ink); color:#fff; }
-.slots label:has(:focus-visible) { outline:3px solid #6d9427; outline-offset:2px; }
 .opt { color:var(--muted); font-weight:400; }
 #lead-warn { margin-top:6px; color:#b3261e; font-weight:400; font-size:.95rem; }
 
@@ -93,10 +88,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
     <fieldset><legend><span data-l="lo">ລົດ</span><span data-l="en" lang="en">Car</span></legend><div id="cars"></div></fieldset>
     <div class="two">
       <label><span data-l="lo">ມື້</span><span data-l="en" lang="en">Day</span><select id="day"></select></label>
-      <fieldset><legend><span data-l="lo">ເວລາ</span><span data-l="en" lang="en">Time</span></legend><div class="slots">
-        <label><input type="radio" name="slot" value="0" checked><span data-l="lo">ຕອນເຊົ້າ</span><span data-l="en" lang="en">Morning</span></label>
-        <label><input type="radio" name="slot" value="1"><span data-l="lo">ຕອນບ່າຍ</span><span data-l="en" lang="en">Afternoon</span></label>
-      </div></fieldset>
+      <label><span data-l="lo">ເວລາ</span><span data-l="en" lang="en">Time</span><select id="time"></select></label>
     </div>
     <div class="two">
       <label><span data-l="lo">ຊື່ <span class="opt">(ບໍ່ບັງຄັບ)</span></span><span data-l="en" lang="en">Name <span class="opt">(optional)</span></span><input id="lead-name" autocomplete="name" maxlength="80"></label>
@@ -115,7 +107,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 <script src="js/register-config.js"></script>
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="xpeng"></script>
-<script src="js/test-drive.js?v=2"></script>
+<script src="js/test-drive.js?v=3"></script>
 <script>
   // Cars come from xpeng-prices.js: every model with testDrive. ?model=g6 picks one in advance.
   const data = window.XPENG_PRICES, cars = data.models.filter(m => m.testDrive);
