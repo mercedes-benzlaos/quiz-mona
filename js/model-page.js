@@ -111,8 +111,6 @@
         b.style.setProperty('--c', i.color); b.setAttribute('aria-label', i.name);
         return b;
       }));
-      $('seat-versions').hidden = versions.length === 1;
-      keep($('seat-versions'), versions.map(v => option({ textContent: v.name }, v === version, () => { version = v; })));
     }
 
     const here = XS.known && XS.ready(model, version, color, seatTouched ? seat : null);
