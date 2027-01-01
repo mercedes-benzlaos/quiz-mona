@@ -250,8 +250,8 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 </div>
 <nav id="menu" hidden><ul>
   <li><a href="#choose"><span data-l="lo">ລາຄາ ແລະ ສີ</span><span data-l="en" lang="en">Price and colour</span></a></li>
-  <li><a href="#looks"><span data-l="lo">ອອກແບບ ແລະ ຫ້ອງໂດຍສານ</span><span data-l="en" lang="en">Design and cabin</span></a></li>
   <li><a href="#turn"><span data-l="lo">ໝຸນເບິ່ງຮອບຄັນ 360</span><span data-l="en" lang="en">360 view</span></a></li>
+  <li><a href="#looks"><span data-l="lo">ອອກແບບ ແລະ ຫ້ອງໂດຍສານ</span><span data-l="en" lang="en">Design and cabin</span></a></li>
   <li><a href="#specs"><span data-l="lo">ທຽບ 3 ລຸ້ນ</span><span data-l="en" lang="en">Compare versions</span></a></li>
   <li><a href="#safety"><span data-l="lo">ຄວາມປອດໄພ</span><span data-l="en" lang="en">Safety</span></a></li>
   <li><a href="#drive"><span data-l="lo">ນັດທົດລອງຂັບ</span><span data-l="en" lang="en">Book a test drive</span></a></li>
@@ -283,9 +283,12 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 
 <figure class="pic wide"><img src="images/models/l03-seats.jpg" alt="" width="1400" height="698" loading="lazy"><figcaption><b><i class="dot"></i><span data-l="lo">ເບາະສີ Gris Graphite</span><span data-l="en" lang="en">Gris Graphite interior</span></b></figcaption></figure>
 
-<section id="power" class="full">
-  <picture><source media="(min-width:760px)" srcset="images/models/l03-power-wide.jpg"><img src="images/models/l03-power-tall.jpg" alt="" width="1100" height="1094" loading="lazy" style="object-position:50% 100%"></picture>
-  <div class="text"><h2><span data-l="lo">ໄຟຟ້າລ້ວນ ຫຼື REEV</span><span data-l="en" lang="en">Electric or REEV</span></h2><p class="sub"><span data-l="lo">ໄຟຟ້າລ້ວນ ໄປໄດ້ສູງສຸດ <b data-km="ev"></b> km. REEV ມີເຄື່ອງປັ່ນໄຟໃນລົດ, ໄປໄດ້ສູງສຸດ <b data-km="reev"></b> km (WLTP)</span><span data-l="en" lang="en">Fully electric for up to <b data-km="ev"></b> km, or REEV with an on-board generator for up to <b data-km="reev"></b> km (WLTP)</span></p></div>
+<section id="turn" data-clear>
+  <h2><span data-l="lo">ໝຸນເບິ່ງ L03 ຮອບຄັນ</span><span data-l="en" lang="en">See the L03 from every side</span></h2>
+  <div class="spin"><span class="ghost" aria-hidden="true">L03</span><canvas id="spin" width="1114" height="410" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="350"></canvas>
+    <button type="button" class="arrow" id="spin-left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="arrow" id="spin-right"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+  <p class="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c5.5 0 9.5 1.8 9.5 4.5S17.5 16 12 16s-9.5-1.8-9.5-4.5c0-1.6 1.5-2.9 3.8-3.7"/><path d="M14.5 13l-3 3 3 3"/></svg><span data-l="lo">ເລື່ອນຊ້າຍ ຫຼື ຂວາ ເພື່ອໝຸນລົດ</span><span data-l="en" lang="en">Drag left or right to turn the car</span></p>
+  <p class="sub">Long Range Ultra, Phantom Purple</p>
 </section>
 
 <section id="looks" data-clear>
@@ -318,12 +321,9 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   <div class="text"><h2><span data-l="lo">Cd 0.228, ລູ່ລົມ</span><span data-l="en" lang="en">Cd 0.228, low drag</span></h2><p class="sub"><span data-l="lo">ງຽບກວ່າ ແລະ ປະຢັດໄຟກວ່າ</span><span data-l="en" lang="en">Quieter and more efficient</span></p></div>
 </section>
 
-<section id="turn" data-clear>
-  <h2><span data-l="lo">ໝຸນເບິ່ງ L03 ຮອບຄັນ</span><span data-l="en" lang="en">See the L03 from every side</span></h2>
-  <div class="spin"><span class="ghost" aria-hidden="true">L03</span><canvas id="spin" width="1114" height="410" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="350"></canvas>
-    <button type="button" class="arrow" id="spin-left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="arrow" id="spin-right"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
-  <p class="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c5.5 0 9.5 1.8 9.5 4.5S17.5 16 12 16s-9.5-1.8-9.5-4.5c0-1.6 1.5-2.9 3.8-3.7"/><path d="M14.5 13l-3 3 3 3"/></svg><span data-l="lo">ເລື່ອນຊ້າຍ ຫຼື ຂວາ ເພື່ອໝຸນລົດ</span><span data-l="en" lang="en">Drag left or right to turn the car</span></p>
-  <p class="sub">Long Range Ultra, Phantom Purple</p>
+<section id="power" class="full">
+  <picture><source media="(min-width:760px)" srcset="images/models/l03-power-wide.jpg"><img src="images/models/l03-power-tall.jpg" alt="" width="1100" height="1094" loading="lazy" style="object-position:50% 100%"></picture>
+  <div class="text"><h2><span data-l="lo">ໄຟຟ້າລ້ວນ ຫຼື REEV</span><span data-l="en" lang="en">Electric or REEV</span></h2><p class="sub"><span data-l="lo">ໄຟຟ້າລ້ວນ ໄປໄດ້ສູງສຸດ <b data-km="ev"></b> km. REEV ມີເຄື່ອງປັ່ນໄຟໃນລົດ, ໄປໄດ້ສູງສຸດ <b data-km="reev"></b> km (WLTP)</span><span data-l="en" lang="en">Fully electric for up to <b data-km="ev"></b> km, or REEV with an on-board generator for up to <b data-km="reev"></b> km (WLTP)</span></p></div>
 </section>
 
 <section id="specs" class="grey" data-clear><div class="wrap">
