@@ -488,16 +488,16 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   const names = () => { track.setAttribute('aria-label', t('ຮູບ L03', 'L03 pictures')); $('prev').setAttribute('aria-label', t('ຮູບກ່ອນ', 'Previous picture')); $('next').setAttribute('aria-label', t('ຮູບຕໍ່ໄປ', 'Next picture')); };
   names();
 
-  // Films come from XPENG's own server and are large (15 to 19 MB). They start by themselves only on
-  // wide screens; phones, slow lines and visitors who ask for less movement get a play button.
-  const line = navigator.connection || {}, tall = matchMedia('(max-width:759px)');
-  const auto = !tall.matches && !matchMedia('(prefers-reduced-motion:reduce)').matches && !line.saveData && !/2g|3g/.test(line.effectiveType);
+  // Films come from XPENG's own server and start by themselves, as on xpeng.com. A play button takes over
+  // when the browser refuses to start them (an iPhone saving power) or the visitor has data saving on.
+  const tall = matchMedia('(max-width:759px)'), auto = !navigator.connection?.saveData;
   const films = [...document.querySelectorAll('.film')];
   const label = b => b.setAttribute('aria-label', b.classList.contains('off') ? t('ຫຼິ້ນວິດີໂອ', 'Play film') : t('ຢຸດວິດີໂອ', 'Pause film'));
+  const offer = f => { const stop = f.querySelector('.stop'); stop.classList.add('off', 'first'); stop.hidden = false; label(stop); };
   const start = f => {
     const video = f.querySelector('video');
     if (!video.src) video.src = `https://s-cdn.xpeng.com/commoncms/prod/2026-10-29/${tall.matches && f.dataset.tall || f.dataset.film}.mp4`;
-    video.play().catch(() => {});
+    video.play().catch(e => { if (e.name === 'NotAllowedError') offer(f); });
   };
   const seen = new IntersectionObserver(list => list.forEach(({ target: f, isIntersecting }) => {
     if (!isIntersecting) f.querySelector('video').pause();
@@ -506,11 +506,12 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   films.forEach(f => {
     const video = f.querySelector('video'), stop = f.querySelector('.stop');
     video.muted = true;
-    if (!auto) { stop.classList.add('off', 'first'); stop.hidden = false; }
     video.addEventListener('playing', () => { video.classList.add('on'); stop.hidden = false; });
     video.addEventListener('error', () => { stop.hidden = true; });
     stop.onclick = () => { stop.classList.remove('first'); stop.classList.toggle('off') ? video.pause() : start(f); label(stop); };
-    label(stop); seen.observe(f);
+    label(stop);
+    if (!auto) offer(f);
+    seen.observe(f);
   });
 
   // The two shortcuts hide on the first screen, the price, the table and the form.
