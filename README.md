@@ -1,0 +1,43 @@
+# ເວັບ smpauto.la
+
+ເວັບລາຄາລົດ ແລະ ເກມກິດຈະກຳຂອງ XPENG Laos ແລະ Mercedes-Benz Laos.
+ແກ້ໄຟລ໌ໃນ `main` ແລ້ວ ເວັບຈະປ່ຽນເອງພາຍໃນປະມານ 10 ນາທີ.
+
+## ຢາກແກ້ຫຍັງ ໄປໄຟລ໌ໃດ
+
+| ຢາກແກ້ | ໄຟລ໌ |
+|---|---|
+| ລາຄາ, ສີ, ໄລຍະທາງ, ອຸປະກອນ, ດອກເບ້ຍ XPENG | `js/xpeng-prices.js` |
+| ສະເປັກໃນໜ້າທຽບລົດ XPENG | `js/xpeng-specs.js` |
+| ລາຄາ ແລະ ດອກເບ້ຍ Mercedes-Benz | `js/mercedes-prices.js` |
+| ຄຳຖາມໃນເກມ | ໜ້າຂອງລຸ້ນນັ້ນ ເຊັ່ນ `g6.html` |
+
+## ໜ້າເວັບ
+
+| ໜ້າ | ໄຟລ໌ |
+|---|---|
+| ໜ້າຫຼັກ | `index.html` |
+| ລາຄາ / ຄ່າງວດ / ທຽບລົດ XPENG | `xpeng-price.html`, `xpeng-installment.html`, `xpeng-compare.html` |
+| ລາຄາ / ຄ່າງວດ Mercedes-Benz | `mercedes-price.html`, `mercedes-installment.html` |
+| ລົງທະບຽນຢູ່ບູດ | `booth.html` |
+| ເກມ XPENG | `xpeng.html` (ລວມທຸກລຸ້ນ), `l03.html`, `gx.html`, `g6.html`, `g9.html`, `mona.html`, `next-p7.html`, `p7.html`, `x9.html` |
+| ເກມ Mercedes-Benz | `mercedes-benz.html` |
+| ພາລິ້ງເກົ່າໄປໜ້າລາຄາ | `pirce-xpenglaos.html` |
+
+## ໂຟນເດີ
+
+| ໂຟນເດີ | ຂ້າງໃນ |
+|---|---|
+| `js/` | ຂໍ້ມູນລາຄາ ແລະ ໂຄດທີ່ຫຼາຍໜ້າໃຊ້ຮ່ວມກັນ |
+| `images/cars/` | ຮູບລົດ, ເບາະ ແລະ ລໍ້ XPENG |
+| `images/benz/` | ຮູບລົດ ແລະ ຊື່ລຸ້ນ Mercedes-Benz |
+| `images/quiz/` | ຮູບພື້ນຫຼັງໃນເກມ |
+| `images/thumbs/` | ຮູບນ້ອຍໃນໜ້າຫຼັກ ແລະ ໜ້າເລືອກເກມ |
+| `images/share/` | ຮູບທີ່ຂຶ້ນເວລາແຊຣ໌ລິ້ງ |
+| `images/logo/` | ໂລໂກ້ |
+
+## ຢ່າແຕະ
+
+- **ຢ່າຍ້າຍ ຫຼື ປ່ຽນຊື່ໄຟລ໌ `.html`** ເພາະ QR ແລະ ລິ້ງທີ່ແຈກໄປແລ້ວຈະເປີດບໍ່ໄດ້
+- **ຢ່າລຶບ `CNAME`** ເພາະ smpauto.la ຈະເປີດບໍ່ໄດ້
+- repo ນີ້ເປັນ Public: ຢ່າໃສ່ຂໍ້ມູນລູກຄ້າ ຫຼື ລະຫັດຜ່ານ

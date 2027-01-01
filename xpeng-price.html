@@ -10,14 +10,14 @@
 <meta property="og:title" content="ລາຄາລົດ XPENG Laos">
 <meta property="og:description" content="ລາຄາ, ໄລຍະທາງ ແລະ ສີຂອງລົດໄຟຟ້າ XPENG ທຸກລຸ້ນໃນລາວ">
 <meta property="og:url" content="https://smpauto.la/xpeng-price">
-<meta property="og:image" content="https://smpauto.la/share-xpeng-l03.jpg">
+<meta property="og:image" content="https://smpauto.la/images/share/xpeng-l03.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="XPENG L03">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="XPENG-Logo.svg">
+<link rel="icon" type="image/svg+xml" href="images/logo/XPENG-Logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
@@ -261,7 +261,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 </head>
 <body id="top">
 <header><div class="bar">
-  <a class="logo" href="#top"><img src="xpeng-logo-black.svg" alt="XPENG"></a>
+  <a class="logo" href="#top"><img src="images/logo/xpeng-logo-black.svg" alt="XPENG"></a>
   <nav id="jump" aria-label="ໝວດລົດ"></nav>
   <div class="right"><a id="lang" href="?lang=en" lang="en" hreflang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</a><a class="outline chat" target="_blank" rel="noopener" data-en="Contact">ສອບຖາມ</a></div>
 </div><div id="panel" hidden></div></header>
@@ -276,7 +276,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   </div>
 </main>
 <footer>
-<div class="scene"><img src="cars/contact-x9.jpg" alt="" width="1350" height="900" loading="lazy"></div>
+<div class="scene"><img src="images/cars/contact-x9.jpg" alt="" width="1350" height="900" loading="lazy"></div>
 <div class="contact">
   <h2><b data-en="Found one you like?">ສົນໃຈລຸ້ນໃດ?</b> <span data-en="Talk to us today">ລົມກັບພວກເຮົາໄດ້ເລີຍ</span></h2>
   <a class="tel" data-call></a>
@@ -285,14 +285,14 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     <a data-call><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.500 5-2.300 1.500a12 12 0 0 0 5.300 5.300L15 13.500l5 1.500v4a1.500 1.500 0 0 1-1.500 1.500A15.500 15.500 0 0 1 3.500 5.500 1.500 1.500 0 0 1 5 4z"/></svg><span data-en="Call us">ໂທຫາເຮົາ</span></a>
     <a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" rel="noopener">Facebook<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16l8-8M9.500 8H16v6.500"/></svg></a>
   </div>
-  <div class="sign"><img src="xpeng-logo-white.svg" alt="XPENG Laos"><a href="#top" data-en="Back to top">ກັບຂຶ້ນເທິງ</a></div>
+  <div class="sign"><img src="images/logo/xpeng-logo-white.svg" alt="XPENG Laos"><a href="#top" data-en="Back to top">ກັບຂຶ້ນເທິງ</a></div>
 </div>
 </footer>
-<script src="xpeng-prices.js?v=31"></script>
-<script src="register-config.js"></script>
-<script src="register-core.js"></script>
-<script src="leads.js" data-brand="xpeng"></script>
-<script src="xpeng-stock.js"></script>
+<script src="js/xpeng-prices.js?v=31"></script>
+<script src="js/register-config.js"></script>
+<script src="js/register-core.js"></script>
+<script src="js/leads.js" data-brand="xpeng"></script>
+<script src="js/xpeng-stock.js"></script>
 <script>
   const data = window.XPENG_PRICES;
   // ?lang=en shows the same page in English. t() holds both texts; tr() looks up text from the price file.
@@ -327,7 +327,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const chat = text => `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(text)}`;
 
-  // Status of each car, from the team's stock sheet (xpeng-stock.js). Until it is known, the page
+  // Status of each car, from the team's stock sheet (js/xpeng-stock.js). Until it is known, the page
   // falls back on "ready" in the price file.
   const cards = [], XS = window.XpengStock;
 
@@ -390,7 +390,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       pay.href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: model.versions.indexOf(version), color, ...(seatTouched ? { seat: seat.name } : {}), ...(wheel ? { wheel: version.wheelOptions.indexOf(wheel) } : {}), ...(picked.length ? { extras: picked.map(o => addOns.indexOf(o)).join('-') } : {}) });
       paintOptions(version, extras, wheels, full, added, total);
 
-      photo.src = `cars/${wheel ? wheel.photos : version.photos || model.photos}-${slug(color)}.jpg`;
+      photo.src = `images/cars/${wheel ? wheel.photos : version.photos || model.photos}-${slug(color)}.jpg`;
       photo.alt = known ? t(`XPENG ${full} ສີ ${color}`, `XPENG ${full} in ${color}`) : `XPENG ${model.name}`;
       colors.replaceChildren();
       if (!known) return colors.append(el('span', {}, t('ສອບຖາມສີທີ່ມີກັບພະນັກງານ', 'Ask our team about available colours')));
@@ -423,7 +423,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
       seatShown = seatOpen ? seat : null;
       const row = el('div', { className: 'colors' }, ...dots, el('span', {}, seat.name));
       // The photo is only downloaded once someone opens it.
-      seats.replaceChildren(el('div', { className: 'head' }, el('h4', {}, t('ສີເບາະ', 'Seat colour')), look), row, ...(seatOpen ? [el('img', { className: fresh ? 'in' : '', src: `cars/${seat.image}.jpg`, alt: t(`ພາຍໃນ XPENG ${model.name}, ເບາະ ${seat.name}`, `XPENG ${model.name} interior, ${seat.name} seats`), width: 768, height: 432 })] : []));
+      seats.replaceChildren(el('div', { className: 'head' }, el('h4', {}, t('ສີເບາະ', 'Seat colour')), look), row, ...(seatOpen ? [el('img', { className: fresh ? 'in' : '', src: `images/cars/${seat.image}.jpg`, alt: t(`ພາຍໃນ XPENG ${model.name}, ເບາະ ${seat.name}`, `XPENG ${model.name} interior, ${seat.name} seats`), width: 768, height: 432 })] : []));
       if (focused >= 0) seats.querySelectorAll('button')[focused]?.focus({ preventScroll: true });
     }
 
@@ -465,7 +465,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
         // Tapping a chosen extra colour again goes back to an included one.
         return pick(c, c.name === color, [dot], () => { color = c.name === color ? version.colors[0] : c.name; });
       })));
-      if (wheels.length) inside.push(el('h4', {}, t('ລໍ້', 'Wheels')), el('div', { className: 'picks wheels' }, ...wheels.map(w => pick(w, w === wheel, [el('img', { loading: 'lazy', src: `cars/${w.image}.jpg`, alt: '', width: 60, height: 60 })], () => { wheel = w; }))));
+      if (wheels.length) inside.push(el('h4', {}, t('ລໍ້', 'Wheels')), el('div', { className: 'picks wheels' }, ...wheels.map(w => pick(w, w === wheel, [el('img', { loading: 'lazy', src: `images/cars/${w.image}.jpg`, alt: '', width: 60, height: 60 })], () => { wheel = w; }))));
       if (addOns.length) inside.push(el('h4', {}, t('ອຸປະກອນເສີມ', 'Extras')), el('div', { className: 'picks one' }, ...addOns.map(o =>
         pick(o, chosen.has(o.name), [], () => { if (!chosen.delete(o.name)) chosen.add(o.name); }))));
       const fold = el('div', { hidden: !moreOpen }, ...inside);
@@ -473,7 +473,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
         el('span', {}, t('ອອບຊັນພິເສດ', 'More options'), el('small', {}, [extras.length && t('ສີພິເສດ', 'Special colours'), wheels.length && t('ລໍ້', 'Wheels'), addOns.length && t('ອຸປະກອນເສີມ', 'Extras')].filter(Boolean).join(', '))),
         // A glimpse of what is inside: a few colours, and the wheels that fit the chosen one.
         el('span', { className: 'peek' }, ...extras.slice(-3).map(c => { const i = el('i'); i.style.setProperty('--c', swatch[c.name] || '#999'); return i; }),
-          ...wheels.map(w => el('img', { loading: 'lazy', src: `cars/${w.image}.jpg`, alt: '', width: 22, height: 22 }))));
+          ...wheels.map(w => el('img', { loading: 'lazy', src: `images/cars/${w.image}.jpg`, alt: '', width: 22, height: 22 }))));
       more.setAttribute('aria-expanded', moreOpen);
       if (picks) parts.push(more, fold);
       const line = (name, price, className = '') => el('div', { className }, el('dt', {}, name), el('dd', {}, price));
@@ -580,7 +580,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   function menuItem(m) {
     const v = m.versions.find(x => x.colors.length) || m.versions[0];
     return el('li', {}, el('a', { href: '#' + m.photos, onclick: close },
-      el('img', { src: `cars/${m.side || `${v.photos || m.photos}-${slug(v.colors[0])}`}.jpg`, className: m.side ? '' : 'angled', alt: '', width: 700, height: 300 }),
+      el('img', { src: `images/cars/${m.side || `${v.photos || m.photos}-${slug(v.colors[0])}`}.jpg`, className: m.side ? '' : 'angled', alt: '', width: 700, height: 300 }),
       el('b', {}, m.name), ...(m.banner ? [el('sup', {}, 'NEW')] : []),
       el('small', {}, `${t('ເລີ່ມຕົ້ນ', 'From')} ${usd(lowest(m))}`)));
   }

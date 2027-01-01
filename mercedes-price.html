@@ -10,7 +10,7 @@
 <meta property="og:title" content="ລາຄາລົດ Mercedes-Benz Laos">
 <meta property="og:description" content="ລາຄາ ແລະ ສະເປັກລົດ Mercedes-Benz ໃນລາວ">
 <meta property="og:url" content="https://smpauto.la/mercedes-price">
-<meta property="og:image" content="https://smpauto.la/share-mercedes-glc.jpg">
+<meta property="og:image" content="https://smpauto.la/images/share/mercedes-glc.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@300;400;600&family=Noto+Serif+Display:wdth,wght@75,400&display=swap" rel="stylesheet">
-<script src="lang.js"></script>
+<script src="js/lang.js"></script>
 <style>
 :root { --bg:#000; --panel:#121314; --line:#2c2e30; --soft:#b4b8bb; --blue:#0078d6; }
 * { box-sizing:border-box; }
@@ -112,7 +112,7 @@ footer p { margin:14px 0 0; color:#8d9296; font-size:.9rem; }
 </style>
 </head>
 <body id="top">
-<header><div class="bar"><a href="#top"><img src="mercedes-name.svg" alt="Mercedes-Benz"></a><button data-lang-switch></button></div><div id="types"></div></header>
+<header><div class="bar"><a href="#top"><img src="images/logo/mercedes-name.svg" alt="Mercedes-Benz"></a><button data-lang-switch></button></div><div id="types"></div></header>
 <main>
   <h1 class="serif"><span data-l="lo">ລາຄາລົດ</span><span data-l="en" lang="en">Our cars and prices</span></h1>
   <p class="lead" id="lead"></p>
@@ -123,19 +123,19 @@ footer p { margin:14px 0 0; color:#8d9296; font-size:.9rem; }
     <section><h2 class="serif"><span data-l="lo">ໝາຍເຫດ</span><span data-l="en" lang="en">Notes</span></h2><p><span data-l="lo">ຮູບໃຊ້ເພື່ອອ້າງອີງ. ສີ ແລະ ອຸປະກອນຂອງລົດຕົວຈິງ ກະລຸນາສອບຖາມທີມຂາຍ.</span><span data-l="en" lang="en">Photos are for reference. Please ask our sales team about the colour and equipment of the car itself.</span></p></section>
   </div>
 </main>
-<section class="visit"><img src="thumbs/brand-mercedes.jpg" alt="" width="1708" height="1231" loading="lazy"><div>
+<section class="visit"><img src="images/thumbs/brand-mercedes.jpg" alt="" width="1708" height="1231" loading="lazy"><div>
   <h2 class="serif"><span data-l="lo">ມາສຳຜັດດ້ວຍໂຕເອງ</span><span data-l="en" lang="en">Experience it yourself</span></h2>
   <p><span data-l="lo">ນັດເບິ່ງລົດ ຫຼື ທົດລອງຂັບ ທີ່ໂຊວ໌ຣູມຂອງພວກເຮົາ</span><span data-l="en" lang="en">Book a viewing or a test drive at our showroom</span></p>
   <div class="calls"><a class="btn main" id="chat" data-lead='{"from":"ປຸ່ມນັດໝາຍ"}' target="_blank" rel="noopener"><span data-l="lo">ນັດໝາຍທາງ WhatsApp</span><span data-l="en" lang="en">Book on WhatsApp</span></a><a class="quiet" id="call"></a></div>
 </div></section>
-<footer><img src="mercedes.png" alt="">
+<footer><img src="images/logo/mercedes.png" alt="">
   <div class="links"><a href="https://www.facebook.com/MercedesBenzLaos" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/mercedesbenzlaos" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@mercedesbenz.laos" target="_blank" rel="noopener">TikTok</a></div>
   <p><span data-l="lo">Mercedes-Benz Laos, ຖະໜົນທ່າເດື່ອ, ວຽງຈັນ</span><span data-l="en" lang="en">Mercedes-Benz Laos, Thadeua Road, Vientiane</span></p>
 </footer>
-<script src="mercedes-prices.js"></script>
-<script src="register-config.js"></script>
-<script src="register-core.js"></script>
-<script src="leads.js" data-brand="mercedes"></script>
+<script src="js/mercedes-prices.js"></script>
+<script src="js/register-config.js"></script>
+<script src="js/register-core.js"></script>
+<script src="js/leads.js" data-brand="mercedes"></script>
 <script>
   const data = window.BENZ_PRICES, $ = id => document.getElementById(id);
   const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
@@ -151,9 +151,9 @@ footer p { margin:14px 0 0; color:#8d9296; font-size:.9rem; }
   function car(m) {
     const facts = [...(m.range ? [[m.range, 'km', t('ໄລຍະທາງ WLTP', 'WLTP range')]] : []), [m.hp, 'hp', t('ແຮງມ້າ', 'Power')], [m.accel, 's', '0-100 km/h'], ...(m.range ? [] : [[m.top, 'km/h', t('ໄວສຸດ', 'Top speed')]])];
     const ask = t(`ສະບາຍດີ, ສົນໃຈ ${full(m)} ລາຄາ ${usd(m.price)}`, `Hello, I am interested in the ${full(m)}, price ${usd(m.price)}`);
-    return `<article class="car" id="${m.id}"><img src="benz/${m.id}.jpg" alt="${full(m)}" width="1920" height="1080" loading="lazy">
+    return `<article class="car" id="${m.id}"><img src="images/benz/${m.id}.jpg" alt="${full(m)}" width="1920" height="1080" loading="lazy">
       <div class="say"><div class="tags"><b class="${m.status}">${m.status === 'ready' ? t('ພ້ອມສົ່ງ', 'In stock') : t('ເປີດຈອງ', 'Order now')}</b>${m.year ? `<span>${t('ປີ', 'Model year')} ${m.year}</span>` : ''}</div>
-      ${m.brand ? `<p class="brand serif">${m.brand}</p>` : ''}<h2><img src="benz/name-${m.id}.svg" alt="${m.name}"></h2>
+      ${m.brand ? `<p class="brand serif">${m.brand}</p>` : ''}<h2><img src="images/benz/name-${m.id}.svg" alt="${m.name}"></h2>
       <p class="price serif">${usd(m.price)}${m.oldPrice ? `<s>${usd(m.oldPrice)}</s>` : ''}</p>
       ${m.oldPrice ? `<p class="deal"><b>${m.deal}</b> ${t('ຫຼຸດ', 'save')} ${usd(m.oldPrice - m.price)}</p>` : ''}
       ${m.color ? `<p class="deal">${t(...m.color)}</p>` : ''}
