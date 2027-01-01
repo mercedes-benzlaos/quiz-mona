@@ -175,12 +175,17 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 
 /* The car on a turntable. */
 #turn { padding-inline:16px; text-align:center; overflow:hidden; }
-.spin { position:relative; max-width:1114px; margin:24px auto 0; isolation:isolate; }
+.spin { position:relative; max-width:1114px; margin:16px auto 0; padding-top:min(9.5%,106px); isolation:isolate; }
 .spin canvas { display:block; width:100%; height:auto; aspect-ratio:1114/410; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
 .spin canvas:active { cursor:grabbing; }
-.ghost { position:absolute; z-index:-1; left:5%; top:0; width:34%; height:auto; fill:#f0f0f0; }
-.which { margin-top:12px; font-size:1.15rem; }
-.hint { color:var(--muted); font-size:.95rem; }
+.ghost { position:absolute; z-index:-1; left:7%; top:0; width:40%; height:auto; fill:#f2f2f2; }
+/* The curve under the car, as on xpeng.com: it says "this turns" without an icon or an instruction. */
+.arc { position:relative; max-width:850px; margin:clamp(20px,3vw,36px) auto 0; padding-inline:5%; }
+.arc svg { display:block; width:100%; height:auto; overflow:visible; }
+.arc b { position:absolute; left:50%; bottom:0; transform:translate(-50%,42%); padding-inline:12px; background:#fff; color:#949494; font-size:clamp(1.15rem,2vw,1.6rem); font-weight:600; line-height:1.4; }
+.which { margin-top:clamp(56px,6vw,80px); font-size:clamp(1.1rem,1.7vw,1.5rem); letter-spacing:.04em; }
+#turn h2 { font-weight:400; }
+@media (max-width:759px) { .spin { margin-inline:-16px; } }
 
 /* A picture or film across the whole screen, with the title on top of it. */
 .full { position:relative; padding:0; background:#0c0a0c; color:#fff; text-align:center; isolation:isolate; overflow:hidden; }
@@ -293,10 +298,10 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 </div></section>
 
 <section id="turn" data-clear>
-  <h2><span data-l="lo">ໝຸນເບິ່ງ L03 ຮອບຄັນ</span><span data-l="en" lang="en">See the L03 from every side</span></h2>
+  <h2>L03</h2>
   <div class="spin"><svg class="ghost" viewBox="20 -722 1676 741" aria-hidden="true"><path d="M133 -715 20 0H448L475 -171H239L325 -715ZM768 19C864 19 941 -26 1001 -116C1055 -198 1089 -314 1089 -440C1089 -620 1003 -722 866 -722C773 -722 691 -676 634 -589C580 -507 544 -386 544 -260C544 -83 630 19 768 19ZM778 -132C743 -132 723 -161 723 -215C723 -297 742 -404 770 -480C793 -541 819 -571 854 -571C891 -571 911 -542 911 -486C911 -408 892 -304 862 -222C840 -162 812 -132 778 -132ZM1320 -231H1153C1154 -76 1252 18 1414 18C1569 18 1669 -75 1669 -206C1669 -286 1625 -342 1545 -361C1643 -387 1696 -451 1696 -535C1696 -645 1608 -722 1472 -722C1327 -722 1227 -641 1211 -512H1370C1380 -559 1409 -584 1451 -584C1499 -584 1532 -553 1532 -508C1532 -454 1497 -421 1436 -421C1427 -421 1417 -421 1407 -423L1387 -297H1395C1462 -297 1500 -263 1500 -209C1500 -160 1465 -124 1414 -124C1359 -124 1324 -162 1320 -231Z"/></svg><canvas id="spin" width="1114" height="410" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="350"></canvas></div>
-  <p class="which">Long Range Ultra, Phantom Purple</p>
-  <p class="hint"><span data-l="lo">ເລື່ອນຊ້າຍ ຫຼື ຂວາ ເພື່ອໝຸນລົດ</span><span data-l="en" lang="en">Drag left or right to turn the car</span></p>
+  <div class="arc" aria-hidden="true"><svg viewBox="0 0 900 76" fill="none"><defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0"><stop stop-color="#c4c4c4" stop-opacity="0"/><stop offset=".45" stop-color="#c4c4c4"/><stop offset=".55" stop-color="#c4c4c4"/><stop offset="1" stop-color="#c4c4c4" stop-opacity="0"/></linearGradient></defs><path d="M0 2Q450 146 900 2" stroke="url(#fade)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><b>360°</b></div>
+  <p class="which">Next-Gen AI SUV Coupe</p>
 </section>
 
 <figure class="pic wide"><img src="images/models/l03-seats.jpg" alt="" width="1400" height="698" loading="lazy"><figcaption><b><i class="dot"></i><span data-l="lo">ເບາະສີ Gris Graphite</span><span data-l="en" lang="en">Gris Graphite interior</span></b></figcaption></figure>
