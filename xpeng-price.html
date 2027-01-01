@@ -58,6 +58,9 @@ nav button:hover span, nav button[aria-expanded=true] span, nav button[data-here
 .new::before { content:''; position:absolute; inset:45% 0 0; z-index:-1; background:linear-gradient(#0000,#000b 60%,#000d); }
 .new .tag { position:absolute; top:18px; left:18px; border-radius:99px; padding:3px 14px; }
 .say { position:absolute; left:24px; right:24px; bottom:24px; display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
+.cover { position:absolute; inset:0; }
+.say { pointer-events:none; }
+.act { pointer-events:auto; }
 .new strong { display:block; font-size:clamp(2.2rem,3.6vw,3.2rem); line-height:1.1; font-weight:600; letter-spacing:-.02em; }
 .act { display:flex; gap:10px; }
 .act a { display:flex; align-items:center; justify-content:center; gap:10px; height:48px; border-radius:99px; color:#0e0e0c; text-decoration:none; font-weight:600; white-space:nowrap; }
@@ -539,6 +542,8 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
     const slide = el('div', { className: 'new' }, el('img', { src: m.banner, alt: '' }), el('span', { className: 'tag' }, t('ມາໃໝ່', 'New')),
       el('div', { className: 'say' }, el('div', {}, el('strong', {}, m.name), el('span', { className: 'from' }, fromPrice(m))),
         el('div', { className: 'act' }, el('a', { className: 'go', href: m.page ? `${m.page}?lang=${t('lo', 'en')}` : '#' + m.photos }, t('ລາຍລະອຽດ', 'Details')), el('a', { className: 'talk', target: '_blank', rel: 'noopener', href: chat(t(`ສະບາຍດີ, ສົນໃຈ XPENG ${m.name}`, `Hello, I am interested in the XPENG ${m.name}`)) }))));
+    // The whole picture leads to the same place as the button.
+    slide.prepend(el('a', { className: 'cover', href: slide.querySelector('.go').getAttribute('href'), tabIndex: -1, draggable: false, ariaHidden: 'true' }));
     slide.querySelector('.go').insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
     slide.querySelector('.talk').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/></svg>';
     slide.querySelector('.talk').dataset.lead = JSON.stringify({ from: 'ລົດມາໃໝ່', model: `XPENG ${m.name}` });
