@@ -9,22 +9,39 @@ window.TestDrive = car => {
   // The last test drive starts an hour before closing. test-drive.html also states these hours.
   const WEEKDAY = [8.5, 17.5], HOURS = { 1: WEEKDAY, 2: WEEKDAY, 3: WEEKDAY, 4: WEEKDAY, 5: WEEKDAY, 6: [8.5, 15] };
 
-  // The next 30 days by name, starting tomorrow, so nobody mixes up the day and the month.
-  // Days without hours are left out.
+  // The team needs a working day to get the car ready. Notes sent while the showroom is closed are
+  // read when it opens, so the 24 hours count from then, and a day without hours does not count.
+  const at = (d, hour) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(hour), hour % 1 * 60);
+  const nextDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, d.getHours(), d.getMinutes());
+  function earliest(now = new Date()) {
+    let from = now;
+    while (!HOURS[from.getDay()] || from >= at(from, HOURS[from.getDay()][1])) from = at(nextDay(from), 0);
+    from = new Date(Math.max(from, at(from, HOURS[from.getDay()][0])));
+    do from = nextDay(from); while (!HOURS[from.getDay()]);
+    return from;
+  }
+  function slots(day, from) {
+    const [opens, closes] = HOURS[day.getDay()];
+    return Array.from({ length: (closes - 1 - opens) * 2 + 1 }, (_, i) => opens + i / 2).filter(h => at(day, h) >= from);
+  }
+
+  // The next 30 days by name, so nobody mixes up the day and the month. Days without free times are left out.
+  let open = [];
   function days() {
-    const picked = Math.max($('day').selectedIndex, 0), today = new Date();
-    const open = Array.from({ length: 30 }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + i + 1)).filter(d => HOURS[d.getDay()]);
-    $('day').replaceChildren(...open.map((d, i) => {
+    const before = $('day').selectedOptions[0]?.dataset.date, from = earliest();
+    open = Array.from({ length: 30 }, (_, i) => new Date(from.getFullYear(), from.getMonth(), from.getDate() + i))
+      .filter(d => HOURS[d.getDay()]).map(d => ({ d, hours: slots(d, from) })).filter(x => x.hours.length);
+    $('day').replaceChildren(...open.map(({ d }) => {
       const name = t(`${WEEK[d.getDay()]}, ${d.getDate()} ${MONTH[d.getMonth()]} ${d.getFullYear()}`, d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
-      const o = new Option(name, name, false, i === picked);
-      o.dataset.weekday = d.getDay();
+      const date = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+      const o = new Option(name, name, false, date === before);
+      o.dataset.date = date;
       return o;
     }));
   }
 
   function times() {
-    const [opens, closes] = HOURS[$('day').selectedOptions[0].dataset.weekday], before = $('time').value;
-    const list = Array.from({ length: (closes - 1 - opens) * 2 + 1 }, (_, i) => opens + i / 2).map(h => `${Math.floor(h)}:${h % 1 ? '30' : '00'}`);
+    const before = $('time').value, list = open[$('day').selectedIndex].hours.map(h => `${Math.floor(h)}:${h % 1 ? '30' : '00'}`);
     $('time').replaceChildren(...list.map(x => new Option(x, x, false, x === before)));
   }
 
@@ -32,7 +49,7 @@ window.TestDrive = car => {
     const name = car(), when = `${$('day').value}, ${$('time').value}`;
     const text = `${t(`ສະບາຍດີ, ຂໍນັດທົດລອງຂັບ ${name}`, `Hello, I would like to test drive the ${name}`)}\n${t('ມື້', 'Day')}: ${when}`;
     $('book').href = `https://wa.me/${window.XPENG_PRICES.whatsapp}?text=${encodeURIComponent(text)}`;
-    $('book').dataset.lead = JSON.stringify({ from: 'ນັດທົດລອງຂັບ', model: name, options: when });
+    $('book').dataset.lead = JSON.stringify({ from: 'ນັດທົດລອງຂັບ', model: name, options: when, day: $('day').selectedOptions[0].dataset.date, time: $('time').value });
   }
 
   // Name and phone are needed to confirm the booking. This runs before leads.js, so an unfinished form
