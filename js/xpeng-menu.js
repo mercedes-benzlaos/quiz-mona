@@ -26,9 +26,12 @@
     #menu summary svg { position:absolute; right:22px; top:calc(50% - 12px); transition:transform .2s; }
     #menu details { margin:0; border:0; }
     #menu details[open] summary svg { transform:rotate(180deg); }
-    #menu .in { padding:10px 0; background:#f9f9f9; }
+    #menu summary:has(small) { min-height:70px; }
+    #menu summary small { display:block; color:#5c5c60; font-size:.9rem; line-height:1.4; }
+    #menu details[open] summary small { display:none; }
+    #menu .in { padding:8px 0; background:#f9f9f9; }
     #menu .in .line { min-height:52px; font-size:1.05rem; }
-    #menu .car { display:grid; grid-template-columns:42% 1fr; align-items:center; gap:22px; min-height:104px; padding:10px 20px 10px 26px; }
+    #menu .car { display:grid; grid-template-columns:42% 1fr; align-items:center; gap:22px; min-height:92px; padding:6px 20px 6px 26px; }
     #menu .car img { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
     #menu .car b { display:block; font-size:1.25rem; font-weight:600; line-height:1.3; }
     #menu .car sup { margin-left:6px; padding:1px 7px; border-radius:99px; background:#e6f0d6; color:#4f6d17; font-size:.75rem; font-weight:600; line-height:1; vertical-align:middle; }
@@ -77,8 +80,15 @@
     const chat = el('a', { target: '_blank', rel: 'noopener', href: `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(t('ສະບາຍດີ, ຂໍສອບຖາມລົດ XPENG', 'Hello, I would like to ask about XPENG cars'))}` }, 'WhatsApp');
     chat.dataset.lead = JSON.stringify({ from: 'ປຸ່ມຕິດຕໍ່' });
     menu.setAttribute('aria-label', t('ເມນູ', 'Menu'));
+    // Cars by body type, as on xiaopeng.com. The names under a closed type say what is inside; the type of this page's car starts open.
+    const types = [...new Set(data.models.map(m => m.type))].map(type => {
+      const cars = data.models.filter(m => m.type === type), box = group('', cars.map(car));
+      box.firstChild.prepend(el('span', {}, type, el('small', {}, cars.map(m => m.name.replace('New ', '')).join(', '))));
+      box.open = cars.some(m => m.page === `${page}.html`);
+      return box;
+    });
     menu.replaceChildren(el('div', { className: 'head' }, el('img', { src: 'images/logo/xpeng-logo-black.svg', alt: 'XPENG' }), close),
-      group(t('ລຸ້ນລົດ', 'Models'), data.models.map(car)),
+      ...types,
       ...(here ? [group(here.dataset.title, [...here.querySelectorAll('a')].map(a => line(a.cloneNode(true))))] : []),
       line(to('xpeng-price', t('ລາຄາທຸກລຸ້ນ', 'All prices'))),
       line(to('xpeng-compare', t('ທຽບລຸ້ນລົດ', 'Compare cars'))),
