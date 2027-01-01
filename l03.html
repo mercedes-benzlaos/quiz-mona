@@ -1,379 +1,392 @@
 <!DOCTYPE html>
 <html lang="lo">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XPENG L03 Challenge</title>
-    <script src="js/lang.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet">
-    <script src="js/icons.js"></script>
-    <style>
-        :root {
-            --primary-lime: rgb(190, 255, 85);
-            --bg-overlay: rgba(0, 0, 0, 0.5);
-            --glass: rgba(12, 14, 18, 0.62);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --correct-bg: rgba(22, 163, 74, 0.3);
-            --wrong-bg: rgba(239, 68, 68, 0.2);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XPENG L03 | XPENG Laos</title>
+<meta name="description" content="XPENG L03, SUV Coupe ໄຟຟ້າ. ລາຄາ, ໄລຍະທາງ, ສີ, ສະເປັກ ແລະ ນັດທົດລອງຂັບ">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPENG Laos">
+<meta property="og:title" content="XPENG L03">
+<meta property="og:description" content="ລາຄາ, ໄລຍະທາງ, ສີ, ສະເປັກ ແລະ ນັດທົດລອງຂັບ">
+<meta property="og:url" content="https://smpauto.la/l03">
+<meta property="og:image" content="https://smpauto.la/images/share/xpeng-l03.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPENG L03">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="images/logo/XPENG-Logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
+<script src="js/lang.js"></script>
+<style>
+:root { --ink:#0e0e0c; --muted:#5c5c56; --line:#e2e2dc; --bg:#f5f6f1; --green:#4f6d17; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { scroll-behavior:smooth; scroll-padding-top:80px; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 'Figtree','Noto Sans Lao',sans-serif; }
+img { display:block; max-width:100%; }
+h1, h2, h3, p, dl, dd { margin:0; }
+h2 { font-size:clamp(1.7rem,4.4vw,2.4rem); line-height:1.35; font-weight:600; }
+.sub { margin-top:4px; color:var(--muted); }
+.wrap { max-width:1120px; margin:0 auto; padding-inline:20px; }
+header { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
+.bar { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:60px; }
+.bar img { height:18px; }
+.bar div { display:flex; align-items:center; gap:16px; }
+.bar .back { white-space:nowrap; color:var(--ink); text-underline-offset:4px; }
 
-        body, html {
-            margin: 0; padding: 0; height: 100%;
-            font-family: 'Figtree', 'Noto Sans Lao', sans-serif;
-            background: #000; color: white; overflow: hidden;
-        }
+/* First screen */
+.hero { position:relative; max-width:1440px; margin:0 auto; background:#0c0a0c; color:#fff; isolation:isolate; overflow:hidden; }
+.hero picture img { width:100%; height:auto; }
+.hero picture::after { content:''; position:absolute; inset:0; z-index:0; background:linear-gradient(#0a1420b0,#0a142000 34%); }
+.name { position:absolute; z-index:1; top:26px; left:20px; right:20px; }
+.name h1 { font-size:clamp(4rem,20vw,8rem); line-height:1; font-weight:600; letter-spacing:-.03em; }
+.name p { margin-top:6px; font-size:1.15rem; }
+.facts { position:relative; z-index:1; padding:0 20px 24px; }
+.facts dl { display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; gap:14px; }
+.facts dl div { display:flex; flex-direction:column-reverse; justify-content:flex-end; }
+.facts dd { font-size:clamp(1.75rem,8vw,2.6rem); line-height:1.15; font-weight:600; letter-spacing:-.02em; white-space:nowrap; }
+.facts dd small { font-size:.9rem; letter-spacing:0; }
+.facts dt { color:#d2d0d2; font-size:.9rem; line-height:1.45; }
+.acts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:22px; }
+.btn { display:flex; align-items:center; justify-content:center; gap:10px; min-height:54px; padding:8px 18px; border:1px solid var(--ink); border-radius:3px; background:none; color:var(--ink); font:inherit; font-weight:600; line-height:1.35; text-align:center; text-decoration:none; cursor:pointer; transition:background .2s,color .2s; }
+.btn.main { background:var(--ink); color:#fff; }
+.btn:hover { background:var(--green); border-color:var(--green); color:#fff; }
+.btn svg { flex:none; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.hero .btn { border-color:#ffffff8c; color:#fff; }
+.hero .btn.main { border-color:#beff55; background:#beff55; color:var(--ink); }
+.hero .btn:hover { border-color:#fff; background:#fff; color:var(--ink); }
+@media (max-width:759px) {
+  .hero picture::before { content:''; position:absolute; inset:0; z-index:0; }
+  .facts { margin-top:-24vw; padding-top:24vw; background:linear-gradient(#0c0a0c00,#0c0a0c 23vw); }
+  .hero .btn { padding-inline:8px; }
+}
+@media (min-width:760px) {
+  .hero { width:calc(100% - 48px); margin-top:16px; border-radius:20px; }
+  .hero picture::after { background:linear-gradient(#0a142099,#0a142000 42%),linear-gradient(#0c0a0c00 66%,#0c0a0cd9 94%); }
+  .name { top:32px; left:40px; }
+  .facts { position:absolute; left:0; right:0; bottom:0; display:flex; align-items:flex-end; justify-content:space-between; gap:32px; padding:0 40px 32px; }
+  .facts dl { gap:clamp(24px,4vw,56px); }
+  .acts { flex:none; margin:0; }
+  .acts .btn { white-space:nowrap; }
+}
+@media (min-width:760px) and (max-width:1000px) { .facts { gap:20px; padding-inline:24px; } .name { left:24px; } .acts { grid-template-columns:1fr; } }
 
-        .lao-text { font-family: 'Noto Sans Lao', sans-serif; }
+/* Choose a version and a colour */
+#choose { padding-block:52px 56px; }
+.pick { display:grid; gap:20px; margin-top:20px; }
+.stage { position:relative; display:flex; flex-direction:column; justify-content:center; padding:20px 14px 16px; border-radius:4px; background:#fff; border:1px solid var(--line); }
+.stage > img { width:100%; height:auto; aspect-ratio:1100/480; object-fit:contain; }
+.tag { position:absolute; top:14px; right:14px; padding:3px 12px; border-radius:3px; background:var(--green); color:#fff; font-size:.95rem; font-weight:600; }
+.tag.order { background:#ecece7; color:#4a4a45; }
+.colors { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px; }
+.colors button { width:48px; height:48px; padding:8px; border:0; background:none; cursor:pointer; }
+.colors button::before { content:''; display:block; width:32px; height:32px; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px #0000002e; }
+.colors button[aria-pressed=true]::before { outline:2px solid var(--ink); outline-offset:2px; }
+#color { margin:2px 0 0; text-align:center; font-weight:600; }
+.versions { display:grid; gap:8px; align-content:start; }
+.versions button { display:grid; grid-template-columns:1fr auto; gap:0 12px; align-items:baseline; padding:13px 16px; border:1px solid var(--line); border-radius:3px; background:#fff; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.versions button:hover { border-color:#9a9a92; }
+.versions button[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.versions b { font-weight:600; }
+.versions .price { font-size:1.25rem; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.versions small { grid-column:1/-1; color:var(--muted); font-size:.95rem; }
+.versions .sale { color:#b3261e; font-weight:600; }
+.versions s { color:var(--muted); font-weight:400; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+.pair .btn { padding-inline:8px; }
+.pair .btn[hidden] + .btn { grid-column:1/-1; }
+@media (min-width:900px) { .pick { grid-template-columns:1.25fr 1fr; } .stage { padding:28px; } }
 
-        .hero-container {
-            position: relative; width: 100%; height: 100vh;
-            background: linear-gradient(var(--bg-overlay) 48%, rgba(0,0,0,0.08) 70%), 
-                        url('images/quiz/l03.jpg') no-repeat center 90%;
-            background-size: cover;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-        }
+/* What stands out */
+#features { padding-block:56px; background:#fff; }
+.cards { display:grid; gap:32px 24px; margin-top:24px; }
+.cards img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:4px; }
+.cards h3 { margin-top:14px; font-size:1.25rem; line-height:1.4; font-weight:600; }
+.cards p { color:var(--muted); }
+@media (min-width:620px) { .cards { grid-template-columns:1fr 1fr; } }
+@media (min-width:960px) { .cards { grid-template-columns:repeat(3,1fr); } }
 
-        /* --- ANIMATIONS --- */
-        @keyframes titleReveal {
-            0% { opacity: 0; transform: translateY(40px) scale(0.9); filter: blur(10px); }
-            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-        }
-        @keyframes slideInRight { 0% { opacity: 0; transform: translateX(30px); } 100% { opacity: 1; transform: translateX(0); } }
-        @keyframes slideOutLeft { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(-30px); } }
-        @keyframes fadeOutUp { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.9) translateY(-30px); } }
-        @keyframes fadeInUp { from { opacity: 0; transform: scale(0.9) translateY(30px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-        @keyframes buttonPulse {
-            0% { box-shadow: 0 0 0 0 rgba(190, 255, 85, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(190, 255, 85, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(190, 255, 85, 0); }
-        }
+/* The top version */
+#ultra { background:var(--ink); color:#fff; }
+#ultra img { width:100%; height:100%; max-height:420px; object-fit:cover; }
+#ultra .text { padding:32px 20px 44px; }
+#ultra p { color:#d2d0d2; }
+#ultra ul { margin:18px 0 0; padding:0; list-style:none; }
+#ultra li { padding:10px 0; border-top:1px solid #ffffff2e; }
+@media (min-width:900px) { #ultra { display:grid; grid-template-columns:1fr 1fr; } #ultra img { max-height:none; } #ultra .text { align-self:center; max-width:560px; padding:48px; } }
 
-        .animate-title { animation: titleReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .animate-out { animation: fadeOutUp 0.5s forwards ease-in; }
-        .animate-in { animation: fadeInUp 0.6s forwards cubic-bezier(0.22, 1, 0.36, 1); }
-        .pulse-btn { animation: buttonPulse 2s infinite; }
-        .q-slide-out { animation: slideOutLeft 0.3s forwards ease-in; }
-        .q-slide-in { animation: slideInRight 0.4s forwards ease-out; }
+/* Compare the versions */
+#specs { padding-block:56px; }
+table { width:100%; margin-top:20px; table-layout:fixed; border-collapse:collapse; background:#fff; border:1px solid var(--line); text-align:center; line-height:1.4; }
+thead tr > * { border-bottom:1px solid var(--ink); }
+thead th { padding:14px 6px; font-size:.95rem; font-weight:600; vertical-align:bottom; }
+tbody th { padding:10px 6px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; font-weight:400; }
+td { padding:2px 6px 10px; font-weight:600; overflow-wrap:anywhere; }
+.yes { color:var(--green); font-size:1.1rem; }
+.no, .asks { color:#74746d; font-weight:400; }
+.note { margin-top:12px; color:var(--muted); font-size:.9rem; }
+.more { display:inline-flex; margin-top:18px; }
+.corner { display:none; }
+@media (min-width:760px) { .corner { display:table-cell; } table { table-layout:auto; } tbody .head { display:none; } tbody th.side { display:table-cell; width:34%; padding:12px 20px; text-align:left; font-size:1rem; } tbody td { padding:12px; border-top:1px solid var(--line); width:22%; } }
+@media (max-width:759px) { tbody th.side { display:none; } }
 
-        /* --- UI COMPONENTS --- */
-        .progress-wrapper { width: 90%; max-width: 500px; margin-bottom: 20px; z-index: 10; }
-        .progress-bar-bg { height: 6px; background: rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; }
-        #progress-fill { height: 100%; background: var(--primary-lime); width: 0%; transition: width 0.4s ease; }
+/* Book a test drive */
+#drive { padding-block:56px; background:#fff; }
+#drive .wrap { display:grid; gap:24px; }
+form { display:grid; gap:16px; }
+fieldset { margin:0; padding:0; border:0; }
+label, legend { padding:0; font-weight:600; }
+input:not([type=radio]), select { display:block; width:100%; min-height:52px; margin-top:4px; padding:10px 14px; border:1px solid #8a8a84; border-radius:3px; background:#fff; color:inherit; font:inherit; font-weight:400; }
+select { padding-right:40px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e0e0c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px; appearance:none; }
+.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:16px; }
+.slots { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
+.slots label { position:relative; display:flex; align-items:center; justify-content:center; min-height:52px; border:1px solid #8a8a84; border-radius:3px; font-weight:400; cursor:pointer; }
+.slots input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; }
+.slots label:has(:checked) { border-color:var(--ink); background:var(--ink); color:#fff; }
+.slots label:has(:focus-visible) { outline:3px solid #6d9427; outline-offset:2px; }
+.opt { color:var(--muted); font-weight:400; }
+#lead-warn { margin-top:6px; color:#b3261e; font-weight:400; font-size:.95rem; }
+@media (min-width:900px) { #drive .wrap { grid-template-columns:1fr 1.15fr; gap:56px; } }
 
-        .quiz-card {
-            background: var(--glass);
-            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
-            border: 1px solid var(--glass-border);
-            border-radius: 30px; padding: 40px clamp(22px, 6vw, 40px); width: 92%; max-width: 530px; box-sizing: border-box;
-            text-align: center; position: relative;
-        }
-
-        .question-lao { font-size: 1.5rem; color: var(--primary-lime); margin-bottom: 8px; font-weight: 700; text-align: left; }
-        .option {
-            display: flex; justify-content: space-between; align-items: center;
-            width: 100%; padding: 16px 20px; margin: 12px 0;
-            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border);
-            border-radius: 15px; color: white; cursor: pointer; transition: all 0.2s; box-sizing: border-box;
-        }
-        .option.selected { border-color: var(--primary-lime); background: rgba(190, 255, 85, 0.15); transform: translateX(5px); }
-        .radio-circle { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4); border-radius: 50%; }
-        .selected .radio-circle { border-color: var(--primary-lime); background: radial-gradient(var(--primary-lime) 40%, transparent 50%); }
-
-        .btn-main {
-            background: var(--primary-lime); color: #000; border: none;
-            padding: 14px 30px; border-radius: 50px; font-weight: 700; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 10px; justify-content: center;
-        }
-
-        .breakdown-item { padding: 12px 15px; border-radius: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 0.85rem; opacity: 0; }
-        .item-correct { background: var(--correct-bg); border: 1px solid rgba(22, 163, 74, 0.3); }
-        .item-incorrect { background: var(--wrong-bg); border: 1px solid rgba(239, 68, 68, 0.3); }
-        [data-l=lo] { letter-spacing: 0; }
-        [style*="0.65rem"] [data-l=lo], [style*="0.7rem"] [data-l=lo] { line-height: 1.6; }
-        [style*="0.65rem"] [data-l=lo], [style*="0.7rem"] [data-l=lo] { font-size: .9rem; }
-        .lang-corner { position: absolute; top: 20px; right: 20px; z-index: 20; }
-
-        /* First screen: words at the top, the car left clear underneath. */
-        .hero-container { height: 100svh; }
-        #home-step { position: absolute; inset: 0; box-sizing: border-box; padding: 20px 24px; background: linear-gradient(#0009, #0003 62%, #0000); }
-        .home-logo { display: block; height: 20px; margin: 9px 0; animation: rise .6s both; }
-        .home-text { max-width: 600px; margin-top: clamp(20px, 8.5vh, 84px); text-align: left; }
-        .home-text h1 { margin: 0; font-size: clamp(2.5rem, min(14.5vw, 9.2vh), 5.6rem); line-height: 1.32; font-weight: 700; letter-spacing: -.01em; animation: rise .7s .1s both; }
-        .home-text h1 [data-l=en] { display: block; font-size: .96em; line-height: 1.08; letter-spacing: -.03em; }
-        .home-text em { font-style: normal; color: var(--primary-lime); }
-        .home-text p { max-width: 21em; margin: clamp(8px, 1.6vh, 16px) 0 clamp(18px, 3.4vh, 32px); font-size: clamp(1.05rem, 4.5vw, 1.3rem); line-height: 1.6; color: #ffffffe0; animation: rise .7s .2s both; }
-        .home-text .btn-main { min-width: 210px; min-height: 58px; padding: 10px 26px 10px 30px; justify-content: space-between; font: inherit; font-size: 1.2rem; font-weight: 700; animation: rise .7s .3s both, buttonPulse 2.4s 1.2s infinite; }
-        .home-text .btn-main svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
-        .home-text .btn-main:hover svg { transform: translateX(5px); }
-        @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-        @media (min-width: 800px) {
-            #home-step { padding: 28px 6vw; background: linear-gradient(90deg, #000b, #0000 70%); }
-            .home-text { margin-top: 15vh; }
-        }
-        /* The language is chosen on the first screen only. */
-        .hero-container:has(#home-step.animate-out, #home-step.hidden) .lang-corner { display: none; }
-        #options-container { margin-top: 20px; }
-        .option { text-align: left; gap: 14px; font-size: 1rem; }
-        .radio-circle { flex: none; }
-        @media (max-height: 660px) {
-            .hero-container { padding-top: 46px; box-sizing: border-box; }
-            .progress-wrapper { margin-bottom: 10px; }
-            .quiz-card { padding: 18px 20px; border-radius: 22px; max-height: calc(100vh - 76px); overflow-y: auto; }
-            .question-lao { font-size: 1.15rem; }
-            #options-container { margin-top: 10px; }
-            .option { padding: 11px 16px; margin: 8px 0; }
-            #confirm-btn { margin-top: 8px !important; }
-        }
-        .hidden { display: none !important; }
-        .icon-box-circle { width: 70px; height: 70px; background: var(--primary-lime); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; color: #000; }
-    </style>
+footer { background:var(--ink); color:#fff; }
+footer .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; padding-block:28px calc(28px + env(safe-area-inset-bottom)); }
+footer img { height:18px; }
+footer nav { display:flex; flex-wrap:wrap; gap:4px 24px; }
+footer a { padding:8px 0; color:#fff; text-decoration:none; }
+footer a:hover { text-decoration:underline; text-underline-offset:4px; }
+footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums; }
+:focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
+@media (max-width:374px) { .bar img { height:15px; } .bar, .bar div { gap:10px; } .wrap { padding-inline:14px; } .facts, #ultra .text { padding-inline:14px; } .name { left:14px; } .facts dl { gap:10px; } .facts dt { font-size:.82rem; } .btn { gap:6px; font-size:.97rem; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn { transition:none; } }
+</style>
 </head>
 <body>
+<header><div class="bar wrap">
+  <a href="xpeng-price.html" data-home><img src="images/logo/xpeng-logo-black.svg" alt="XPENG"></a>
+  <div><a class="back" href="xpeng-price.html" data-home><span data-l="lo">ທຸກລຸ້ນ</span><span data-l="en" lang="en">Models</span></a><button data-lang-switch></button></div>
+</div></header>
 
-    <div class="hero-container">
-        <button class="lang-corner" data-lang-switch></button>
-        <div id="progress-container" class="progress-wrapper hidden">
-            <div class="progress-bar-bg"><div id="progress-fill"></div></div>
-        </div>
-
-        <div id="home-step">
-            <img class="home-logo" src="images/logo/xpeng-logo-white.svg" alt="XPENG">
-            <div class="home-text">
-                <h1><span data-l="lo">ຕອບຄຳຖາມ<br><em>ຮັບລາງວັນ</em></span><span data-l="en" lang="en">Ready for<br><em>a reward?</em></span></h1>
-                <p><span data-l="lo">ຕອບ 5 ຄຳຖາມ ລຸ້ນຮັບລາງວັນຟຣີ</span><span data-l="en" lang="en">Answer 5 questions for a chance to win a free prize</span></p>
-                <button class="btn-main pulse-btn" onclick="animateToQuiz()"><span data-l="lo">ເລີ່ມຫຼິ້ນ</span><span data-l="en" lang="en">Start</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            </div>
-        </div>
-
-        <div id="quiz-step" class="quiz-card hidden">
-            <div id="q-content-wrapper">
-                <div class="question-lao lao-text" id="q-lao" data-l="lo"></div>
-                <div class="question-lao" id="q-en" data-l="en" lang="en"></div>
-                <div id="options-container"></div>
-            </div>
-            <button id="confirm-btn" class="btn-main" style="margin-top: 20px; float: right;" onclick="confirmAnswer()" disabled>
-                <span data-l="lo">ຢືນຢັນ</span><span data-l="en" lang="en">Confirm</span> <i data-lucide="chevron-right" size="18"></i>
-            </button>
-        </div>
-
-        <div id="score-area" class="quiz-card hidden">
-            <div id="result-icon-container" class="icon-box-circle">
-                <i id="main-icon" data-lucide="party-popper"></i>
-            </div>
-            
-            <div id="perfect-view" class="hidden">
-                <h2 style="color: var(--primary-lime); font-size: 1.8rem; margin: 0;"><span data-l="lo">ທ່ານໄດ້ຄະແນນເຕັມ!</span><span data-l="en" lang="en">You got full marks!</span></h2>
-                <p style="font-weight: bold; margin-top: 20px; font-size: 1.2rem;"><span data-l="lo">ສາມາດຮັບລາງວັນກັບພະນັກງານໄດ້</span><span data-l="en" lang="en">Please claim your prize from our staff</span></p>
-            </div>
-
-            <div id="normal-view" class="hidden">
-                <h2 class="lao-text" style="font-size: 1.5rem; margin: 0;"><span data-l="lo">ຂອບໃຈທີ່ຮ່ວມກິດຈະກຳ</span><span data-l="en" lang="en">Thank you for taking part</span></h2>
-                <p id="score-summary" style="font-size: 0.8rem; opacity: 0.6; margin-top: 10px;"></p>
-                <p id="tries-left" class="lao-text" style="font-size: 0.9rem; color: #ffb703;"></p>
-            </div>
-
-            <div id="already-claimed-view" class="hidden">
-                <div class="icon-box-circle" style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border);">
-                    <i data-lucide="check-circle-2" style="color: var(--primary-lime);"></i>
-                </div>
-                <h2 class="lao-text" style="font-size: 1.8rem; margin: 0;"><span data-l="lo">ທ່ານໄດ້ຮ່ວມກິດຈະກຳແລ້ວ</span><span data-l="en" lang="en">You have already played</span></h2>
-                <p style="font-size: 0.9rem; margin-bottom: 30px; opacity: 0.8;"><span data-l="lo">ທ່ານຕອບຖືກໝົດແລ້ວ ຫຼື ໃຊ້ໂອກາດຄົບແລ້ວ</span><span data-l="en" lang="en">You have completed the quiz or used all your tries</span></p>
-                <div style="background: rgba(190, 255, 85, 0.05); padding: 25px; border-radius: 20px; border: 1px solid rgba(190, 255, 85, 0.2);">
-                    <p class="lao-text" style="font-size: 0.9rem; margin: 0 0 15px 0;"><span data-l="lo">ຕິດຕາມກິດຈະກຳໃໝ່ໆໄດ້ທີ່ເພຈ</span><span data-l="en" lang="en">Follow our page for new activities</span></p>
-                    <a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" rel="noopener" style="text-decoration: none;">
-                        <button class="btn-main" style="width: 100%; background: #1877F2; color: white;">
-                            <i data-lucide="facebook" size="18"></i> <span>XPENG LAOS</span>
-                        </button>
-                    </a>
-                </div>
-            </div>
-
-            <div style="text-align:left; margin-top:25px;">
-                <div style="font-size:0.65rem; font-weight:bold; text-transform:uppercase; margin-bottom:12px; opacity:0.5; letter-spacing:1px;"><span data-l="lo">ຜົນແຕ່ລະຂໍ້</span><span data-l="en" lang="en">Your answers</span></div>
-                <div id="breakdown-list"></div>
-            </div>
-
-            <button id="restart-btn" class="btn-main" onclick="resetQuiz()" style="margin-top:30px; background:white; width: 100%;">
-                <i data-lucide="refresh-cw" size="18"></i> <span data-l="lo">ລອງໃໝ່ອີກຄັ້ງ</span><span data-l="en" lang="en">Try again</span>
-            </button>
-        </div>
+<section class="hero">
+  <picture><source media="(min-width:760px)" srcset="images/models/l03-hero-wide.jpg" width="1500" height="783"><img src="images/models/l03-hero-tall.jpg" alt="" width="940" height="1244" fetchpriority="high"></picture>
+  <div class="name"><h1>L03</h1><p><span data-l="lo">SUV Coupe ສຳລັບທຸກມື້</span><span data-l="en" lang="en">The SUV coupe for every day</span></p></div>
+  <div class="facts">
+    <dl id="facts"></dl>
+    <div class="acts">
+      <a class="btn main" href="#drive"><span data-l="lo">ນັດທົດລອງຂັບ</span><span data-l="en" lang="en">Book a test drive</span></a>
+      <a class="btn" href="#choose" id="from"></a>
     </div>
+  </div>
+</section>
 
-<script>
-    // 1. CONFIGURATION
-    const LOCK_DURATION = 8 * 60 * 60 * 1000; // Change to 8 * 60 * 60 * 1000 for 8 hours
-    const maxAttemptsAllowed = 3; // shared by all XPENG quizzes on the same phone
-    const quizData = [
-        { qLao: "ລົດຄັນນີ້ມີຊື່ລຸ້ນວ່າຫຍັງ?", qEn: "What is the name of this car?", a: ["XPENG G6", "XPENG L03", "XPENG G9", "XPENG GX"], correct: 1 },
-        { qLao: "ລົດລຸ້ນນີ້ລາຄາເລີ່ມຕົ້ນເທົ່າໃດ?", qEn: "What is the starting price of this car?", a: ["29.800 $", "32.800 $", "35.800 $", "49.500 $"], correct: 2 },
-        { qLao: "ລຸ້ນ Standard Range ສາກເຕັມ ແລ່ນໄດ້ເທົ່າໃດ?", qEn: "How far can the Standard Range travel on a full charge?", a: ["445 km", "540 km", "576 km", "665 km"], correct: 0 },
-        { qLao: "ລຸ້ນ Standard Range ເລັ່ງ 0-100 km/h ເທົ່າໃດ?", qEn: "How fast is the Standard Range from 0-100 km/h?", a: ["3.9s", "5.2s", "9.8s", "7.5s"], correct: 3 },
-        { qLao: "ລຸ້ນ Standard Range ມີແຮງມ້າເທົ່າໃດ?", qEn: "How much horsepower does the Standard Range have?", a: ["150", "222", "313", "551"], correct: 1 }
-    ];
+<section id="choose"><div class="wrap">
+  <h2><span data-l="lo">ເລືອກລຸ້ນ ແລະ ສີ</span><span data-l="en" lang="en">Choose your version and colour</span></h2>
+  <div class="pick">
+    <div class="stage"><span class="tag" id="status" role="status" hidden></span><img id="photo" alt="" width="1100" height="480"><div class="colors" id="colors"></div><p id="color"></p></div>
+    <div>
+      <div class="versions" id="versions"></div>
+      <div class="pair">
+        <a class="btn" id="pay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span data-l="lo">ຄິດໄລ່ຄ່າງວດ</span><span data-l="en" lang="en">Payments</span></a>
+        <a class="btn main" id="ask" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span data-l="lo">ສອບຖາມ</span><span data-l="en" lang="en">Ask us</span></a>
+      </div>
+    </div>
+  </div>
+</div></section>
 
-    let currentIdx = 0, score = 0, selectedAnswer = null, userHistory = [];
-    let isAdvancing = false; // blocks repeat taps on Confirm between questions
+<section id="features"><div class="wrap">
+  <h2><span data-l="lo">ມີໃຫ້ໃນທຸກລຸ້ນ</span><span data-l="en" lang="en">Standard on every L03</span></h2>
+  <div class="cards">
+    <article><img src="images/models/l03-door.jpg" alt="" width="1000" height="748" loading="lazy"><h3><span data-l="lo">ປະຕູບໍ່ມີຂອບແກ້ວ</span><span data-l="en" lang="en">Frameless doors</span></h3><p><span data-l="lo">ເສັ້ນຫຼັງຄາລາດລົງແບບລົດສະປອດ, ໄຟໜ້າ LED.</span><span data-l="en" lang="en">A sloping fastback roofline and LED headlights.</span></p></article>
+    <article><img src="images/models/l03-screen.jpg" alt="" width="1000" height="748" loading="lazy"><h3><span data-l="lo">ຈໍກາງ 15.6 ນິ້ວ</span><span data-l="en" lang="en">15.6-inch centre screen</span></h3><p><span data-l="lo">ໃຊ້ Apple CarPlay ແລະ Android Auto ໄດ້, ພ້ອມຈໍສະທ້ອນແກ້ວໜ້າ (HUD) 26.8 ນິ້ວ.</span><span data-l="en" lang="en">With Apple CarPlay, Android Auto and a 26.8-inch head-up display.</span></p></article>
+    <article><img src="images/models/l03-cabin.jpg" alt="" width="1000" height="748" loading="lazy"><h3><span data-l="lo">ເບາະໜ້າລົມເຢັນ</span><span data-l="en" lang="en">Ventilated front seats</span></h3><p><span data-l="lo">ຫຼັງຄາແກ້ວພາໂນຣາມາ, ແອແຍກ 2 ເຂດ ແລະ ໄຟຕົບແຕ່ງ 256 ສີ.</span><span data-l="en" lang="en">Panoramic glass roof, two climate zones and 256-colour ambient light.</span></p></article>
+    <article><img src="images/models/l03-boot.jpg" alt="" width="1000" height="748" loading="lazy"><h3><span data-l="lo">ປະຕູທ້າຍໄຟຟ້າ</span><span data-l="en" lang="en">Powered tailgate</span></h3><p><span data-l="lo">ເບາະຫຼັງພັບແຍກໄດ້ 40:20:40 ແລະ ມີລິ້ນຊັກເກັບເຄື່ອງໃຕ້ເບາະ.</span><span data-l="en" lang="en">Rear seats fold 40:20:40, with a storage drawer under the seat.</span></p></article>
+    <article><img src="images/models/l03-charge.jpg" alt="" width="1000" height="748" loading="lazy"><h3><span data-l="lo">ຫົວສາກ CCS2</span><span data-l="en" lang="en">CCS2 charging port</span></h3><p><span data-l="lo">Standard Range ແລະ Long Range Ultra ສາກໄວ 10-80% ໃນ 20 ນາທີ.</span><span data-l="en" lang="en">Standard Range and Long Range Ultra charge from 10 to 80% in 20 minutes.</span></p></article>
+    <article><img src="images/models/l03-airbags.jpg" alt="" width="1000" height="748" loading="lazy"><h3><span data-l="lo">ຖົງລົມ 7 ໜ່ວຍ</span><span data-l="en" lang="en">Seven airbags</span></h3><p><span data-l="lo">ເບຣກສຸກເສີນອັດຕະໂນມັດ, ກ້ອງ 360 ອົງສາ ແລະ ເຕືອນຈຸດບອດ.</span><span data-l="en" lang="en">Automatic emergency braking, 360-degree camera and blind spot warning.</span></p></article>
+  </div>
+</div></section>
 
-    // 2. ONLOAD CHECK
-    window.onload = () => {
-        lucide.createIcons();
-        const savedTime = localStorage.getItem('xpeng_quiz_won_time');
-        
-        if (savedTime) {
-            const now = new Date().getTime();
-            const timePassed = now - parseInt(savedTime);
+<section id="ultra">
+  <img src="images/models/l03-wheel.jpg" alt="" width="1000" height="748" loading="lazy">
+  <div class="text">
+    <h2>Long Range Ultra</h2>
+    <p><span data-l="lo">ລຸ້ນສູງສຸດ, ເພີ່ມສິ່ງເຫຼົ່ານີ້</span><span data-l="en" lang="en">The top version adds</span></p>
+    <ul>
+      <li><span data-l="lo">ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ</span><span data-l="en" lang="en">20-inch wheels and yellow brake calipers</span></li>
+      <li><span data-l="lo">ລຳໂພງ XOPERA 20 ໜ່ວຍ ແລະ ລະບົບຫຼຸດສຽງລົບກວນ</span><span data-l="en" lang="en">20 XOPERA speakers and active noise cancellation</span></li>
+      <li><span data-l="lo">ເບາະໜ້ານວດ 14 ຈຸດ</span><span data-l="en" lang="en">14-point massage in the front seats</span></li>
+      <li><span data-l="lo">ຊິບ Turing AI 3 ໂຕ ແລະ ປ່ຽນເລນອັດຕະໂນມັດ</span><span data-l="en" lang="en">Three Turing AI chips and automatic lane change</span></li>
+      <li><span data-l="lo">ສີ Phantom Purple ມີສະເພາະລຸ້ນນີ້</span><span data-l="en" lang="en">Phantom Purple, only on this version</span></li>
+    </ul>
+  </div>
+</section>
 
-            if (timePassed < LOCK_DURATION) {
-                document.getElementById('home-step').classList.add('hidden');
-                document.getElementById('score-area').classList.remove('hidden');
-                document.getElementById('already-claimed-view').classList.remove('hidden');
-                document.getElementById('perfect-view').classList.add('hidden');
-                document.getElementById('normal-view').classList.add('hidden');
-                document.getElementById('restart-btn').classList.add('hidden');
-                document.getElementById('result-icon-container').classList.add('hidden');
-                
-                const remaining = LOCK_DURATION - timePassed;
-                const hoursLeft = Math.floor(remaining / (1000 * 60 * 60));
-                const minsLeft = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
-                const secsLeft = Math.floor((remaining % (1000 * 60)) / 1000);
-                console.log(`Locked for another ${hoursLeft}h ${minsLeft}m ${secsLeft}s`);
-            } else {
-                localStorage.removeItem('xpeng_quiz_won_time');
-                localStorage.removeItem('xpeng_quiz_attempts');
-            }
-        }
-        lucide.createIcons();
-    };
+<section id="specs"><div class="wrap">
+  <h2><span data-l="lo">ທຽບ 3 ລຸ້ນ</span><span data-l="en" lang="en">Compare the three versions</span></h2>
+  <table id="table"></table>
+  <p class="note"><span data-l="lo">✓ ມີ, – ບໍ່ມີ. REEV ມີເຄື່ອງປັ່ນໄຟໃນລົດ, ໄລຍະທາງລວມທັງໄຟຟ້າ ແລະ ນ້ຳມັນ. ໄລຍະທາງຕົວຈິງຂຶ້ນກັບການຂັບຂີ່ ແລະ ສະພາບອາກາດ. ຮູບອາດຕ່າງຈາກລົດຈິງ, ກະລຸນາຢືນຢັນສະເປັກກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">✓ yes, – no. REEV has an on-board generator and its range combines battery and fuel. Actual range depends on driving style and weather. Pictures may differ from the car, please confirm specifications with our sales team.</span></p>
+  <a class="btn more" id="versus"><span data-l="lo">ທຽບກັບລຸ້ນອື່ນ</span><span data-l="en" lang="en">Compare with other models</span></a>
+</div></section>
 
-    // 3. QUIZ LOGIC
-    function animateToQuiz() {
-        document.getElementById("home-step").classList.add("animate-out");
-        setTimeout(() => {
-            document.getElementById("home-step").classList.add("hidden");
-            document.getElementById("progress-container").classList.remove("hidden");
-            const quiz = document.getElementById("quiz-step");
-            quiz.classList.remove("hidden");
-            quiz.classList.add("animate-in");
-            loadQuestion();
-        }, 500);
-    }
+<section id="drive"><div class="wrap">
+  <div><h2><span data-l="lo">ນັດທົດລອງຂັບ L03</span><span data-l="en" lang="en">Book an L03 test drive</span></h2>
+  <p class="sub"><span data-l="lo">ເລືອກມື້ທີ່ສະດວກ ແລ້ວສົ່ງຫາທີມຂາຍທາງ WhatsApp. ພະນັກງານຈະຕອບກັບເພື່ອຢືນຢັນເວລາ.</span><span data-l="en" lang="en">Pick a day and send it to our sales team on WhatsApp. We will reply to confirm the time.</span></p></div>
+  <form onsubmit="return false">
+    <label><span data-l="lo">ລຸ້ນ</span><span data-l="en" lang="en">Version</span><select id="want"></select></label>
+    <div class="two">
+      <label><span data-l="lo">ມື້</span><span data-l="en" lang="en">Day</span><select id="day"></select></label>
+      <fieldset><legend><span data-l="lo">ເວລາ</span><span data-l="en" lang="en">Time</span></legend><div class="slots">
+        <label><input type="radio" name="slot" value="0" checked><span data-l="lo">ຕອນເຊົ້າ</span><span data-l="en" lang="en">Morning</span></label>
+        <label><input type="radio" name="slot" value="1"><span data-l="lo">ຕອນບ່າຍ</span><span data-l="en" lang="en">Afternoon</span></label>
+      </div></fieldset>
+    </div>
+    <div class="two">
+      <label><span data-l="lo">ຊື່ <span class="opt">(ບໍ່ບັງຄັບ)</span></span><span data-l="en" lang="en">Name <span class="opt">(optional)</span></span><input id="lead-name" autocomplete="name" maxlength="80"></label>
+      <div><label><span data-l="lo">ເບີໂທ <span class="opt">(ບໍ່ບັງຄັບ)</span></span><span data-l="en" lang="en">Phone <span class="opt">(optional)</span></span><input id="lead-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="020 XXXX XXXX" aria-describedby="lead-warn"></label>
+      <p id="lead-warn" role="status" hidden><span data-l="lo">ກະລຸນາກວດເບີໂທອີກຄັ້ງ</span><span data-l="en" lang="en">Please check your phone number</span></p></div>
+    </div>
+    <a class="btn main" id="book" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span data-l="lo">ສົ່ງທາງ WhatsApp</span><span data-l="en" lang="en">Send on WhatsApp</span></a>
+  </form>
+</div></section>
 
-    function loadQuestion() {
-        isAdvancing = false;
-        selectedAnswer = null;
-        const q = quizData[currentIdx];
-        document.getElementById("progress-fill").style.width = (currentIdx / quizData.length * 100) + "%";
-        const wrapper = document.getElementById("q-content-wrapper");
-        wrapper.classList.remove("q-slide-in");
-        void wrapper.offsetWidth; 
-        wrapper.classList.add("q-slide-in");
+<footer><div class="wrap">
+  <img src="images/logo/xpeng-logo-white.svg" alt="XPENG Laos">
+  <nav><a class="tel" id="tel"></a><a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" rel="noopener">Facebook</a><a href="xpeng-price.html" data-home><span data-l="lo">ລາຄາທຸກລຸ້ນ</span><span data-l="en" lang="en">All prices</span></a></nav>
+</div></footer>
 
-        document.getElementById("q-lao").innerText = q.qLao;
-        document.getElementById("q-en").innerText = q.qEn;
-        document.getElementById("confirm-btn").disabled = true;
-        
-        const container = document.getElementById("options-container");
-        container.innerHTML = "";
-        q.a.forEach((option, i) => {
-            const btn = document.createElement("button");
-            btn.className = "option";
-            const [lo, en = lo] = option.split(' | ');
-            btn.innerHTML = `${L(lo, en.replace(/(\d)\.(\d{3})\b/, '$1,$2').replace(/^([\d,]+) \$$/, '$$$1'))}<div class="radio-circle"></div>`;
-            btn.onclick = () => {
-                document.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
-                btn.classList.add("selected");
-                selectedAnswer = i;
-                document.getElementById("confirm-btn").disabled = false;
-            };
-            container.appendChild(btn);
-        });
-    }
-
-    function confirmAnswer() {
-        if (isAdvancing) return;
-        isAdvancing = true;
-        const isCorrect = (selectedAnswer === quizData[currentIdx].correct);
-        if (isCorrect) score++;
-        userHistory.push(isCorrect);
-        const wrapper = document.getElementById("q-content-wrapper");
-        wrapper.classList.add("q-slide-out");
-
-        setTimeout(() => {
-            currentIdx++;
-            if (currentIdx < quizData.length) {
-                wrapper.classList.remove("q-slide-out");
-                loadQuestion();
-            } else {
-                showResults();
-            }
-        }, 300);
-    }
-
-    function showResults() {
-        const attempts = (parseInt(localStorage.getItem('xpeng_quiz_attempts')) || 0) + 1;
-        localStorage.setItem('xpeng_quiz_attempts', attempts);
-
-        document.getElementById("quiz-step").classList.add("animate-out");
-        setTimeout(() => {
-            document.getElementById("quiz-step").classList.add("hidden");
-            document.getElementById("progress-container").classList.add("hidden");
-            const scoreArea = document.getElementById("score-area");
-            scoreArea.classList.remove("hidden");
-            scoreArea.classList.add("animate-in");
-            
-            const isPerfect = (score === quizData.length);
-            const iconEl = document.getElementById("main-icon");
-
-            if (isPerfect) {
-                localStorage.setItem('xpeng_quiz_won_time', new Date().getTime()); 
-                document.getElementById("perfect-view").classList.remove("hidden");
-                document.getElementById("restart-btn").classList.add("hidden");
-                iconEl.setAttribute('data-lucide', 'trophy');
-            } else {
-                document.getElementById("normal-view").classList.remove("hidden");
-                document.getElementById("score-summary").innerHTML = L(`ຄະແນນ: ${score} / ${quizData.length}`, `Score: ${score} / ${quizData.length}`);
-                iconEl.setAttribute('data-lucide', 'zap');
-                const triesLeft = maxAttemptsAllowed - attempts;
-                document.getElementById("tries-left").innerHTML = triesLeft > 0
-                    ? L(`ທ່ານຍັງມີໂອກາດແກ້ໂຕອີກ ${triesLeft} ຄັ້ງ!`, `Tries left: ${triesLeft}`)
-                    : L('ໝົດໂອກາດຫຼິ້ນແລ້ວ', 'No tries left');
-                if (triesLeft <= 0) {
-                    localStorage.setItem('xpeng_quiz_won_time', new Date().getTime());
-                    document.getElementById("restart-btn").classList.add("hidden");
-                }
-            }
-            lucide.createIcons();
-
-            const list = document.getElementById("breakdown-list");
-            list.innerHTML = "";
-            userHistory.forEach((correct, i) => {
-                const div = document.createElement("div");
-                div.className = `breakdown-item ${correct ? 'item-correct' : 'item-incorrect'}`;
-                div.style.animation = `slideInRight 0.5s forwards ${i * 0.1 + 0.4}s ease-out`;
-                div.innerHTML = `<b>${correct ? '✓' : '✕'}</b> ${L(`ຂໍ້ ${i+1}`, `Question ${i+1}`)}`;
-                list.appendChild(div);
-            });
-        }, 500);
-    }
-
-    function resetQuiz() {
-        currentIdx = 0; score = 0; selectedAnswer = null; userHistory = [];
-        const scoreArea = document.getElementById("score-area");
-        scoreArea.classList.add("animate-out");
-        setTimeout(() => {
-            scoreArea.classList.add("hidden", "animate-out");
-            document.getElementById("perfect-view").classList.add("hidden");
-            document.getElementById("normal-view").classList.add("hidden");
-            document.getElementById("progress-container").classList.remove("hidden");
-            const quiz = document.getElementById("quiz-step");
-            quiz.classList.remove("hidden", "animate-out");
-            quiz.classList.add("animate-in");
-            loadQuestion();
-        }, 500);
-    }
-</script>
+<script src="js/xpeng-prices.js?v=32"></script>
+<script src="js/xpeng-specs.js?v=2"></script>
 <script src="js/register-config.js"></script>
+<script src="js/live-prices.js"></script>
 <script src="js/register-core.js"></script>
-<script src="js/register.js" data-brand="xpeng" data-quiz="L03"></script>
+<script src="js/leads.js" data-brand="xpeng"></script>
+<script src="js/xpeng-stock.js"></script>
+<script>
+  // Prices, colours and versions come from the price sheet and xpeng-prices.js, the rest of the table from xpeng-specs.js.
+  const data = window.XPENG_PRICES, specs = window.XPENG_SPECS, XS = window.XpengStock;
+  const model = data.models.find(m => m.photos === 'l03'), versions = model.versions;
+  const swatch = { 'Arctic White': '#eef0f2', 'Polar Black': '#15171b', 'Rock Gray': '#a39a97', 'Phantom Purple': '#6b5a78' };
+  const $ = id => document.getElementById(id);
+  const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
+  const usd = n => '$' + n.toLocaleString('en-US');
+  const slug = s => s.toLowerCase().replace(/ /g, '-');
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const chat = lines => `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+  const ASK = () => t('ສອບຖາມລາຄາ', 'Ask for price'), price = v => v.ask ? ASK() : usd(v.price);
+
+  const q = new URLSearchParams(location.search);
+  let version = versions[q.get('version')] || versions.find(v => v.colors.includes('Phantom Purple')) || versions[0], color = q.get('color') || 'Phantom Purple';
+
+  function cell(x) {
+    if (x === true || x === false) {
+      const s = el('span', {}, x ? '✓' : '–');
+      s.setAttribute('role', 'img'); s.setAttribute('aria-label', x ? t('ມີ', 'Yes') : t('ບໍ່ມີ', 'No'));
+      return el('td', { className: x ? 'yes' : 'no' }, s);
+    }
+    if (x === null || x === undefined) return el('td', { className: 'asks' }, t('ສອບຖາມ', 'Ask us'));
+    return el('td', {}, Array.isArray(x) ? t(...x) : x);
+  }
+
+  function table() {
+    const of = key => versions.map(v => specs.cars[v.stock]?.[key] ?? null);
+    const rows = [
+      ['ລາຄາ', 'Price', versions.map(price)],
+      ['ໄລຍະທາງສູງສຸດ (WLTP)', 'Maximum range (WLTP)', versions.map(v => `${v.range.toLocaleString('en-US')} km`)],
+      ['ໄລຍະທາງໄຟຟ້າລ້ວນ', 'Electric-only range', versions.map((v, i) => of('electric')[i] || `${v.range} km`)],
+      ['ອັດຕາເລັ່ງ 0-100 km/h', '0-100 km/h', of('accel')],
+      ['ສາກໄວ 10-80%', 'Fast charging 10-80%', of('charge')],
+      ...model.compare
+    ];
+    const row = (lo, en, cells) => {
+      const title = t(lo, en), head = el('tr', { className: 'head' }, el('th', { colSpan: versions.length }, title)), side = el('th', { className: 'side' }, title);
+      side.scope = 'row';
+      return [head, el('tr', {}, side, ...cells.map(cell))];
+    };
+    $('table').replaceChildren(
+      el('thead', {}, el('tr', {}, el('td', { className: 'corner' }), ...versions.map(v => el('th', { scope: 'col' }, v.name)))),
+      el('tbody', {}, ...rows.flatMap(r => row(...r))));
+  }
+
+  // The next 30 days by name, starting tomorrow, so nobody mixes up the day and the month.
+  const WEEK = ['ວັນອາທິດ', 'ວັນຈັນ', 'ວັນອັງຄານ', 'ວັນພຸດ', 'ວັນພະຫັດ', 'ວັນສຸກ', 'ວັນເສົາ'];
+  const MONTH = ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ', 'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ'];
+  function days() {
+    const picked = Math.max($('day').selectedIndex, 0), today = new Date();
+    $('day').replaceChildren(...Array.from({ length: 30 }, (_, i) => {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i + 1);
+      const name = t(`${WEEK[d.getDay()]}, ${d.getDate()} ${MONTH[d.getMonth()]} ${d.getFullYear()}`, d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+      return el('option', { value: name, selected: i === picked }, name);
+    }));
+  }
+
+  function book() {
+    const v = versions[$('want').value] || version, name = `XPENG ${model.name} ${v.name}`;
+    const slot = +document.querySelector('[name=slot]:checked').value;
+    const when = [$('day').value, [t('ຕອນເຊົ້າ', 'morning'), t('ຕອນບ່າຍ', 'afternoon')][slot]].join(', ');
+    $('book').href = chat([t(`ສະບາຍດີ, ຂໍນັດທົດລອງຂັບ ${name}`, `Hello, I would like to test drive the ${name}`), `${t('ມື້', 'Day')}: ${when}`]);
+    $('book').dataset.lead = JSON.stringify({ from: 'ນັດທົດລອງຂັບ', model: name, options: when });
+  }
+
+  function paint() {
+    if (!version.colors.includes(color)) color = version.colors[0];
+    const name = `XPENG ${model.name} ${version.name}`;
+    const electric = Math.max(...versions.filter(v => !v.erev).map(v => v.range)), hybrid = Math.max(...versions.filter(v => v.erev).map(v => v.range));
+    $('facts').replaceChildren(...[
+      [electric, 'km', t('ໄຟຟ້າລ້ວນ (WLTP)', 'Electric (WLTP)')],
+      [hybrid.toLocaleString('en-US'), 'km', t('ລຸ້ນ REEV (WLTP)', 'REEV version (WLTP)')],
+      ['20', t('ນາທີ', 'min'), t('ສາກໄວ 10-80%', 'Fast charge 10-80%')]
+    ].map(([n, unit, label]) => el('div', {}, el('dt', {}, label), el('dd', {}, String(n), ' ', el('small', {}, unit)))));
+    const priced = versions.filter(v => !v.ask).map(v => v.price);
+    $('from').textContent = priced.length ? `${t('ເລີ່ມຕົ້ນ', 'From')} ${usd(Math.min(...priced))}` : t('ເບິ່ງລຸ້ນ', 'See versions');
+
+    $('photo').src = `images/cars/${version.photos || model.photos}-${slug(color)}.jpg`;
+    $('photo').alt = `${name}, ${color}`;
+    $('color').textContent = color;
+    const focused = [...$('colors').children].indexOf(document.activeElement);
+    $('colors').replaceChildren(...version.colors.map(c => {
+      const b = el('button', { type: 'button', onclick: () => { color = c; paint(); } });
+      b.style.setProperty('--c', swatch[c] || '#999');
+      b.setAttribute('aria-label', c); b.setAttribute('aria-pressed', c === color);
+      return b;
+    }));
+    if (focused >= 0) $('colors').children[focused]?.focus({ preventScroll: true });
+    const row = [...$('versions').children].indexOf(document.activeElement);
+    $('versions').replaceChildren(...versions.map(v => {
+      const b = el('button', { type: 'button', onclick: () => { version = v; paint(); $('want').value = versions.indexOf(v); book(); } }, el('b', {}, v.name), el('span', { className: 'price' }, price(v)),
+        ...(v.oldPrice ? [el('small', { className: 'sale' }, 'Flash Sale ', el('s', {}, usd(v.oldPrice)), ` ${t('ຫຼຸດ', 'save')} ${usd(v.oldPrice - v.price)}`)] : []),
+        el('small', {}, `${v.range.toLocaleString('en-US')} km (${v.test})${v.erev ? t(', ໄຟຟ້າ + ນ້ຳມັນ', ', electric + fuel') : t(', ໄຟຟ້າລ້ວນ', ', fully electric')}`));
+      b.setAttribute('aria-pressed', v === version);
+      return b;
+    }));
+    if (row >= 0) $('versions').children[row].focus({ preventScroll: true });
+
+    const here = XS.known && XS.ready(model, version, color, null);
+    $('status').hidden = !XS.known;
+    $('status').className = here ? 'tag' : 'tag order';
+    $('status').textContent = here ? t('ພ້ອມສົ່ງ', 'In stock') : t('ສັ່ງຈອງ', 'To order');
+    // As on the price page: no payments for cars to order or without a price.
+    $('pay').hidden = version.ask || (XS.known && !here);
+    $('pay').href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: versions.indexOf(version), color });
+    $('ask').href = chat([t(`ສະບາຍດີ, ສົນໃຈ ${name}`, `Hello, I am interested in the ${name}`), `${t('ສີ', 'Colour')}: ${color}`, `${t('ລາຄາ', 'Price')}: ${price(version)}`, ...(XS.known ? [`${t('ສະຖານະ', 'Status')}: ${$('status').textContent}`] : [])]);
+    $('ask').dataset.lead = JSON.stringify({ from: 'ໜ້າ L03', model: name, options: [color, XS.known && (here ? 'ພ້ອມສົ່ງ' : 'ສັ່ງຈອງ')].filter(Boolean).join(', '), price: version.ask ? null : version.price });
+    table();
+    book();
+    $('versus').href = `xpeng-compare.html?lang=${t('lo', 'en')}&cars=l03.${versions.indexOf(version)},g6.0`;
+    document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html?lang=${t('lo', 'en')}`; });
+  }
+
+  $('want').append(...versions.map((v, i) => el('option', { value: i, selected: v === version }, v.name)));
+  $('want').onchange = $('day').onchange = book;
+  document.querySelectorAll('[name=slot]').forEach(r => { r.onchange = book; });
+  days();
+  $('tel').href = 'tel:+' + data.whatsapp; $('tel').textContent = data.phone;
+  paint();
+  XS.load(paint);
+  LivePrices.load(paint);
+  document.addEventListener('langchange', () => { days(); paint(); });
+</script>
 </body>
 </html>
