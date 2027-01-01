@@ -11,6 +11,7 @@
 | ສີ, ໄລຍະທາງ, ອຸປະກອນ, ດອກເບ້ຍ XPENG | `js/xpeng-prices.js` |
 | ສະເປັກໃນໜ້າທຽບລົດ XPENG | `js/xpeng-specs.js` |
 | ລຸ້ນ ແລະ ດອກເບ້ຍ Mercedes-Benz | `js/mercedes-prices.js` |
+| ເມນູ ☰ ຂອງໜ້າ XPENG | `js/xpeng-menu.js` |
 | ຄຳຖາມໃນເກມ | ໜ້າຂອງລຸ້ນນັ້ນ ເຊັ່ນ `game-g6.html` |
 
 ## ໜ້າເວັບ

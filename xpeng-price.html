@@ -265,13 +265,15 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 :focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
 @media (max-width:374px) { .say { left:14px; right:14px; gap:8px; } .act { gap:6px; } .go svg { display:none; } }
 @media (prefers-reduced-motion:reduce) { .ask, .ask svg, .about { transition:none; } .more::after, .folds summary::after { transition:none; } .ask:hover svg:last-child { transform:none; } html { scroll-behavior:auto; } }
+/* On phones the model groups, the contact button and the shortcuts are in the menu. */
+@media (max-width:760px) { #jump, .right .outline, .under .links { display:none; } .bar { min-height:60px; } html { scroll-padding-top:76px; } }
 </style>
 </head>
 <body id="top">
 <header><div class="bar">
   <a class="logo" href="#top"><img src="images/logo/xpeng-logo-black.svg" alt="XPENG"></a>
   <nav id="jump" aria-label="ໝວດລົດ"></nav>
-  <div class="right"><a id="lang" href="?lang=en" lang="en" hreflang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</a><a class="outline chat" target="_blank" rel="noopener" data-en="Contact">ສອບຖາມ</a></div>
+  <div class="right"><a id="lang" href="?lang=en" lang="en" hreflang="en" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg>EN</a><a class="outline chat" target="_blank" rel="noopener" data-en="Contact">ສອບຖາມ</a><button id="burger"></button></div>
 </div><div id="panel" hidden></div></header>
 <div id="hero"><div id="news"></div><div id="dots"></div></div>
 <main>
@@ -302,6 +304,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="xpeng"></script>
 <script src="js/xpeng-stock.js"></script>
+<script src="js/xpeng-menu.js"></script>
 <script>
   const data = window.XPENG_PRICES;
   // ?lang=en shows the same page in English. t() holds both texts; tr() looks up text from the price file.

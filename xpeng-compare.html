@@ -32,6 +32,7 @@ header { background:#fff; }
 .bar img { display:block; height:18px; }
 .bar div { display:flex; align-items:center; gap:16px; }
 .back { color:var(--ink); text-underline-offset:4px; white-space:nowrap; }
+@media (max-width:600px) { .back { display:none; } }
 main { max-width:1152px; margin:0 auto; padding:44px 16px 64px; text-align:center; }
 h1 { margin:0; font-size:clamp(1.9rem,5vw,3rem); line-height:1.35; font-weight:600; }
 .lead { margin:6px 0 28px; color:var(--muted); font-size:1.05rem; }
@@ -89,7 +90,7 @@ h2 { margin:30px 0 4px; font-size:1.35rem; line-height:1.4; font-weight:600; }
 <body>
 <header><div class="bar">
   <a href="xpeng-price.html" data-home><img src="images/logo/xpeng-logo-black.svg" alt="XPENG"></a>
-  <div><a class="back" href="xpeng-price.html" data-home><span data-l="lo">ລາຄາລົດ</span><span data-l="en" lang="en">Prices</span></a><button data-lang-switch></button></div>
+  <div><a class="back" href="xpeng-price.html" data-home><span data-l="lo">ລາຄາລົດ</span><span data-l="en" lang="en">Prices</span></a><button data-lang-switch></button><button id="burger"></button></div>
 </div></header>
 <main>
   <h1><span data-l="lo">ທຽບລຸ້ນລົດ</span><span data-l="en" lang="en">Compare cars</span></h1>
@@ -110,6 +111,7 @@ h2 { margin:30px 0 4px; font-size:1.35rem; line-height:1.4; font-weight:600; }
 <script src="js/xpeng-specs.js?v=2"></script>
 <script src="js/register-config.js"></script>
 <script src="js/live-prices.js"></script>
+<script src="js/xpeng-menu.js"></script>
 <script>
   // Prices, ranges and photos come from xpeng-prices.js, everything else from xpeng-specs.js.
   const data = window.XPENG_PRICES, specs = window.XPENG_SPECS;
