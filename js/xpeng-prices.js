@@ -143,7 +143,13 @@ const L03_INCLUDES = [
   'ປະຕູບໍ່ມີຂອບແກ້ວ',
   'ຄວບຄຸມຄວາມໄວຕາມລົດຄັນໜ້າ',
   'ເບຣກສຸກເສີນອັດຕະໂນມັດ',
-  'ເຕືອນຈຸດບອດ'
+  'ເຕືອນຈຸດບອດ',
+  'ເບາະອຸ່ນ',
+  'ຂໍລາກພ່ວງ (1,500 kg)',
+  'ແຜນທີ່ໃຊ້ຂໍ້ມູນຈາກ Google',
+  'ຊ່ວຍຄຸມລົດເວລາຢາງແຕກ',
+  'ຊ່ວຍລ້ຽວວົງແຄບ (ວົງລ້ຽວ 10.5 m)',
+  'ກ້ອງຕິດຕາມຄົນຂັບ ແລະ ເຕືອນເດັກຄ້າງໃນລົດ'
 ];
 
 // compare: ຈຸດທີ່ແຕ່ລະລຸ້ນຕ່າງກັນ [ລາວ, ອັງກິດ, [ຄ່າຂອງແຕ່ລະລຸ້ນ ຕາມລຳດັບ versions]], true = ມີ, false = ບໍ່ມີ
@@ -296,7 +302,13 @@ window.XPENG_PRICES = {
     'ລຳໂພງ HiFi 23 ໜ່ວຍ': '23 HiFi speakers',
     'ລຳໂພງ HiFi 33 ໜ່ວຍ': '33 HiFi speakers',
     'ແກ້ວ AI ປັບຄວາມມືດ': 'AI dimming glass',
-    'ໄຟໜ້າ AI Digital Projection': 'AI digital projection headlights'
+    'ໄຟໜ້າ AI Digital Projection': 'AI digital projection headlights',
+    'ເບາະອຸ່ນ': 'Heated seats',
+    'ຂໍລາກພ່ວງ (1,500 kg)': 'Towbar (1,500 kg)',
+    'ແຜນທີ່ໃຊ້ຂໍ້ມູນຈາກ Google': 'Navigation with Google map data',
+    'ຊ່ວຍຄຸມລົດເວລາຢາງແຕກ': 'Tyre blowout stability control',
+    'ຊ່ວຍລ້ຽວວົງແຄບ (ວົງລ້ຽວ 10.5 m)': 'Agile steering (10.5 m turning circle)',
+    'ກ້ອງຕິດຕາມຄົນຂັບ ແລະ ເຕືອນເດັກຄ້າງໃນລົດ': 'Driver monitoring camera and child-left-behind alert'
   },
   // ລຽງຈາກໃໝ່ໄປເກົ່າໃນແຕ່ລະໝວດ. ໜ້າເວັບ ແລະ tab ສະແດງຕາມລຳດັບນີ້. ລຸ້ນໃໝ່ໃຫ້ໃສ່ໄວ້ເທິງສຸດຂອງໝວດ
   models: [
