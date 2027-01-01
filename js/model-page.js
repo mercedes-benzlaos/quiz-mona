@@ -106,6 +106,11 @@
       if ($('seat').getAttribute('src') !== src) $('seat').src = src;
       $('seat').alt = t(`ພາຍໃນ XPENG ${model.name}, ເບາະ ${seat.name}`, `XPENG ${model.name} interior, ${seat.name} seats`);
       $('seat-name').textContent = seat.name;
+      // A single seat colour is named on the picture itself; more than one gets buttons below it.
+      $('seats').classList.toggle('one', seatList.length < 2);
+      const tag = $('seats').querySelector('.seat-tag') || $('seat').parentElement.appendChild(Object.assign(document.createElement('p'), { className: 'seat-tag' }));
+      tag.style.setProperty('--c', seat.color);
+      tag.textContent = seat.name;
       keep($('seat-colors'), seatList.map(i => {
         const b = option({ title: i.name }, i === seat, () => { seat = i; seatTouched = true; });
         b.style.setProperty('--c', i.color); b.setAttribute('aria-label', i.name);
