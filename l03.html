@@ -175,16 +175,12 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 
 /* The car on a turntable. */
 #turn { padding-inline:16px; text-align:center; overflow:hidden; }
-.spin { position:relative; max-width:1114px; margin:20px auto 0; isolation:isolate; }
+.spin { position:relative; max-width:1114px; margin:24px auto 0; isolation:isolate; }
 .spin canvas { display:block; width:100%; height:auto; aspect-ratio:1114/410; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
 .spin canvas:active { cursor:grabbing; }
-.ghost { position:absolute; z-index:-1; left:6%; top:-6%; color:#f0f0f0; font-size:min(21vw,250px); line-height:1; font-weight:600; font-style:italic; letter-spacing:-.03em; }
-.spin .arrow { top:auto; bottom:-64px; background:#ededed; color:var(--ink); }
-.spin .arrow:hover { background:var(--green); color:#fff; }
-#spin-left { left:0; } #spin-right { right:0; }
-.hint { display:flex; align-items:center; justify-content:center; gap:10px; min-height:52px; margin:12px 62px 0; font-weight:600; line-height:1.4; }
-#turn .sub { margin-top:4px; }
-@media (min-width:1000px) { .spin .arrow { bottom:calc(50% - 26px); } #spin-left { left:-20px; } #spin-right { right:-20px; } }
+.ghost { position:absolute; z-index:-1; left:5%; top:0; width:34%; height:auto; fill:#f0f0f0; }
+.which { margin-top:12px; font-size:1.15rem; }
+.hint { color:var(--muted); font-size:.95rem; }
 
 /* A picture or film across the whole screen, with the title on top of it. */
 .full { position:relative; padding:0; background:#0c0a0c; color:#fff; text-align:center; isolation:isolate; overflow:hidden; }
@@ -283,10 +279,9 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 
 <section id="turn" data-clear>
   <h2><span data-l="lo">ໝຸນເບິ່ງ L03 ຮອບຄັນ</span><span data-l="en" lang="en">See the L03 from every side</span></h2>
-  <div class="spin"><span class="ghost" aria-hidden="true">L03</span><canvas id="spin" width="1114" height="410" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="350"></canvas>
-    <button type="button" class="arrow" id="spin-left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="arrow" id="spin-right"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
-  <p class="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c5.5 0 9.5 1.8 9.5 4.5S17.5 16 12 16s-9.5-1.8-9.5-4.5c0-1.6 1.5-2.9 3.8-3.7"/><path d="M14.5 13l-3 3 3 3"/></svg><span data-l="lo">ເລື່ອນຊ້າຍ ຫຼື ຂວາ ເພື່ອໝຸນລົດ</span><span data-l="en" lang="en">Drag left or right to turn the car</span></p>
-  <p class="sub">Long Range Ultra, Phantom Purple</p>
+  <div class="spin"><svg class="ghost" viewBox="20 -722 1676 741" aria-hidden="true"><path d="M133 -715 20 0H448L475 -171H239L325 -715ZM768 19C864 19 941 -26 1001 -116C1055 -198 1089 -314 1089 -440C1089 -620 1003 -722 866 -722C773 -722 691 -676 634 -589C580 -507 544 -386 544 -260C544 -83 630 19 768 19ZM778 -132C743 -132 723 -161 723 -215C723 -297 742 -404 770 -480C793 -541 819 -571 854 -571C891 -571 911 -542 911 -486C911 -408 892 -304 862 -222C840 -162 812 -132 778 -132ZM1320 -231H1153C1154 -76 1252 18 1414 18C1569 18 1669 -75 1669 -206C1669 -286 1625 -342 1545 -361C1643 -387 1696 -451 1696 -535C1696 -645 1608 -722 1472 -722C1327 -722 1227 -641 1211 -512H1370C1380 -559 1409 -584 1451 -584C1499 -584 1532 -553 1532 -508C1532 -454 1497 -421 1436 -421C1427 -421 1417 -421 1407 -423L1387 -297H1395C1462 -297 1500 -263 1500 -209C1500 -160 1465 -124 1414 -124C1359 -124 1324 -162 1320 -231Z"/></svg><canvas id="spin" width="1114" height="410" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="350"></canvas></div>
+  <p class="which">Long Range Ultra, Phantom Purple</p>
+  <p class="hint"><span data-l="lo">ເລື່ອນຊ້າຍ ຫຼື ຂວາ ເພື່ອໝຸນລົດ</span><span data-l="en" lang="en">Drag left or right to turn the car</span></p>
 </section>
 
 <figure class="pic wide"><img src="images/models/l03-seats.jpg" alt="" width="1400" height="698" loading="lazy"><figcaption><b><i class="dot"></i><span data-l="lo">ເບາະສີ Gris Graphite</span><span data-l="en" lang="en">Gris Graphite interior</span></b></figcaption></figure>
@@ -538,7 +533,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   groups.forEach((b, i) => { b.onclick = () => to(slides.findIndex(s => +s.dataset.group === i)); });
   $('prev').onclick = () => to(now() - 1); $('next').onclick = () => to(now() + 1);
   track.addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow); follow();
-  const names = () => { $('spin').setAttribute('aria-label', t('ໝຸນລົດ L03', 'Turn the L03')); $('spin-left').setAttribute('aria-label', t('ໝຸນໄປຊ້າຍ', 'Turn left')); $('spin-right').setAttribute('aria-label', t('ໝຸນໄປຂວາ', 'Turn right')); track.setAttribute('aria-label', t('ຮູບ L03', 'L03 pictures')); $('prev').setAttribute('aria-label', t('ຮູບກ່ອນ', 'Previous picture')); $('next').setAttribute('aria-label', t('ຮູບຕໍ່ໄປ', 'Next picture')); };
+  const names = () => { $('spin').setAttribute('aria-label', t('ໝຸນລົດ L03', 'Turn the L03')); track.setAttribute('aria-label', t('ຮູບ L03', 'L03 pictures')); $('prev').setAttribute('aria-label', t('ຮູບກ່ອນ', 'Previous picture')); $('next').setAttribute('aria-label', t('ຮູບຕໍ່ໄປ', 'Next picture')); };
   names();
 
   // Films come from XPENG's own server and start by themselves, as on xpeng.com. A play button takes over
@@ -599,8 +594,6 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   });
   ['pointerup', 'pointercancel'].forEach(x => spin.addEventListener(x, () => { from = null; }));
   spin.addEventListener('keydown', e => { const by = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (by) { e.preventDefault(); rest(); turn(by); } });
-  $('spin-left').onclick = () => { rest(); turn(3); };
-  $('spin-right').onclick = () => { rest(); turn(-3); };
 
   // The two shortcuts hide on the first screen, the price, the table and the form.
   const clear = new Set(), watch = new IntersectionObserver(list => {
