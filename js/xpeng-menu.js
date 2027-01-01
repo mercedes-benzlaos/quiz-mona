@@ -1,5 +1,5 @@
 // The ☰ menu shared by every XPENG page. Put <button id="burger"></button> in the header and load this after xpeng-prices.js.
-// A page can add links of its own with <ul id="here" hidden><li><a href="#part">...</a></li></ul>.
+// A page can add links of its own with <ul id="here" data-title="L03" hidden><li><a href="#part">...</a></li></ul>.
 (() => {
   const data = window.XPENG_PRICES, button = document.getElementById('burger'), here = document.getElementById('here');
   const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
@@ -11,23 +11,33 @@
     #burger i { display:block; width:28px; height:20px; background:linear-gradient(currentColor,currentColor) top/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) bottom/100% 1.5px no-repeat; }
     #burger:hover { color:#4f6d17; }
     html:has(#menu[open]) { overflow:hidden; padding-right:var(--bar,0); }
-    #menu { box-sizing:border-box; width:min(88vw,420px); max-width:none; height:100vh; height:100dvh; max-height:none; margin:0 0 0 auto; padding:0 0 env(safe-area-inset-bottom); overflow-y:auto; overscroll-behavior:contain; border:0; background:#fff; color:#0e0e0c; font:17px/1.5 'Figtree','Noto Sans Lao',sans-serif; }
+    #menu { box-sizing:border-box; width:100%; max-width:none; height:100vh; height:100dvh; max-height:none; margin:0 0 0 auto; padding:0 0 env(safe-area-inset-bottom); overflow-y:auto; overscroll-behavior:contain; border:0; background:#fff; color:#0e0e0c; font:17px/1.5 'Figtree','Noto Sans Lao',sans-serif; }
     #menu::backdrop { background:#0008; }
-    #menu[open] { animation:menu-in .28s cubic-bezier(.2,.8,.2,1); }
-    @keyframes menu-in { from { transform:translateX(100%); } }
-    #menu .shut { position:sticky; top:0; z-index:1; display:flex; justify-content:flex-end; padding:10px 14px 0; background:linear-gradient(#fff 75%,#fff0); }
-    #menu .shut button { display:grid; place-items:center; width:48px; height:48px; padding:0; border:0; background:none; color:inherit; cursor:pointer; }
-    #menu .shut svg { width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; }
-    #menu .in { padding:0 28px 32px; }
-    #menu h2 { margin:26px 0 6px; color:#5c5c60; font-size:1rem; font-weight:400; line-height:1.5; text-align:left; }
-    #menu h2:first-child { margin-top:0; }
-    #menu ul { display:block; max-width:none; margin:0; padding:0; list-style:none; }
-    #menu ul.cars { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
-    #menu a { display:flex; align-items:center; min-height:48px; padding:4px 0; border:0; background:none; color:inherit; font-size:1.1rem; font-weight:600; text-decoration:none; }
-    #menu .cars a { font-size:1.25rem; }
-    #menu a:hover, #menu a[aria-current] { color:#4f6d17; }
+    #menu[open] { animation:menu-in .22s ease-out; }
+    @keyframes menu-in { from { opacity:0; transform:translateY(-10px); } }
+    #menu .head { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; min-height:64px; padding-inline:20px; border-bottom:1px solid #ececec; background:#fff; }
+    #menu .head img { display:block; width:auto; height:18px; }
+    #menu .head button { display:grid; place-items:center; width:48px; height:48px; margin:0 -10px 0 0; padding:0; border:0; background:none; color:inherit; cursor:pointer; }
+    #menu svg { flex:none; width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    #menu .head svg { width:28px; height:28px; }
+    #menu a { color:inherit; text-decoration:none; }
+    #menu summary, #menu .line { position:relative; display:flex; align-items:center; justify-content:center; min-height:60px; padding:6px 56px; border:0; font-size:1.15rem; font-weight:400; text-align:center; cursor:pointer; list-style:none; }
+    #menu summary::-webkit-details-marker, #menu summary::after { display:none; }
+    #menu summary svg { position:absolute; right:22px; top:calc(50% - 12px); transition:transform .2s; }
+    #menu details { margin:0; border:0; }
+    #menu details[open] summary svg { transform:rotate(180deg); }
+    #menu .in { padding:10px 0; background:#f9f9f9; }
+    #menu .in .line { min-height:52px; font-size:1.05rem; }
+    #menu .car { display:grid; grid-template-columns:42% 1fr; align-items:center; gap:22px; min-height:104px; padding:10px 20px 10px 26px; }
+    #menu .car img { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
+    #menu .car b { display:block; font-size:1.25rem; font-weight:600; line-height:1.3; }
+    #menu .car sup { margin-left:6px; padding:1px 7px; border-radius:99px; background:#e6f0d6; color:#4f6d17; font-size:.75rem; font-weight:600; line-height:1; vertical-align:middle; }
+    #menu .car span { color:#5c5c60; font-size:1rem; text-decoration:underline; text-underline-offset:4px; }
+    #menu a[aria-current] { color:#4f6d17; }
+    @media (hover:hover) { #menu a:hover, #menu summary:hover, #menu .car:hover span { color:#4f6d17; } }
+    @media (min-width:760px) { #menu { width:440px; } @keyframes menu-in { from { transform:translateX(100%); } } }
     #menu :focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
-    @media (prefers-reduced-motion:reduce) { #menu[open] { animation:none; } }`;
+    @media (prefers-reduced-motion:reduce) { #menu[open] { animation:none; } #menu summary svg { transition:none; } }`;
   document.head.append(style);
 
   const menu = document.createElement('dialog');
@@ -44,26 +54,38 @@
     if (same && !part) a.setAttribute('aria-current', 'page');
     return a;
   };
-  const list = (title, links, cars) => [el('h2', {}, title), el('ul', { className: cars ? 'cars' : '' }, ...links.map(a => el('li', {}, a)))];
+  const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const line = a => { a.className = 'line'; return a; };
+  // One group is open at a time, because they share a name.
+  const group = (title, links) => {
+    const head = el('summary', {}, title), box = el('details', {}, head, el('div', { className: 'in' }, ...links));
+    head.insertAdjacentHTML('beforeend', icon('M6 9l6 6 6-6'));
+    box.setAttribute('name', 'menu');
+    return box;
+  };
+  const car = m => {
+    const a = m.page ? to(m.page.replace('.html', ''), '') : to('xpeng-price', '', '#' + m.photos);
+    a.className = 'car';
+    a.append(el('img', { src: `images/cars/${m.side}.jpg`, alt: '', width: 700, height: 300 }),
+      el('div', {}, el('b', {}, m.name, ...(m.banner ? [el('sup', {}, 'NEW')] : [])), el('span', {}, t('ລາຍລະອຽດ', 'Learn more'))));
+    return a;
+  };
 
   function fill() {
-    const close = el('button', { type: 'button', onclick: () => menu.close() });
+    const close = el('button', { type: 'button', innerHTML: icon('M5 5l14 14M19 5L5 19'), onclick: () => menu.close() });
     close.setAttribute('aria-label', t('ປິດເມນູ', 'Close menu'));
-    close.innerHTML = '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"/><path d="M10.500 10.500l9 9M19.500 10.500l-9 9"/></svg>';
     const chat = el('a', { target: '_blank', rel: 'noopener', href: `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(t('ສະບາຍດີ, ຂໍສອບຖາມລົດ XPENG', 'Hello, I would like to ask about XPENG cars'))}` }, 'WhatsApp');
     chat.dataset.lead = JSON.stringify({ from: 'ປຸ່ມຕິດຕໍ່' });
     menu.setAttribute('aria-label', t('ເມນູ', 'Menu'));
-    menu.replaceChildren(el('div', { className: 'shut' }, close), el('div', { className: 'in' },
-      ...list(t('ລຸ້ນລົດ', 'Models'), data.models.map(m => m.page ? to(m.page.replace('.html', ''), m.name) : to('xpeng-price', m.name, '#' + m.photos)), true),
-      ...(here ? list(t('ໃນໜ້ານີ້', 'On this page'), [...here.querySelectorAll('a')].map(a => a.cloneNode(true))) : []),
-      ...list(t('ຊື້ລົດ', 'Buying'), [
-        to('xpeng-price', t('ລາຄາທຸກລຸ້ນ', 'All prices')),
-        to('xpeng-compare', t('ທຽບລຸ້ນລົດ', 'Compare cars')),
-        to('xpeng-installment', t('ຄິດໄລ່ຄ່າງວດ', 'Calculate payments')),
-        to('test-drive', t('ນັດທົດລອງຂັບ', 'Book a test drive'))
-      ]),
-      ...list(t('ຕິດຕໍ່', 'Contact'), [chat, el('a', { href: 'tel:+' + data.whatsapp }, `${t('ໂທ', 'Call')} ${data.phone}`),
-        el('a', { href: 'https://www.facebook.com/profile.php?id=61556746001180', target: '_blank', rel: 'noopener' }, 'Facebook')])));
+    menu.replaceChildren(el('div', { className: 'head' }, el('img', { src: 'images/logo/xpeng-logo-black.svg', alt: 'XPENG' }), close),
+      group(t('ລຸ້ນລົດ', 'Models'), data.models.map(car)),
+      ...(here ? [group(here.dataset.title, [...here.querySelectorAll('a')].map(a => line(a.cloneNode(true))))] : []),
+      line(to('xpeng-price', t('ລາຄາທຸກລຸ້ນ', 'All prices'))),
+      line(to('xpeng-compare', t('ທຽບລຸ້ນລົດ', 'Compare cars'))),
+      line(to('xpeng-installment', t('ຄິດໄລ່ຄ່າງວດ', 'Calculate payments'))),
+      line(to('test-drive', t('ນັດທົດລອງຂັບ', 'Book a test drive'))),
+      group(t('ຕິດຕໍ່', 'Contact'), [chat, el('a', { href: 'tel:+' + data.whatsapp }, `${t('ໂທ', 'Call')} ${data.phone}`),
+        el('a', { href: 'https://www.facebook.com/profile.php?id=61556746001180', target: '_blank', rel: 'noopener' }, 'Facebook')].map(line)));
   }
   const name = () => button.setAttribute('aria-label', t('ເມນູ', 'Menu'));
   name();
