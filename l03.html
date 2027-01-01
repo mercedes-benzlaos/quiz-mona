@@ -178,6 +178,10 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 .full picture { display:block; }
 .full picture img, .full .film picture img { display:block; width:100%; height:auto; min-height:0; aspect-ratio:4/5; max-height:none; object-fit:cover; }
 #air picture img { aspect-ratio:1/1; object-position:50% 70%; }
+#power picture img { aspect-ratio:1/1; }
+#power b { font-weight:600; }
+#power .sub { max-width:44em; }
+#app { padding-top:8px; }
 .full::after { content:''; position:absolute; inset:0 0 40%; z-index:0; background:linear-gradient(#0a0810cc,#0a081080 50%,#0a081000); pointer-events:none; }
 .full .film { position:static; }
 .full .film::after { display:none; }
@@ -185,7 +189,7 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 .full h2 { font-size:clamp(2.2rem,5.6vw,5.5rem); line-height:1.3; letter-spacing:-.01em; }
 .full .sub { margin-top:6px; color:#fff; font-size:clamp(1.05rem,1.5vw,1.35rem); }
 .full .stop { z-index:2; bottom:14px; }
-@media (min-width:760px) { .full picture img, .full .film picture img, #air picture img { aspect-ratio:auto; height:min(calc(100vh - 64px),56vw); } .full .stop { bottom:24px; } }
+@media (min-width:760px) { .full picture img, .full .film picture img, #air picture img, #power picture img { aspect-ratio:auto; height:min(calc(100vh - 64px),56vw); } .full .stop { bottom:24px; } }
 @media (max-width:759px) { .full .text { top:30px; } }
 .stack { display:grid; gap:16px; margin-top:28px; }
 .stack .pic { aspect-ratio:8/7; }
@@ -265,9 +269,9 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 
 <figure class="pic wide"><img src="images/models/l03-seats.jpg" alt="" width="1400" height="698" loading="lazy"><figcaption><b><i class="dot"></i><span data-l="lo">ເບາະສີ Gris Graphite</span><span data-l="en" lang="en">Gris Graphite interior</span></b></figcaption></figure>
 
-<section id="air" class="full" data-clear>
-  <div class="film" data-film="9a38d4046d9140609ae26ed51a6a90a6"><picture><img src="images/models/l03-side.jpg" alt="" width="1200" height="895" loading="lazy"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><span data-l="lo">ຫຼິ້ນວິດີໂອ</span><span data-l="en" lang="en">Play film</span></span></button></div>
-  <div class="text"><h2><span data-l="lo">Cd 0.228, ລູ່ລົມ</span><span data-l="en" lang="en">Cd 0.228, low drag</span></h2><p class="sub"><span data-l="lo">ງຽບກວ່າ ແລະ ປະຢັດໄຟກວ່າ</span><span data-l="en" lang="en">Quieter and more efficient</span></p></div>
+<section id="power" class="full">
+  <picture><source media="(min-width:760px)" srcset="images/models/l03-power-wide.jpg"><img src="images/models/l03-power-tall.jpg" alt="" width="1100" height="1094" loading="lazy" style="object-position:50% 100%"></picture>
+  <div class="text"><h2><span data-l="lo">ໄຟຟ້າລ້ວນ ຫຼື REEV</span><span data-l="en" lang="en">Electric or REEV</span></h2><p class="sub"><span data-l="lo">ໄຟຟ້າລ້ວນ ໄປໄດ້ສູງສຸດ <b data-km="ev"></b> km. REEV ມີເຄື່ອງປັ່ນໄຟໃນລົດ, ໄປໄດ້ສູງສຸດ <b data-km="reev"></b> km (WLTP)</span><span data-l="en" lang="en">Fully electric for up to <b data-km="ev"></b> km, or REEV with an on-board generator for up to <b data-km="reev"></b> km (WLTP)</span></p></div>
 </section>
 
 <section id="looks" data-clear>
@@ -281,7 +285,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
     <figure class="pic big" data-group="1"><img src="images/models/l03-screen.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຈໍກາງ 15.6 ນິ້ວ, ໃຊ້ Apple CarPlay ແລະ Android Auto ໄດ້</span><span data-l="en" lang="en">15.6-inch centre screen with Apple CarPlay and Android Auto</span></figcaption></figure>
     <div class="two-up" data-group="1"><figure class="pic"><img src="images/models/l03-hud.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຈໍສະທ້ອນແກ້ວໜ້າ (HUD) 26.8 ນິ້ວ</span><span data-l="en" lang="en">26.8-inch head-up display</span></figcaption></figure><figure class="pic"><img src="images/models/l03-light.jpg" alt="" width="1000" height="667" loading="lazy"><figcaption><span data-l="lo">ໄຟຕົບແຕ່ງພາຍໃນ 256 ສີ</span><span data-l="en" lang="en">256-colour ambient light</span></figcaption></figure></div>
     <figure class="pic tall" data-group="1"><img src="images/models/l03-vent.jpg" alt="" width="900" height="948" loading="lazy"><figcaption><span data-l="lo">ເບາະໜ້າລົມເຢັນ, ປັບໄຟຟ້າ ແລະ ຈື່ຕຳແໜ່ງນັ່ງ</span><span data-l="en" lang="en">Ventilated front seats with power adjustment and memory</span></figcaption></figure>
-    <figure class="pic tall" data-group="1"><img src="images/models/l03-roof.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຫຼັງຄາແກ້ວພາໂນຣາມາ</span><span data-l="en" lang="en">Panoramic glass roof</span></figcaption></figure>
+    <figure class="pic tall" data-group="1"><img src="images/models/l03-roof.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຫຼັງຄາແກ້ວ 1.31 m², ເຄືອບກັນຄວາມຮ້ອນຈາກແດດ</span><span data-l="en" lang="en">1.31 m² glass roof, coated to block heat from the sun</span></figcaption></figure>
     <figure class="pic big" data-group="2"><img src="images/models/l03-tailgate.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ປະຕູທ້າຍໄຟຟ້າ</span><span data-l="en" lang="en">Powered tailgate</span></figcaption></figure>
     <figure class="pic big" data-group="2"><img src="images/models/l03-fold.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ເບາະຫຼັງພັບແຍກ 40:20:40, ໃສ່ເຄື່ອງຍາວໄດ້ໂດຍຍັງນັ່ງຫຼັງໄດ້</span><span data-l="en" lang="en">Rear seats fold 40:20:40, so long items and passengers fit together</span></figcaption></figure>
     <div class="two-up" data-group="2"><figure class="pic"><img src="images/models/l03-frunk.jpg" alt="" width="1000" height="667" loading="lazy"><figcaption><span data-l="lo">ບ່ອນເກັບເຄື່ອງດ້ານໜ້າ 102 ລິດ (ລຸ້ນໄຟຟ້າລ້ວນ)</span><span data-l="en" lang="en">102 L front trunk (fully electric versions)</span></figcaption></figure><figure class="pic"><img src="images/models/l03-drawer.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ລິ້ນຊັກໃຕ້ເບາະຫຼັງ 10 ລິດ</span><span data-l="en" lang="en">10 L drawer under the rear seat</span></figcaption></figure></div>
@@ -290,6 +294,11 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   </div><button type="button" class="arrow" id="prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="arrow" id="next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
 </section>
 
+
+<section id="air" class="full" data-clear>
+  <div class="film" data-film="9a38d4046d9140609ae26ed51a6a90a6"><picture><img src="images/models/l03-side.jpg" alt="" width="1200" height="895" loading="lazy"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><span data-l="lo">ຫຼິ້ນວິດີໂອ</span><span data-l="en" lang="en">Play film</span></span></button></div>
+  <div class="text"><h2><span data-l="lo">Cd 0.228, ລູ່ລົມ</span><span data-l="en" lang="en">Cd 0.228, low drag</span></h2><p class="sub"><span data-l="lo">ງຽບກວ່າ ແລະ ປະຢັດໄຟກວ່າ</span><span data-l="en" lang="en">Quieter and more efficient</span></p></div>
+</section>
 
 <section id="cabin" class="full">
   <picture><source media="(min-width:760px)" srcset="images/models/l03-cabin-wide.jpg"><img src="images/models/l03-cabin-tall.jpg" alt="" width="970" height="1203" loading="lazy"></picture>
@@ -313,7 +322,15 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   <div class="stack">
     <figure class="pic"><img src="images/models/l03-body.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ໂຄງລົດເຫຼັກກ້າຄວາມແຂງສູງ</span><span data-l="en" lang="en">High-strength steel body</span></b></figcaption></figure>
     <figure class="pic"><img src="images/models/l03-airbags.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ຖົງລົມ 7 ໜ່ວຍ</span><span data-l="en" lang="en">Seven airbags</span></b><span data-l="lo">ມີໃຫ້ໃນທຸກລຸ້ນ</span><span data-l="en" lang="en">Standard on every version</span></figcaption></figure>
+    <figure class="pic"><img src="images/models/l03-battery.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ແບັດເຕີຣີປ້ອງກັນຫຼາຍຊັ້ນ</span><span data-l="en" lang="en">Protected battery</span></b><span data-l="lo">ກັນຄວາມຮ້ອນ ແລະ ແຮງກະແທກ</span><span data-l="en" lang="en">Shielded against heat and impact</span></figcaption></figure>
+    <figure class="pic"><img src="images/models/l03-assist.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ຊ່ວຍຈອດ ແລະ ຮັກສາເລນ (XPILOT)</span><span data-l="en" lang="en">Parking and lane assist (XPILOT)</span></b><span data-l="lo">ເປັນລະບົບຊ່ວຍ, ຄົນຂັບຕ້ອງຄວບຄຸມລົດຕະຫຼອດ</span><span data-l="en" lang="en">An aid only, the driver stays in control</span></figcaption></figure>
   </div>
+</div></section>
+
+<section id="app" data-clear><div class="wrap">
+  <h2><span data-l="lo">ສັ່ງງານລົດຜ່ານແອັບ “XPENG App”</span><span data-l="en" lang="en">Control your car with the “XPENG App”</span></h2>
+  <p class="sub"><span data-l="lo">ດາວໂຫຼດໄດ້ທັງ iPhone ແລະ Android</span><span data-l="en" lang="en">Available for iPhone and Android</span></p>
+  <div class="pair"><a class="btn" href="https://apps.apple.com/app/id1538089870" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.xiaopeng.globalcarinfo" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Google Play</a></div>
 </div></section>
 
 <section id="drive" class="grey" data-clear><div class="wrap">
@@ -440,6 +457,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
       [hybrid.toLocaleString('en-US'), 'km', t('ລຸ້ນ REEV (WLTP)', 'REEV version (WLTP)')],
       ['20', t('ນາທີ', 'min'), t('ສາກໄວ 10-80%', 'Fast charge 10-80%')]
     ].map(([n, unit, label]) => el('div', {}, el('dt', {}, label), el('dd', {}, String(n), ' ', el('small', {}, unit)))));
+    document.querySelectorAll('[data-km]').forEach(b => { b.textContent = (b.dataset.km === 'ev' ? electric : hybrid).toLocaleString('en-US'); });
     const priced = versions.filter(v => !v.ask).map(v => v.price);
     $('from').textContent = priced.length ? `${t('ເລີ່ມຕົ້ນ', 'From')} ${usd(Math.min(...priced))}` : t('ເບິ່ງລຸ້ນ', 'See versions');
 
