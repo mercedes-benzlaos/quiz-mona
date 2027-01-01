@@ -3,11 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XPENG Laos</title>
-<!-- The quiz moved to game-gx.html. This page sends old links and QR codes there, until it becomes the car's own page. -->
-<link rel="canonical" href="game-gx.html">
-<script>location.replace('game-gx.html' + location.search + location.hash);</script>
-<noscript><meta http-equiv="refresh" content="0; url=game-gx.html"></noscript>
+<title>XPENG GX | XPENG Laos</title>
+<meta name="description" content="XPENG GX, SUV 6 ບ່ອນນັ່ງ ຂະໜາດໃຫຍ່. ລາຄາ, ໄລຍະທາງ, ສີ ແລະ ສະເປັກ">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XPENG Laos">
+<meta property="og:title" content="XPENG GX">
+<meta property="og:description" content="XPENG GX, SUV 6 ບ່ອນນັ່ງ ຂະໜາດໃຫຍ່. ລາຄາ, ໄລຍະທາງ, ສີ ແລະ ສະເປັກ">
+<meta property="og:url" content="https://smpauto.la/gx">
+<meta property="og:image" content="https://smpauto.la/images/share/xpeng-gx.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XPENG GX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="images/logo/XPENG-Logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
+<script src="js/lang.js"></script>
+<link rel="stylesheet" href="css/model-page.css?v=1">
 </head>
-<body><a href="game-gx.html">ໄປໜ້າເກມ</a></body>
+<body>
+<header><div class="bar">
+  <a href="xpeng-price.html" data-home><img src="images/logo/xpeng-logo-black.svg" alt="XPENG"></a>
+  <div><button data-lang-switch></button><button id="burger"></button></div>
+</div>
+<ul id="here" data-title="GX" hidden>
+  <li><a href="#choose"><span data-l="lo">ລາຄາ ແລະ ສີ</span><span data-l="en" lang="en">Price and colour</span></a></li>
+  <li><a href="#turn"><span data-l="lo">ໝຸນເບິ່ງຮອບຄັນ 360</span><span data-l="en" lang="en">360 view</span></a></li>
+  <li><a href="#looks"><span data-l="lo">ອອກແບບ ແລະ ຫ້ອງໂດຍສານ</span><span data-l="en" lang="en">Design and cabin</span></a></li>
+  <li><a href="#specs"><span data-l="lo">ທຽບ 2 ລຸ້ນ</span><span data-l="en" lang="en">Compare versions</span></a></li>
+  <li><a href="#safety"><span data-l="lo">ຄວາມປອດໄພ</span><span data-l="en" lang="en">Safety</span></a></li>
+</ul></header>
+
+<main>
+<section class="hero">
+  <div class="film" data-film="2026-11-04/f446ab5355134534a0a0b92fd7c44425"><picture><source media="(min-width:760px)" srcset="images/models/gx-hero-wide.jpg" width="1513" height="784"><img src="images/models/gx-hero-tall.jpg" alt="" width="940" height="1246" fetchpriority="high"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><span data-l="lo">ຫຼິ້ນວິດີໂອ</span><span data-l="en" lang="en">Play film</span></span></button></div>
+  <div class="name"><h1>XPENG GX</h1><p>New Tech Flagship</p></div>
+  <div class="facts">
+    <dl id="facts"></dl>
+    <div class="acts"><a class="btn main" data-chat target="_blank" rel="noopener"><span data-l="lo">ສອບຖາມ</span><span data-l="en" lang="en">Ask us</span></a><a class="btn" href="#choose" id="from"></a></div>
+  </div>
+</section>
+
+<section id="choose" class="grey" data-clear><div class="wrap">
+  <h2><span data-l="lo">ເລືອກ GX ຂອງທ່ານ</span><span data-l="en" lang="en">Choose your GX</span></h2>
+  <div class="seg" id="versions"></div>
+  <div class="stage"><img id="photo" alt="" width="1100" height="480"></div>
+  <p id="color"></p>
+  <div class="colors" id="colors"></div>
+  <div class="shown" aria-live="polite"><strong id="price"></strong><span class="tag" id="status" hidden></span></div>
+  <p id="plus" hidden></p>
+  <p id="sale" hidden></p>
+  <p id="range"></p>
+  <div class="pair"><a class="btn" id="pay" data-pay><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span data-l="lo">ຄິດໄລ່ຄ່າງວດ</span><span data-l="en" lang="en">Payments</span></a><a class="btn main" id="ask" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span data-l="lo">ສອບຖາມ</span><span data-l="en" lang="en">Ask us</span></a></div>
+  <p class="center"><a href="xpeng-price.html" data-home="#gx" class="opt"><span data-l="lo">ເບິ່ງສີເບາະ ແລະ ອຸປະກອນທັງໝົດໃນໜ້າລາຄາ</span><span data-l="en" lang="en">See seat colours and all equipment on the price page</span></a></p>
+</div></section>
+
+<section id="turn" data-clear>
+  <h2>GX</h2>
+  <div class="spin" style="--spin:860px"><svg class="ghost" viewBox="43 -731 1539 750" aria-hidden="true"><path d="M790 -389H431L408 -243H571C560 -212 542 -188 516 -172C488 -155 454 -146 416 -146C316 -146 247 -216 247 -327C247 -459 334 -556 454 -556C526 -556 578 -524 614 -460L766 -564C691 -678 590 -731 454 -731C336 -731 234 -690 162 -618C86 -541 43 -435 43 -321C43 -116 184 19 412 19C640 19 784 -131 790 -389ZM1080 -386 763 0H1000L1142 -189C1155 -206 1166 -226 1176 -246C1185 -225 1194 -206 1202 -191L1305 0H1529L1306 -375L1582 -715H1348L1242 -575C1229 -558 1217 -540 1207 -519C1199 -538 1190 -557 1181 -574L1106 -715H889Z"/></svg><canvas id="spin" width="736" height="292" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="350"></canvas></div>
+  <div class="arc" aria-hidden="true"><svg viewBox="0 0 900 76" fill="none"><defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0"><stop stop-color="#c4c4c4" stop-opacity="0"/><stop offset=".45" stop-color="#c4c4c4"/><stop offset=".55" stop-color="#c4c4c4"/><stop offset="1" stop-color="#c4c4c4" stop-opacity="0"/></linearGradient></defs><path d="M0 2Q450 146 900 2" stroke="url(#fade)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><b>360°</b></div>
+  <p class="which">New Tech Flagship</p>
+</section>
+
+<figure class="pic wide"><img src="images/models/gx-seats.jpg" alt="" width="1400" height="698" loading="lazy"><figcaption><b><i class="dot" style="background:#ad8559"></i><span data-l="lo">6 ບ່ອນນັ່ງ (2+2+2), ສີ Platinum Brown</span><span data-l="en" lang="en">Six seats (2+2+2) in Platinum Brown</span></b></figcaption></figure>
+
+<section id="looks" data-clear>
+  <div class="head"><h2><span data-l="lo">ຄັນໃຫຍ່, ນັ່ງສະບາຍທຸກແຖວ</span><span data-l="en" lang="en">A full-size SUV, comfortable in every row</span></h2>
+  <div class="seg" id="groups"><button type="button"><span data-l="lo">ພາຍນອກ</span><span data-l="en" lang="en">Exterior</span></button><button type="button"><span data-l="lo">ພາຍໃນ</span><span data-l="en" lang="en">Interior</span></button><button type="button"><span data-l="lo">ໃຊ້ງານ</span><span data-l="en" lang="en">Utility</span></button></div></div>
+  <div class="rail"><div id="track" tabindex="0">
+    <figure class="pic big" data-group="0"><img src="images/models/gx-side.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຍາວ 5,265 mm, ໄລຍະຫ່າງລໍ້ 3,115 mm</span><span data-l="en" lang="en">5,265 mm long with a 3,115 mm wheelbase</span></figcaption></figure>
+    <figure class="pic tall" data-group="0"><img src="images/models/gx-front.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຝາໜ້າລົດແຜ່ນດຽວ ແລະ ໄຟໜ້າຍາວເຕັມຄັນ</span><span data-l="en" lang="en">One-piece clamshell hood and a full-width light bar</span></figcaption></figure>
+    <div class="two-up" data-group="0"><figure class="pic"><img src="images/models/gx-wheel.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ລໍ້ 22 ນິ້ວ Corona (ເລືອກເພີ່ມ)</span><span data-l="en" lang="en">22-inch Corona wheels (optional)</span></figcaption></figure><figure class="pic"><img src="images/models/gx-glass.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຂອບແກ້ວເຊື່ອງ, ຂ້າງລົດລຽບ</span><span data-l="en" lang="en">Hidden trim for flush side glass</span></figcaption></figure></div>
+    <figure class="pic tall" data-group="0"><img src="images/models/gx-door.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ປະຕູດູດປິດເອງໃນລຸ້ນ Max, ປະຕູໄຟຟ້າໃນລຸ້ນ Ultra Flagship Edition</span><span data-l="en" lang="en">Soft-close doors on the Max, power doors on the Ultra Flagship Edition</span></figcaption></figure>
+    <figure class="pic big" data-group="0"><img src="images/models/gx-turn.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ລໍ້ຫຼັງຊ່ວຍລ້ຽວ, ລັດສະໝີວົງລ້ຽວ 5.4 m</span><span data-l="en" lang="en">Rear-wheel steering, 5.4 m turning radius</span></figcaption></figure>
+    <figure class="pic big" data-group="1"><img src="images/models/gx-cabin.jpg" alt="" width="1200" height="900" loading="lazy"><figcaption><span data-l="lo">ຫຼັງຄາແກ້ວ ແລະ ໜ້າປັດຍາວເຕັມຄັນ</span><span data-l="en" lang="en">Glass roof and a full-width dashboard</span></figcaption></figure>
+    <figure class="pic big" data-group="1"><img src="images/models/gx-screen.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຈໍກາງ 17.3 ນິ້ວ, ຈໍສະທ້ອນແກ້ວໜ້າ AR-HUD 88 ນິ້ວ ແລະ Apple CarPlay</span><span data-l="en" lang="en">17.3-inch centre screen, 88-inch AR head-up display and Apple CarPlay</span></figcaption></figure>
+    <div class="two-up" data-group="1"><figure class="pic"><img src="images/models/gx-light.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ໄຟຕົບແຕ່ງຄືດາວເທິງແຜງປະຕູ</span><span data-l="en" lang="en">Starlight door panels</span></figcaption></figure><figure class="pic"><img src="images/models/gx-wireless.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ສາກໂທລະສັບໄຮ້ສາຍ 50 W, 2 ບ່ອນ</span><span data-l="en" lang="en">Two 50 W wireless chargers</span></figcaption></figure></div>
+    <figure class="pic tall" data-group="1"><img src="images/models/gx-screen-rear.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຈໍບ່ອນນັ່ງຫຼັງ 21.4 ນິ້ວ</span><span data-l="en" lang="en">21.4-inch rear screen</span></figcaption></figure>
+    <figure class="pic tall" data-group="1"><img src="images/models/gx-fridge.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຕູ້ເຢັນໃນລົດ, ປັບອຸນຫະພູມແຍກ 2 ເຂດ</span><span data-l="en" lang="en">Two-zone fridge</span></figcaption></figure>
+    <figure class="pic big" data-group="1"><img src="images/models/gx-zero.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ເບາະ Zero Gravity: 1 ບ່ອນໃນລຸ້ນ Max, 2 ບ່ອນໃນລຸ້ນ Ultra Flagship Edition</span><span data-l="en" lang="en">Zero-gravity seats: one on the Max, two on the Ultra Flagship Edition</span></figcaption></figure>
+    <figure class="pic big" data-group="2"><img src="images/models/gx-bed.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ເບາະແຖວ 1 ແລະ 2 ເອນຕໍ່ກັນເປັນບ່ອນນອນໄດ້</span><span data-l="en" lang="en">Rows one and two recline into a bed</span></figcaption></figure>
+    <div class="two-up" data-group="2"><figure class="pic"><img src="images/models/gx-third.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ແຖວ 3 ເອນໄດ້ 180 ອົງສາ ແລະ ມີເບາະອຸ່ນ</span><span data-l="en" lang="en">Third row reclines 180 degrees and is heated</span></figcaption></figure><figure class="pic"><img src="images/models/gx-fold.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ແຖວ 3 ພັບໄຟຟ້າ ແຍກ 50:50</span><span data-l="en" lang="en">Third row folds electrically, 50:50</span></figcaption></figure></div>
+    <figure class="pic big" data-group="2"><img src="images/models/gx-flat.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ພັບລົງແລ້ວພື້ນຮາບ, ໃສ່ເຄື່ອງຍາວໄດ້</span><span data-l="en" lang="en">Folds flat for long loads</span></figcaption></figure>
+    <figure class="pic tall" data-group="2"><img src="images/models/gx-tailgate.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ປະຕູທ້າຍໄຟຟ້າ</span><span data-l="en" lang="en">Powered tailgate</span></figcaption></figure>
+  </div><button type="button" class="arrow" id="prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="arrow" id="next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+</section>
+
+<section id="space" class="full" data-clear>
+  <div class="film" data-film="2026-11-05/989dde0bdbeb4640a9e7ac5b9136e96e"><picture><img src="images/models/gx-camp.jpg" alt="" width="1000" height="746" loading="lazy"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><span data-l="lo">ຫຼິ້ນວິດີໂອ</span><span data-l="en" lang="en">Play film</span></span></button></div>
+  <div class="text"><h2><span data-l="lo">ປັບບ່ອນນັ່ງໄດ້ຕາມໃຈ</span><span data-l="en" lang="en">One car, many layouts</span></h2><p class="sub"><span data-l="lo">ໃຊ້ໄດ້ທັງ 6, 5 ຫຼື 4 ບ່ອນນັ່ງ</span><span data-l="en" lang="en">Use it as a six, five or four-seater</span></p></div>
+</section>
+
+<section id="lamps" class="full" data-clear>
+  <div class="film" data-film="2026-11-04/0cd658b3907e492c8d784224e7766dec"><picture><img src="images/models/gx-hero-wide.jpg" alt="" width="1513" height="784" loading="lazy"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><span data-l="lo">ຫຼິ້ນວິດີໂອ</span><span data-l="en" lang="en">Play film</span></span></button></div>
+  <div class="text"><h2><span data-l="lo">ໄຟໜ້າສາຍພາບໄດ້</span><span data-l="en" lang="en">Headlights that project</span></h2><p class="sub"><span data-l="lo">ໄຟໜ້າ AI Digital Projection, ມີໃນລຸ້ນ Ultra Flagship Edition</span><span data-l="en" lang="en">AI digital projection headlights, on the Ultra Flagship Edition</span></p></div>
+</section>
+
+<section id="power" class="full" data-clear>
+  <picture><source media="(min-width:760px)" srcset="images/models/gx-power-wide.jpg"><img src="images/models/gx-power-tall.jpg" alt="" width="1000" height="1120" loading="lazy"></picture>
+  <div class="text"><h2><span data-l="lo">ແລ່ນໄກ 1,585 km</span><span data-l="en" lang="en">Up to 1,585 km</span></h2><p class="sub"><span data-l="lo">ໄຟຟ້າລ້ວນ 430 km, ແລະ ມີເຄື່ອງປັ່ນໄຟ 1.5T ໃນລົດ (CLTC)</span><span data-l="en" lang="en">430 km on electricity alone, plus a 1.5T on-board generator (CLTC)</span></p></div>
+</section>
+
+<section id="specs" class="grey" data-clear><div class="wrap">
+  <h2><span data-l="lo">ທຽບ GX ທັງ 2 ລຸ້ນ</span><span data-l="en" lang="en">Compare the two GX versions</span></h2>
+  <div class="card" id="table"></div>
+  <p class="note"><span data-l="lo">✓ ມີ, – ບໍ່ມີ. REEV ມີເຄື່ອງປັ່ນໄຟໃນລົດ, ໄລຍະທາງລວມທັງໄຟຟ້າ ແລະ ນ້ຳມັນ. ຕົວເລກ CLTC ມັກສູງກວ່າການໃຊ້ງານຈິງ. ຮູບ ແລະ ວິດີໂອ ອາດຕ່າງຈາກລົດຈິງ ຫຼື ມີອຸປະກອນເສີມ, ກະລຸນາຢືນຢັນສະເປັກກັບພະນັກງານຂາຍ.</span><span data-l="en" lang="en">✓ yes, – no. REEV has an on-board generator and its range combines battery and fuel. CLTC figures are usually higher than everyday use. Pictures and films may differ from the car or show options, please confirm specifications with our sales team.</span></p>
+  <p class="center"><a class="btn" id="versus"><span data-l="lo">ທຽບກັບລຸ້ນອື່ນ</span><span data-l="en" lang="en">Compare with other models</span></a></p>
+</div></section>
+
+<section id="charge" class="full" data-clear>
+  <picture><img src="images/models/gx-charge.jpg" alt="" width="1568" height="784" loading="lazy" style="object-position:60% 50%"></picture>
+  <div class="text"><h2><span data-l="lo">ສາກໄວ 11.7 ນາທີ</span><span data-l="en" lang="en">Fast charging in 11.7 minutes</span></h2><p class="sub"><span data-l="lo">10-80% ດ້ວຍລະບົບ 800V ແລະ ຫົວສາກ GB/T. ເວລາຈິງຂຶ້ນກັບຕູ້ສາກ.</span><span data-l="en" lang="en">10 to 80% with the 800V system and a GB/T plug. Actual time depends on the charger.</span></p></div>
+</section>
+
+<section id="ride" class="full" data-clear>
+  <picture><img src="images/models/gx-ride.jpg" alt="" width="1568" height="784" loading="lazy"></picture>
+  <div class="text"><h2><span data-l="lo">ນຸ້ມ ແລະ ໝັ້ນຄົງ</span><span data-l="en" lang="en">Smooth and steady</span></h2><p class="sub"><span data-l="lo">ລະບົບຮອງຮັບແບບຖົງລົມ ແລະ ຂັບເຄື່ອນ 4 ລໍ້</span><span data-l="en" lang="en">Air suspension and all-wheel drive</span></p></div>
+</section>
+
+<section id="safety" data-clear><div class="wrap">
+  <h2><span data-l="lo">ປອດໄພທັງຄອບຄົວ</span><span data-l="en" lang="en">Safety for the whole family</span></h2>
+  <div class="stack">
+    <figure class="pic"><img src="images/models/gx-body.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ໂຄງລົດອະລູມິນຽມ ແລະ ເຫຼັກກ້າ</span><span data-l="en" lang="en">Aluminium and steel body</span></b><span data-l="lo">ສ່ວນໜ້າ ແລະ ຫຼັງ ຫຼໍ່ເປັນຊິ້ນດຽວ</span><span data-l="en" lang="en">Front and rear sections cast in one piece</span></figcaption></figure>
+    <figure class="pic"><img src="images/models/gx-airbags.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ຖົງລົມ 10 ຫຼື 11 ໜ່ວຍ</span><span data-l="en" lang="en">Ten or eleven airbags</span></b><span data-l="lo">Max 10 ໜ່ວຍ, Ultra Flagship Edition 11 ໜ່ວຍ</span><span data-l="en" lang="en">Ten on the Max, eleven on the Ultra Flagship Edition</span></figcaption></figure>
+    <figure class="pic"><img src="images/models/gx-backup.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ລະບົບສຳຄັນມີສຳຮອງ</span><span data-l="en" lang="en">Backup for key systems</span></b><span data-l="lo">ເບຣກ, ລະບົບຂັບເຄື່ອນ ແລະ ການປົດລັອກປະຕູ</span><span data-l="en" lang="en">Brakes, drive system and door unlocking</span></figcaption></figure>
+    <figure class="pic"><img src="images/models/gx-battery.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ແບັດເຕີຣີປ້ອງກັນຫຼາຍຊັ້ນ</span><span data-l="en" lang="en">Protected battery</span></b><span data-l="lo">ລະບາຍຄວາມຮ້ອນດ້ວຍນ້ຳ ແລະ ກັນນ້ຳກັນຝຸ່ນ</span><span data-l="en" lang="en">Liquid-cooled and sealed against water and dust</span></figcaption></figure>
+    <figure class="pic"><img src="images/models/gx-tyre.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ຊ່ວຍຄຸມລົດເວລາຢາງແຕກ</span><span data-l="en" lang="en">Tyre blowout stability control</span></b><span data-l="lo">ຊ່ວຍໃຫ້ລົດບໍ່ເສຍການຊົງຕົວ</span><span data-l="en" lang="en">Helps keep the car steady</span></figcaption></figure>
+    <figure class="pic"><img src="images/models/gx-awd.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">2 ມໍເຕີ, ຂັບເຄື່ອນ 4 ລໍ້</span><span data-l="en" lang="en">Two motors, all-wheel drive</span></b><span data-l="lo">370 kW, 0-100 km/h ໃນ 4.98 ວິນາທີ</span><span data-l="en" lang="en">370 kW, 0-100 km/h in 4.98 seconds</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="talk" class="grey" data-clear><div class="wrap">
+  <h2><span data-l="lo">ສົນໃຈ GX?</span><span data-l="en" lang="en">Interested in the GX?</span></h2>
+  <p class="sub"><span data-l="lo">ລົມກັບທີມຂາຍທາງ WhatsApp ເພື່ອສອບຖາມ ຫຼື ນັດເບິ່ງລົດທີ່ໂຊວ໌ຣູມ</span><span data-l="en" lang="en">Talk to our sales team on WhatsApp to ask a question or arrange a showroom visit</span></p>
+  <div class="pair"><a class="btn main" data-chat target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span data-l="lo">ແຊັດ WhatsApp</span><span data-l="en" lang="en">WhatsApp</span></a><a class="btn" data-call><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l1.5 5-2.300 1.500a12 12 0 0 0 5.300 5.300L15 13.500l5 1.500v4a1.500 1.500 0 0 1-1.500 1.500A15.500 15.500 0 0 1 3.500 5.500 1.500 1.500 0 0 1 5 4z"/></svg><span data-l="lo">ໂທຫາເຮົາ</span><span data-l="en" lang="en">Call us</span></a></div>
+</div></section>
+</main>
+
+<div id="side" class="away"><a data-chat target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg><span data-l="lo">ສອບຖາມ</span><span data-l="en" lang="en">Ask us</span></a><a data-pay><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span data-l="lo">ຄ່າງວດ</span><span data-l="en" lang="en">Payments</span></a></div>
+
+<footer><div class="wrap">
+  <img src="images/logo/xpeng-logo-white.svg" alt="XPENG Laos">
+  <nav><a class="tel" id="tel"></a><a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" rel="noopener">Facebook</a><a href="xpeng-price.html" data-home><span data-l="lo">ລາຄາທຸກລຸ້ນ</span><span data-l="en" lang="en">All prices</span></a><a href="game-gx.html"><span data-l="lo">ຫຼິ້ນເກມ GX</span><span data-l="en" lang="en">GX quiz</span></a></nav>
+</div></footer>
+
+<script src="js/xpeng-prices.js?v=35"></script>
+<script src="js/xpeng-specs.js?v=2"></script>
+<script src="js/register-config.js"></script>
+<script src="js/live-prices.js"></script>
+<script src="js/register-core.js"></script>
+<script src="js/leads.js" data-brand="xpeng"></script>
+<script src="js/xpeng-stock.js"></script>
+<script src="js/xpeng-menu.js?v=2"></script>
+<script>
+  window.MODEL_PAGE = {
+    photos: 'gx', color: 'Mount Everest White', versus: 'x9.1',
+    facts: ({ hybrid, t }) => [
+      [hybrid.toLocaleString('en-US'), 'km', t('ລວມໄຟຟ້າ + ນ້ຳມັນ (CLTC)', 'Battery and fuel (CLTC)')],
+      ['430', 'km', t('ໄຟຟ້າລ້ວນ (CLTC)', 'Electric only (CLTC)')],
+      ['4.98', t('ວິນາທີ', 's'), '0-100 km/h']
+    ],
+    rows: ({ of, all, model, versions }) => [
+      ['ໄລຍະທາງລວມ (CLTC)', 'Combined range (CLTC)', versions.map(v => `${v.range.toLocaleString('en-US')} km`)],
+      ['ໄລຍະທາງໄຟຟ້າລ້ວນ (CLTC)', 'Electric-only range (CLTC)', of('electric')],
+      ['ອັດຕາເລັ່ງ 0-100 km/h', '0-100 km/h', of('accel')],
+      ['ສາກໄວ 10-80%', 'Fast charging 10-80%', of('charge')],
+      ['ແບັດເຕີຣີ', 'Battery', of('battery')],
+      ...model.compare.map(([lo, en, cells]) => [lo, en, cells, 'high']),
+      ['ຍາວ x ກວ້າງ x ສູງ', 'Length x width x height', all('5,265 x 1,999 x 1,800 mm')],
+      ['ໄລຍະຫ່າງລໍ້ໜ້າ-ຫຼັງ', 'Wheelbase', all('3,115 mm')]
+    ]
+  };
+</script>
+<script src="js/model-page.js?v=1"></script>
+</body>
 </html>

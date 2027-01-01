@@ -333,7 +333,7 @@ window.XPENG_PRICES = {
       { name: 'Long Range Ultra', stock: 'L03|Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 480, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'],
         includes: ['ແບັດເຕີຣີ 71.1 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.6 ວິນາທີ', 'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)', 'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ', 'ລຳໂພງ XOPERA 20 ໜ່ວຍ', 'ເບາະໜ້າມີລະບົບນວດ', 'ຊິບ Turing AI 3 ໂຕ', 'ປ່ຽນເລນອັດຕະໂນມັດ', 'ລະບົບຫຼຸດສຽງລົບກວນ', ...L03_INCLUDES] }
     ] },
-    { name: 'GX', type: 'SUV', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, interiors: [{ name: 'Lin Wuzi', image: 'seat-gx-lin-wuzi', color: '#5e424d' }, { name: 'Dawn White', image: 'seat-gx-dawn-white', color: '#d3d2cf' }, { name: 'Platinum Brown', image: 'seat-gx-platinum-brown', color: '#ad8559' }], photos: 'gx', side: 'side-gx', banner: 'images/cars/new-gx.jpg', compare: [
+    { name: 'GX', type: 'SUV', page: 'gx.html', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, interiors: [{ name: 'Lin Wuzi', image: 'seat-gx-lin-wuzi', color: '#5e424d' }, { name: 'Dawn White', image: 'seat-gx-dawn-white', color: '#d3d2cf' }, { name: 'Platinum Brown', image: 'seat-gx-platinum-brown', color: '#ad8559' }], photos: 'gx', side: 'side-gx', banner: 'images/cars/new-gx.jpg', compare: [
       ['ຊິບ Turing AI', 'Turing AI chips', ['1', '3']],
       ['ລຳໂພງ', 'Speakers', ['23', '33']],
       ['ຖົງລົມ', 'Airbags', ['10', '11']],
@@ -442,7 +442,7 @@ window.XPENG_PRICES = {
     ] },
 
     // Sedan
-    { name: 'MONA M03', type: 'Sedan', testDrive: true, ready: true, stockColors: { 'Star Beige': ['Star Gray'], 'Stellar Purple': ['Roland Purple'] }, interiors: [{ name: 'Night Gray', image: 'seat-m03-night-gray', color: '#4a494d' }, { name: 'Morning Gray', image: 'seat-m03-morning-gray', color: '#b8b2ab' }, { name: 'Dawn Purple', image: 'seat-m03-dawn-purple', color: '#b59b98' }, { name: 'Light Gray', image: 'seat-m03-light-gray', color: '#dcdde2' }], photos: 'm03', side: 'side-m03', versions: [
+    { name: 'MONA M03', type: 'Sedan', testDrive: true, page: 'mona.html', ready: true, stockColors: { 'Star Beige': ['Star Gray'], 'Stellar Purple': ['Roland Purple'] }, interiors: [{ name: 'Night Gray', image: 'seat-m03-night-gray', color: '#4a494d' }, { name: 'Morning Gray', image: 'seat-m03-morning-gray', color: '#b8b2ab' }, { name: 'Dawn Purple', image: 'seat-m03-dawn-purple', color: '#b59b98' }, { name: 'Light Gray', image: 'seat-m03-light-gray', color: '#dcdde2' }], photos: 'm03', side: 'side-m03', versions: [
       { name: 'Long Range Plus', stock: 'M03|540 Long Range Plus', price: 29800, range: 540, test: 'CLTC', plug: 'GB/T', colors: ['Nebula White', 'Midnight Black', 'Star Beige'],
         extraColors: [
           { name: 'Avocado Green', price: 1000 },

@@ -1,0 +1,205 @@
+// Runs the pages of single models (l03.html, gx.html, mona.html). Each page sets window.MODEL_PAGE first:
+//   photos   the model in xpeng-prices.js        color   colour shown first
+//   facts    the three big figures               rows    the comparison table, as [Lao, English, cells, 'high' | 'low' | '']
+//   versus   the car to compare with, as in xpeng-compare.html?cars=
+(() => {
+  // Prices, colours and versions come from the price sheet and xpeng-prices.js, the rest of the table from xpeng-specs.js.
+  const data = window.XPENG_PRICES, specs = window.XPENG_SPECS, XS = window.XpengStock;
+  const page = window.MODEL_PAGE, model = data.models.find(m => m.photos === page.photos), versions = model.versions;
+  const swatch = {
+    'Arctic White': '#eef0f2', 'Polar Black': '#15171b', 'Rock Gray': '#a39a97', 'Phantom Purple': '#6b5a78',
+    'Mount Everest White': '#f1f2f3', 'Danxiahong': '#5f4155', 'Fjord Gray': '#4a4e59', 'Cloud Desert Gold (Matte)': '#8f857a', 'Kunlun Cloud Realm': 'linear-gradient(155deg,#d5d8dc 49.5%,#2c3044 50.5%)',
+    'Nebula White': '#eceef0', 'Midnight Black': '#17191c', 'Star Beige': '#c4aa9c', 'Avocado Green': '#b3c069', 'Stellar Purple': '#8d7a92', 'Yingluo Pink': '#c17f96'
+  };
+  const $ = id => document.getElementById(id);
+  const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
+  const usd = n => '$' + n.toLocaleString('en-US');
+  const slug = s => s.toLowerCase().replace(/[()]/g, '').replace(/ /g, '-');
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const chat = lines => `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+  const ASK = () => t('ສອບຖາມລາຄາ', 'Ask for price'), price = v => v.ask ? ASK() : usd(v.price);
+  const tr = s => t(s, data.english[s] || s);
+  // Some colours cost extra; those come after the included ones.
+  const extra = (v, c) => (v.extraColors || []).find(x => x.name === c), colorsOf = v => [...v.colors, ...(v.extraColors || []).map(x => x.name)];
+  const shot = (v, c) => `images/cars/${v.wheelOptions?.[0]?.photos || v.photos || model.photos}-${slug(c)}.jpg`;
+
+  const q = new URLSearchParams(location.search);
+  let version = versions[q.get('version')] || versions.find(v => v.colors.includes(page.color)) || versions[0], color = q.get('color') || page.color, touched = q.has('version') || q.has('color');
+
+  const word = x => x === true ? '✓' : x === false ? '–' : x === null || x === undefined ? t('ສອບຖາມ', 'Ask us') : Array.isArray(x) ? t(...x) : x;
+  const say = x => x === true ? t('ມີ', 'Yes') : x === false ? t('ບໍ່ມີ', 'No') : '';
+
+  // Which cells in a row to tint green: the ones with the better figure, or that have what another version lacks.
+  function best(cells, low) {
+    const n = cells.map(x => x === true ? 1 : x === false ? 0 : parseFloat(String(Array.isArray(x) ? x[1] : x ?? '').replace(/,/g, '')));
+    const known = n.filter(x => !isNaN(x)), top = low ? Math.min(...known) : Math.max(...known);
+    return known.length < 2 || known.every(x => x === known[0]) ? cells.map(() => false) : n.map(x => x === top);
+  }
+
+  function table() {
+    const of = key => versions.map(v => specs.cars[v.stock]?.[key] ?? null), all = x => versions.map(() => x);
+    const rows = page.rows({ of, all, model, versions }), one = versions.length === 1;
+    $('table').classList.toggle('one', one);
+    $('table').style.setProperty('--n', versions.length);
+    const head = versions.map(v => el('div', {}, el('img', { src: shot(v, v.colors[v.colors.length - 1]), alt: '', width: 1100, height: 480 }), el('b', {}, v.name), el('span', {}, price(v))));
+    $('table').replaceChildren(...(one ? [] : [el('div', { className: 'row top' }, ...head)]), ...rows.map(([lo, en, cells, rule]) => {
+      const good = rule ? best(cells, rule === 'low') : [], row = el('div', { className: 'row' }, el('h3', {}, t(lo, en)));
+      // Neighbours that say the same share one wide cell.
+      for (let i = 0; i < cells.length;) {
+        let n = 1;
+        while (i + n < cells.length && word(cells[i + n]) === word(cells[i])) n++;
+        const c = el('div', { className: good[i] ? 'cell best' : 'cell' }, word(cells[i]));
+        if (say(cells[i])) { c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${versions.slice(i, i + n).map(v => v.name).join(', ')}: ${say(cells[i])}`); }
+        c.style.gridColumnEnd = `span ${n}`;
+        row.append(c);
+        i += n;
+      }
+      return row;
+    }));
+  }
+
+  function paint() {
+    // Until the visitor chooses, show a car that is ready to go, if there is one.
+    if (XS.known && !touched && !XS.ready(model, version, color, null)) {
+      const ready = [...versions].reverse().flatMap(v => v.colors.map(c => [v, c])).find(([v, c]) => XS.ready(model, v, c, null));
+      if (ready) { [version, color] = ready; }
+    }
+    if (!colorsOf(version).includes(color)) color = version.colors[0];
+    const special = extra(version, color), cost = version.ask || special?.ask ? null : version.price + (special?.price || 0);
+    const name = `XPENG ${model.name} ${version.name}`;
+    const electric = Math.max(...versions.filter(v => !v.erev).map(v => v.range)), hybrid = Math.max(...versions.filter(v => v.erev).map(v => v.range));
+    $('facts').replaceChildren(...page.facts({ electric, hybrid, versions, t }).map(([n, unit, label]) => el('div', {}, el('dt', {}, label), el('dd', {}, String(n), ' ', el('small', {}, unit)))));
+    document.querySelectorAll('[data-km]').forEach(b => { b.textContent = (b.dataset.km === 'ev' ? electric : hybrid).toLocaleString('en-US'); });
+    const priced = versions.filter(v => !v.ask).map(v => v.price);
+    $('from').textContent = priced.length ? `${t('ເລີ່ມຕົ້ນ', 'From')} ${usd(Math.min(...priced))}` : t('ເບິ່ງລຸ້ນ', 'See versions');
+
+    $('photo').src = shot(version, color);
+    $('photo').alt = `${name}, ${color}`;
+    $('color').textContent = color;
+    $('price').textContent = cost === null ? ASK() : usd(cost);
+    if ($('plus')) {
+      $('plus').hidden = !special || cost === null;
+      if (special) $('plus').textContent = [`${t('ລວມສີພິເສດແລ້ວ', 'Includes the special colour')} +${usd(special.price || 0)}`, special.note && tr(special.note)].filter(Boolean).join(', ');
+    }
+    $('sale').hidden = !version.oldPrice;
+    $('sale').replaceChildren(...(version.oldPrice ? ['Flash Sale ', el('s', {}, usd(version.oldPrice)), ` ${t('ຫຼຸດ', 'save')} ${usd(version.oldPrice - version.price)}`] : []));
+    $('range').textContent = `${version.range.toLocaleString('en-US')} km (${version.test}), ${version.erev ? t('ໄຟຟ້າ + ນ້ຳມັນ', 'electric + fuel') : t('ໄຟຟ້າລ້ວນ', 'fully electric')}`;
+    const keep = (box, kids) => { const at = [...box.children].indexOf(document.activeElement); box.replaceChildren(...kids); if (at >= 0) box.children[at]?.focus({ preventScroll: true }); };
+    const option = (props, on, go) => { const b = el('button', { type: 'button', ...props, onclick: () => { touched = true; go(); paint(); } }); b.setAttribute('aria-pressed', on); return b; };
+    keep($('colors'), colorsOf(version).map(c => {
+      const b = option({}, c === color, () => { color = c; });
+      b.style.setProperty('--c', swatch[c] || '#999'); b.setAttribute('aria-label', c);
+      return b;
+    }));
+    $('versions').hidden = versions.length === 1;
+    keep($('versions'), versions.map(v => option({ textContent: v.name }, v === version, () => { version = v; })));
+
+    const here = XS.known && XS.ready(model, version, color, null);
+    $('status').hidden = !XS.known;
+    $('status').className = here ? 'tag' : 'tag order';
+    $('status').textContent = here ? t('ພ້ອມສົ່ງ', 'In stock') : t('ສັ່ງຈອງ', 'To order');
+    // As on the price page: no payments for cars to order or without a price.
+    $('pay').hidden = cost === null || (XS.known && !here);
+    document.querySelectorAll('[data-pay]').forEach(a => { a.href = 'xpeng-installment.html?' + new URLSearchParams({ lang: t('lo', 'en'), model: model.photos, version: versions.indexOf(version), color }); });
+    $('ask').href = chat([t(`ສະບາຍດີ, ສົນໃຈ ${name}`, `Hello, I am interested in the ${name}`), `${t('ສີ', 'Colour')}: ${color}`, `${t('ລາຄາ', 'Price')}: ${$('price').textContent}`, ...(XS.known ? [`${t('ສະຖານະ', 'Status')}: ${$('status').textContent}`] : [])]);
+    $('ask').dataset.lead = JSON.stringify({ from: `ໜ້າ ${model.name}`, model: name, options: [color, XS.known && (here ? 'ພ້ອມສົ່ງ' : 'ສັ່ງຈອງ')].filter(Boolean).join(', '), price: cost });
+    document.querySelectorAll('[data-chat]').forEach(a => { a.href = $('ask').href; a.dataset.lead = $('ask').dataset.lead; });
+    table();
+    $('versus').href = `xpeng-compare.html?lang=${t('lo', 'en')}&cars=${model.photos}.${versions.indexOf(version)},${page.versus}`;
+    document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html?lang=${t('lo', 'en')}${a.dataset.home}`; });
+  }
+
+  if ($('day')) TestDrive(() => `XPENG ${model.name}`);
+  // Pictures: the buttons jump to a group, and follow along when the visitor swipes.
+  const track = $('track'), slides = [...track.children], groups = [...$('groups').children];
+  const left = i => slides[i].offsetLeft - slides[0].offsetLeft;
+  const now = () => slides.reduce((a, s, i) => Math.abs(left(i) - track.scrollLeft) < Math.abs(left(a) - track.scrollLeft) ? i : a, 0);
+  const to = i => track.scrollTo({ left: left(Math.min(Math.max(i, 0), slides.length - 1)), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  function follow() {
+    const end = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2, at = end ? slides.length - 1 : now();
+    groups.forEach((b, i) => b.setAttribute('aria-pressed', i === +slides[at].dataset.group));
+    $('prev').disabled = track.scrollLeft < 2; $('next').disabled = end;
+  }
+  groups.forEach((b, i) => { b.onclick = () => to(slides.findIndex(s => +s.dataset.group === i)); });
+  $('prev').onclick = () => to(now() - 1); $('next').onclick = () => to(now() + 1);
+  track.addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow); follow();
+  const names = () => { $('spin')?.setAttribute('aria-label', t(`ໝຸນລົດ ${model.name}`, `Turn the ${model.name}`)); track.setAttribute('aria-label', t(`ຮູບ ${model.name}`, `${model.name} pictures`)); $('prev').setAttribute('aria-label', t('ຮູບກ່ອນ', 'Previous picture')); $('next').setAttribute('aria-label', t('ຮູບຕໍ່ໄປ', 'Next picture')); };
+  names();
+
+  // Films come from XPENG's own server and start by themselves, as on xpeng.com. A play button takes over
+  // when the browser refuses to start them (an iPhone saving power) or the visitor has data saving on.
+  const tall = matchMedia('(max-width:759px)'), auto = !navigator.connection?.saveData;
+  const films = [...document.querySelectorAll('.film')];
+  const label = b => b.setAttribute('aria-label', b.classList.contains('off') ? t('ຫຼິ້ນວິດີໂອ', 'Play film') : t('ຢຸດວິດີໂອ', 'Pause film'));
+  const offer = f => { const stop = f.querySelector('.stop'); stop.classList.add('off', 'first'); stop.hidden = false; label(stop); };
+  const start = f => {
+    const video = f.querySelector('video');
+    const film = tall.matches && f.dataset.tall || f.dataset.film;
+    if (!video.src) video.src = film.startsWith('https:') ? film : `https://s-cdn.xpeng.com/commoncms/prod/${film}.mp4`;
+    video.play().catch(e => { if (e.name === 'NotAllowedError') offer(f); });
+  };
+  const seen = new IntersectionObserver(list => list.forEach(({ target: f, isIntersecting }) => {
+    if (!isIntersecting) f.querySelector('video').pause();
+    else if (!f.querySelector('.stop').classList.contains('off')) start(f);
+  }), { threshold: .25 });
+  films.forEach(f => {
+    const video = f.querySelector('video'), stop = f.querySelector('.stop');
+    video.muted = true;
+    video.addEventListener('playing', () => { video.classList.add('on'); stop.hidden = false; });
+    video.addEventListener('error', () => { stop.hidden = true; });
+    stop.onclick = () => { stop.classList.remove('first'); stop.classList.toggle('off') ? video.pause() : start(f); label(stop); };
+    label(stop);
+    if (!auto) offer(f);
+    seen.observe(f);
+  });
+
+  if ($('spin')) turntable();
+  // The two shortcuts hide on the first screen, the price, the table and the form.
+  const clear = new Set(), watch = new IntersectionObserver(list => {
+    list.forEach(e => clear[e.isIntersecting ? 'add' : 'delete'](e.target));
+    $('side').classList.toggle('away', clear.size > 0);
+  }, { rootMargin: '-35% 0px -15%' });
+  document.querySelectorAll('.hero, [data-clear], footer').forEach(x => watch.observe(x));
+
+  $('tel').href = 'tel:+' + data.whatsapp; $('tel').textContent = data.phone;
+  document.querySelectorAll('[data-call]').forEach(a => { a.href = 'tel:+' + data.whatsapp; });
+  paint();
+  XS.load(paint);
+  LivePrices.load(paint);
+  document.addEventListener('langchange', () => { names(); films.forEach(f => label(f.querySelector('.stop'))); paint(); });
+
+  function turntable() {
+    // Turntable: 36 pictures, ten degrees apart. They load when the visitor comes near.
+    const spin = $('spin'), paper = spin.getContext('2d'), views = [], TURN = 36;
+    let view = 31, turning = 0;
+    const draw = () => { if (views[view]?.complete && views[view].naturalWidth) { paper.clearRect(0, 0, spin.width, spin.height); paper.drawImage(views[view], 0, 0); } spin.setAttribute('aria-valuenow', view * 10); };
+    const turn = by => { view = ((view + by) % TURN + TURN) % TURN; draw(); };
+    const load = n => { const i = new Image(); i.onload = () => { if (n === view) draw(); }; i.src = `images/models/${model.photos}-360/${String(n).padStart(2, '0')}.webp`; views[n] = i; return i; };
+    const rest = () => { clearInterval(turning); turning = 0; };
+    new IntersectionObserver(([e], me) => {
+      if (!e.isIntersecting) return;
+      me.disconnect();
+      load(view);
+      for (let n = 1; n < TURN; n++) load((view + n) % TURN);
+    }, { rootMargin: '900px 0px' }).observe(spin);
+    // One slow turn the first time it is seen, to show that it moves.
+    new IntersectionObserver(([e], me) => {
+      if (!e.isIntersecting) return rest();
+      Promise.all(views.map(i => i?.decode().catch(() => {}))).then(() => {
+        if (me.done || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+        me.done = true;
+        let left = TURN;
+        turning = setInterval(() => { turn(1); if (!--left) rest(); }, 90);
+      });
+    }, { threshold: .6 }).observe(spin);
+    let from = null;
+    spin.addEventListener('pointerdown', e => { rest(); from = e.clientX; spin.setPointerCapture(e.pointerId); });
+    spin.addEventListener('pointermove', e => {
+      if (from === null) return;
+      const step = Math.max(spin.clientWidth / TURN, 9), by = Math.trunc((from - e.clientX) / step);
+      if (by) { turn(by); from -= by * step; }
+    });
+    ['pointerup', 'pointercancel'].forEach(x => spin.addEventListener(x, () => { from = null; }));
+    spin.addEventListener('keydown', e => { const by = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (by) { e.preventDefault(); rest(); turn(by); } });
+  }
+})();
