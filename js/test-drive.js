@@ -37,6 +37,23 @@ window.TestDrive = car => {
     $('book').dataset.lead = JSON.stringify({ from: 'ນັດທົດລອງຂັບ', model: name, options: when });
   }
 
+  // Name and phone are needed to confirm the booking. This runs before leads.js, so an unfinished form
+  // neither opens WhatsApp nor adds a row to the team's sheet.
+  const nameBad = () => !$('lead-name').value.trim(), phoneBad = () => !window.Registration.cleanPhone($('lead-phone').value);
+  const mark = (input, warn, bad) => { $(warn).hidden = !bad; $(input).setAttribute('aria-invalid', bad); return bad; };
+  const check = e => {
+    if (!e.target.closest?.('#book')) return;
+    const noName = mark('lead-name', 'name-warn', nameBad()), noPhone = mark('lead-phone', 'lead-warn', phoneBad());
+    if (!noName && !noPhone) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    $(noName ? 'lead-name' : 'lead-phone').focus();
+  };
+  window.addEventListener('click', check, true);
+  window.addEventListener('auxclick', check, true);
+  $('lead-name').addEventListener('input', () => { if (!$('name-warn').hidden) mark('lead-name', 'name-warn', nameBad()); });
+  $('lead-phone').addEventListener('input', () => { if (!$('lead-warn').hidden) mark('lead-phone', 'lead-warn', phoneBad()); });
+
   const draw = () => { days(); times(); book(); };
   $('day').closest('form').addEventListener('change', e => { if (e.target === $('day')) times(); book(); });
   document.addEventListener('langchange', draw);

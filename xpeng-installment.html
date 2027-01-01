@@ -32,6 +32,7 @@ header { background:#fff; border-bottom:1px solid var(--line); }
 .bar img { display:block; height:18px; }
 .bar div { display:flex; align-items:center; gap:16px; }
 .back { color:var(--ink); text-underline-offset:4px; }
+@media (max-width:600px) { .back { display:none; } }
 main { max-width:1080px; margin:0 auto; padding:28px 20px 48px; }
 h1 { margin:0; font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.35; font-weight:600; }
 .lead { margin:4px 0 24px; color:var(--muted); }
@@ -104,7 +105,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
 <body>
 <header><div class="bar">
   <a href="xpeng-price.html" data-home><img src="images/logo/xpeng-logo-black.svg" alt="XPENG"></a>
-  <div><a class="back" href="xpeng-price.html" data-home><span data-l="lo">ລາຄາລົດ</span><span data-l="en" lang="en">Prices</span></a><button data-lang-switch></button></div>
+  <div><a class="back" href="xpeng-price.html" data-home><span data-l="lo">ລາຄາລົດ</span><span data-l="en" lang="en">Prices</span></a><button data-lang-switch></button><button id="burger"></button></div>
 </div></header>
 <main>
   <h1><span data-l="lo">ຄິດໄລ່ຄ່າງວດ</span><span data-l="en" lang="en">Monthly payment</span></h1>
@@ -141,6 +142,7 @@ dl .all { margin-top:8px; padding-top:12px; border-top:1px solid #ffffff2e; colo
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="xpeng"></script>
 <script src="js/xpeng-stock.js"></script>
+<script src="js/xpeng-menu.js"></script>
 <script>
   // Cars, prices and loan terms all come from xpeng-prices.js; nothing is typed in here.
   const data = window.XPENG_PRICES, loan = data.credit;
