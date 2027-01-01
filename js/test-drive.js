@@ -6,10 +6,11 @@ window.TestDrive = car => {
   const MONTH = ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ', 'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ'];
 
   // The next 30 days by name, starting tomorrow, so nobody mixes up the day and the month.
+  // The showroom is open Monday to Saturday, so Sundays are left out.
   function days() {
     const picked = Math.max($('day').selectedIndex, 0), today = new Date();
-    $('day').replaceChildren(...Array.from({ length: 30 }, (_, i) => {
-      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i + 1);
+    const open = Array.from({ length: 30 }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + i + 1)).filter(d => d.getDay() !== 0);
+    $('day').replaceChildren(...open.map((d, i) => {
       const name = t(`${WEEK[d.getDay()]}, ${d.getDate()} ${MONTH[d.getMonth()]} ${d.getFullYear()}`, d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
       return new Option(name, name, false, i === picked);
     }));
