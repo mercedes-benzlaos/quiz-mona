@@ -246,7 +246,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   <a href="xpeng-price.html" data-home><img src="images/logo/xpeng-logo-black.svg" alt="XPENG"></a>
   <div><button data-lang-switch></button><button id="burger"></button></div>
 </div>
-<ul id="here" hidden>
+<ul id="here" data-title="L03" hidden>
   <li><a href="#choose"><span data-l="lo">ລາຄາ ແລະ ສີ</span><span data-l="en" lang="en">Price and colour</span></a></li>
   <li><a href="#turn"><span data-l="lo">ໝຸນເບິ່ງຮອບຄັນ 360</span><span data-l="en" lang="en">360 view</span></a></li>
   <li><a href="#looks"><span data-l="lo">ອອກແບບ ແລະ ຫ້ອງໂດຍສານ</span><span data-l="en" lang="en">Design and cabin</span></a></li>
@@ -388,7 +388,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 <script src="js/leads.js" data-brand="xpeng"></script>
 <script src="js/test-drive.js?v=4"></script>
 <script src="js/xpeng-stock.js"></script>
-<script src="js/xpeng-menu.js"></script>
+<script src="js/xpeng-menu.js?v=2"></script>
 <script>
   // Prices, colours and versions come from the price sheet and xpeng-prices.js, the rest of the table from xpeng-specs.js.
   const data = window.XPENG_PRICES, specs = window.XPENG_SPECS, XS = window.XpengStock;
@@ -422,7 +422,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
       ['ໄລຍະທາງໄຟຟ້າລ້ວນ', 'Electric-only range', versions.map((v, i) => of('electric')[i] || `${v.range} km`), 'high'],
       ['ອັດຕາເລັ່ງ 0-100 km/h', '0-100 km/h', of('accel'), 'low'],
       ['ສາກໄວ 10-80%', 'Fast charging 10-80%', of('charge')],
-      ...model.compare.map(([lo, en, cells]) => [lo, en, cells, en === 'Generator' ? '' : 'high']),
+      ...model.compare.map(([lo, en, cells]) => [lo, en, cells, ['Generator', 'Wheels'].includes(en) ? '' : 'high']),
       ['ຍາວ x ກວ້າງ x ສູງ', 'Length x width x height', all('4,650 x 1,920 x 1,600 mm')],
       ['ໄລຍະຫ່າງລໍ້ໜ້າ-ຫຼັງ', 'Wheelbase', all('2,850 mm')]
     ];

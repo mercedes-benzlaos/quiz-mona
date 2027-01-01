@@ -183,16 +183,19 @@ button.version[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 
 .folds summary::after { content:''; flex:none; width:18px; height:18px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%2375756e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8.5l6 6 6-6'/%3E%3C/svg%3E"); transition:transform .25s; }
 .folds details[open] summary::after { transform:rotate(180deg); }
 @media (hover:hover) { .folds summary:hover { color:var(--green); } }
-.compare { width:100%; table-layout:fixed; border-collapse:collapse; margin-top:4px; font-size:.9rem; text-align:center; }
-.compare th, .compare td { padding:0 4px; font-weight:400; vertical-align:middle; }
-.compare thead th { padding:10px 4px; font-weight:600; font-size:.85rem; line-height:1.3; }
-.compare tbody { border-top:1px solid #e4e4de; }
-.compare tbody th { padding-top:10px; color:var(--muted); font-size:.85rem; }
-.compare td { padding-top:2px; padding-bottom:10px; font-weight:600; }
-.compare thead .here { background:#f5f8ec; box-shadow:inset 0 -2px var(--green); }
-.compare .yes { color:var(--green); font-size:1.1rem; }
-.compare .no { color:#8a8a84; font-weight:400; }
-.versus p { margin:8px 0 14px; color:var(--muted); font-size:.85rem; }
+/* Which version has what, in the same style as the compare page. Green marks the better figure. */
+.versus .row { display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:6px; }
+.versus h5 { grid-column:1/-1; margin:12px 0 0; font-size:.95rem; line-height:1.4; font-weight:600; text-align:center; }
+.versus .cell, .versus .top div { display:grid; place-items:center; align-content:center; min-height:44px; padding:7px 6px; border-radius:16px; font-size:.95rem; line-height:1.35; text-align:center; overflow-wrap:anywhere; }
+.versus .cell { background:#f4f4f4; color:#45454a; }
+.versus .cell.best { background:#eef2e0; color:#33470c; font-weight:600; }
+.versus .top { position:sticky; top:61px; z-index:2; padding-block:8px; background:#fff; }
+.versus .top div { border:1px solid transparent; }
+.versus .top .here { border-color:var(--ink); }
+.versus .top div { padding-inline:2px; }
+.versus .top b { font-size:min(.95rem,3.55vw); font-weight:600; line-height:1.25; }
+.versus .top span { font-size:.9rem; font-variant-numeric:tabular-nums; }
+.versus p { margin:14px 0; color:var(--muted); font-size:.85rem; }
 .folds ul { margin:0; padding:2px 0 14px; list-style:none; color:var(--muted); font-size:.9rem; }
 .folds li { position:relative; padding:2px 0 2px 24px; }
 .folds li::before { content:''; position:absolute; left:0; top:.5em; width:16px; height:16px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%234f6d17' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.5 3.5L13 5'/%3E%3C/svg%3E"); }
@@ -304,7 +307,7 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="xpeng"></script>
 <script src="js/xpeng-stock.js"></script>
-<script src="js/xpeng-menu.js"></script>
+<script src="js/xpeng-menu.js?v=2"></script>
 <script>
   const data = window.XPENG_PRICES;
   // ?lang=en shows the same page in English. t() holds both texts; tr() looks up text from the price file.
@@ -347,6 +350,15 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
   const PHOTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="M3.5 17l5-4.5 3.5 3 3.5-3.5 5 4.5"/></svg>';
   const CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
   const CALC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg>';
+
+  // Which values in a comparison row are the better ones. Some rows are only different, not better.
+  function better(values, name) {
+    if (['Generator', 'Drive', 'Wheels', 'Seat material'].includes(name)) return [];
+    if (values.includes(true)) return values.includes(false) ? values : [];
+    const n = values.map(x => x === false ? 0 : parseFloat(String(Array.isArray(x) ? x[1] : x).replace(/,/g, '')));
+    const top = Math[/^(0-100|Fast charging 10-80)/.test(name) ? 'min' : 'max'](...n);
+    return n.some(isNaN) || n.every(x => x === top) ? [] : n.map(x => x === top);
+  }
 
   // A quiet row that leads to the car's own page, for models that have one.
   function about(model) {
@@ -450,17 +462,26 @@ footer { position:relative; overflow:hidden; background:var(--ink); color:#fff; 
 
     // Which version has what: only the rows where the versions differ.
     function compareTable(version) {
-      const at = model.versions.indexOf(version);
-      const cell = x => x === true ? mark('✓', t('ມີ', 'Yes'), 'yes') : x === false ? mark('–', t('ບໍ່ມີ', 'No'), 'no') : Array.isArray(x) ? t(...x) : x;
-      const mark = (sign, label, className) => { const s = el('span', { className }, sign); s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); return s; };
-      const here = (c, i) => { if (i === at) c.className = 'here'; return c; };
-      const table = el('table', { className: 'compare' },
-        el('thead', {}, el('tr', {}, ...model.versions.map((v, i) => here(el('th', { scope: 'col' }, v.name), i)))),
-        ...model.compare.map(([lo, en, values]) => el('tbody', {},
-          el('tr', {}, el('th', { scope: 'rowgroup', colSpan: values.length }, t(lo, en))),
-          el('tr', {}, ...values.map((x, i) => here(el('td', {}, cell(x)), i))))));
-      const fold = el('details', { className: 'versus', open: compareOpen }, el('summary', {}, t('ທຽບວ່າລຸ້ນໃດມີຫຍັງ', 'Compare versions'), el('small', {}, t(`${model.versions.length} ລຸ້ນ`, `${model.versions.length} versions`))), table,
-        el('p', {}, t('✓ ມີ, – ບໍ່ມີ. ສະແດງສະເພາະຈຸດທີ່ຕ່າງກັນ.', '✓ yes, – no. Only the differences are shown.')));
+      const word = x => x === true ? '✓' : x === false ? '–' : Array.isArray(x) ? t(...x) : x;
+      const names = (i, n) => model.versions.slice(i, i + n).map(v => v.name).join(', ');
+      const rows = model.compare.map(([lo, en, values]) => {
+        const good = better(values, en), row = el('div', { className: 'row' }, el('h5', {}, t(lo, en)));
+        // Neighbours that say the same share one wide cell.
+        for (let i = 0; i < values.length;) {
+          let n = 1;
+          while (i + n < values.length && word(values[i + n]) === word(values[i])) n++;
+          const c = el('div', { className: good[i] ? 'cell best' : 'cell' }, word(values[i]));
+          if (typeof values[i] === 'boolean') { c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${names(i, n)}: ${values[i] ? t('ມີ', 'Yes') : t('ບໍ່ມີ', 'No')}`); }
+          c.style.gridColumnEnd = `span ${n}`;
+          row.append(c);
+          i += n;
+        }
+        return row;
+      });
+      const head = el('div', { className: 'row top' }, ...model.versions.map(v => el('div', { className: v === version ? 'here' : '' }, el('b', {}, v.name), el('span', {}, v.ask ? ASK : usd(v.price)))));
+      const fold = el('details', { className: 'versus', open: compareOpen }, el('summary', {}, t('ທຽບວ່າລຸ້ນໃດມີຫຍັງ', 'Compare versions'), el('small', {}, t(`${model.versions.length} ລຸ້ນ`, `${model.versions.length} versions`))), head, ...rows,
+        el('p', {}, t('ສີຂຽວແມ່ນຄ່າທີ່ດີກວ່າ. ✓ ມີ, – ບໍ່ມີ. ສະແດງສະເພາະຈຸດທີ່ຕ່າງກັນ.', 'Green marks the better figure. ✓ yes, – no. Only the differences are shown.')));
+      fold.style.setProperty('--n', model.versions.length);
       fold.addEventListener('toggle', () => { compareOpen = fold.open; });
       return fold;
     }
