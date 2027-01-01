@@ -1,4 +1,4 @@
-// Runs the pages of single models (l03.html, gx.html, mona.html). Each page sets window.MODEL_PAGE first:
+// Runs the pages of single models (l03.html, gx.html, mona.html, x9.html). Each page sets window.MODEL_PAGE first:
 //   photos   the model in xpeng-prices.js        color   colour shown first
 //   facts    the three big figures               rows    the comparison table, as [Lao, English, cells, 'high' | 'low' | '']
 //   versus   the car to compare with, as in xpeng-compare.html?cars=
@@ -9,7 +9,7 @@
   const swatch = {
     'Arctic White': '#eef0f2', 'Polar Black': '#15171b', 'Rock Gray': '#a39a97', 'Phantom Purple': '#6b5a78',
     'Mount Everest White': '#f1f2f3', 'Danxiahong': '#5f4155', 'Fjord Gray': '#4a4e59', 'Cloud Desert Gold (Matte)': '#8f857a', 'Kunlun Cloud Realm': 'linear-gradient(155deg,#d5d8dc 49.5%,#2c3044 50.5%)',
-    'Nebula White': '#eceef0', 'Midnight Black': '#17191c', 'Star Beige': '#c4aa9c', 'Avocado Green': '#b3c069', 'Stellar Purple': '#8d7a92', 'Yingluo Pink': '#c17f96'
+    'Nebula White': '#eceef0', 'Matte Gray': '#54575c', 'Midnight Black': '#17191c', 'Star Beige': '#c4aa9c', 'Avocado Green': '#b3c069', 'Stellar Purple': '#8d7a92', 'Yingluo Pink': '#c17f96'
   };
   const $ = id => document.getElementById(id);
   const t = (lo, en) => document.documentElement.lang === 'en' ? en : lo;
@@ -109,7 +109,7 @@
     document.querySelectorAll('[data-home]').forEach(a => { a.href = `xpeng-price.html?lang=${t('lo', 'en')}${a.dataset.home}`; });
   }
 
-  if ($('day')) TestDrive(() => `XPENG ${model.name}`);
+  if ($('day')) TestDrive(() => `XPENG ${model.name.replace('New ', '')}`);
   // Pictures: the buttons jump to a group, and follow along when the visitor swipes.
   const track = $('track'), slides = [...track.children], groups = [...$('groups').children];
   const left = i => slides[i].offsetLeft - slides[0].offsetLeft;
