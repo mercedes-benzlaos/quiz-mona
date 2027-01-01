@@ -119,11 +119,26 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 .dot { display:inline-block; width:18px; height:18px; margin-right:8px; border:1px solid #fff; border-radius:50%; background:#55525a; vertical-align:-3px; }
 
 /* Swipe through the pictures */
-#looks { padding-bottom:72px; }
+.head { padding-inline:16px; }
 .rail { position:relative; margin-top:28px; }
-#track { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; padding-inline:max(0px,calc(50vw - 560px)); scroll-padding-inline:max(0px,calc(50vw - 560px)); }
+#track { --h:clamp(400px,30vw,640px); display:flex; gap:10px; height:var(--h); overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; overscroll-behavior-x:contain; padding-inline:16px; scroll-padding-inline:16px; }
 #track::-webkit-scrollbar { display:none; }
-#track .pic { flex:0 0 min(88vw,720px); aspect-ratio:4/3; scroll-snap-align:start; }
+/* Three shapes: a wide picture, an upright one, and two small ones on top of each other. */
+#track > * { flex:none; scroll-snap-align:start; }
+#track .big { width:min(calc(var(--h)*1.34),88vw); }
+#track .tall { width:min(calc(var(--h)*.94),78vw); }
+.two-up { display:grid; grid-template-rows:1fr 1fr; gap:10px; width:min(calc(var(--h)*.72),74vw); }
+.two-up .pic { min-height:0; }
+#track figcaption { padding:0 20px 18px; text-align:left; text-wrap:pretty; line-height:1.5; }
+@media (min-width:900px) {
+  .head { display:flex; align-items:center; justify-content:space-between; gap:24px; padding-inline:40px; }
+  .head h2 { font-size:clamp(1.7rem,2.6vw,2.6rem); text-align:left; }
+  .head .seg { flex:none; margin:0; }
+  #track { gap:18px; padding-inline:40px; scroll-padding-inline:40px; }
+  .two-up { gap:18px; }
+  #track figcaption { padding:0 28px 24px; }
+  .two-up figcaption { padding:0 20px 16px !important; }
+}
 .arrow { position:absolute; z-index:2; top:calc(50% - 26px); display:grid; place-items:center; width:52px; height:52px; border:0; border-radius:50%; background:#0006; color:#fff; cursor:pointer; }
 .arrow:hover { background:#000b; }
 .arrow:disabled { display:none; }
@@ -225,21 +240,23 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 
 <figure class="pic wide"><img src="images/models/l03-seats.jpg" alt="" width="1400" height="698" loading="lazy"><figcaption><b><i class="dot"></i><span data-l="lo">ເບາະສີ Gris Graphite</span><span data-l="en" lang="en">Gris Graphite interior</span></b></figcaption></figure>
 
-<section id="looks">
-  <div class="wrap"><h2><span data-l="lo">ອອກແບບ, ສະບາຍ ແລະ ໃຊ້ງານໄດ້ຫຼາຍແບບ</span><span data-l="en" lang="en">Design, comfort and versatility</span></h2>
+<section id="looks" data-clear>
+  <div class="head"><h2><span data-l="lo">ອອກແບບ, ສະບາຍ ແລະ ໃຊ້ງານໄດ້ຫຼາຍແບບ</span><span data-l="en" lang="en">Design, comfort and versatility</span></h2>
   <div class="seg" id="groups"><button type="button"><span data-l="lo">ພາຍນອກ</span><span data-l="en" lang="en">Exterior</span></button><button type="button"><span data-l="lo">ພາຍໃນ</span><span data-l="en" lang="en">Interior</span></button><button type="button"><span data-l="lo">ໃຊ້ງານ</span><span data-l="en" lang="en">Utility</span></button></div></div>
   <div class="rail"><div id="track" tabindex="0">
-    <figure class="pic" data-group="0"><img src="images/models/l03-front.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ໄຟໜ້າ LED</span><span data-l="en" lang="en">LED headlights</span></b><span data-l="lo">ໜ້າລົດລຽບ, ເສັ້ນສາຍແບບລົດສະປອດ</span><span data-l="en" lang="en">A clean nose with sporty lines</span></figcaption></figure>
-    <figure class="pic" data-group="0"><img src="images/models/l03-door.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ປະຕູບໍ່ມີຂອບແກ້ວ</span><span data-l="en" lang="en">Frameless doors</span></b></figcaption></figure>
-    <figure class="pic" data-group="0"><img src="images/models/l03-rear.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ໄຟທ້າຍຍາວເຕັມຄັນ</span><span data-l="en" lang="en">Full-width tail light</span></b></figcaption></figure>
-    <figure class="pic" data-group="0"><img src="images/models/l03-wheel.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ</span><span data-l="en" lang="en">20-inch wheels, yellow calipers</span></b><span data-l="lo">ໃນລຸ້ນ Long Range Ultra</span><span data-l="en" lang="en">On the Long Range Ultra</span></figcaption></figure>
-    <figure class="pic" data-group="1"><img src="images/models/l03-screen.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ຈໍກາງ 15.6 ນິ້ວ</span><span data-l="en" lang="en">15.6-inch centre screen</span></b><span data-l="lo">ໃຊ້ Apple CarPlay ແລະ Android Auto ໄດ້</span><span data-l="en" lang="en">With Apple CarPlay and Android Auto</span></figcaption></figure>
-    <figure class="pic" data-group="1"><img src="images/models/l03-hud.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ຈໍສະທ້ອນແກ້ວໜ້າ (HUD) 26.8 ນິ້ວ</span><span data-l="en" lang="en">26.8-inch head-up display</span></b><span data-l="lo">ພ້ອມຈໍຄົນຂັບ 8.88 ນິ້ວ</span><span data-l="en" lang="en">Plus an 8.88-inch driver display</span></figcaption></figure>
-    <figure class="pic" data-group="1"><img src="images/models/l03-cabin.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ເບາະໜ້າລົມເຢັນ</span><span data-l="en" lang="en">Ventilated front seats</span></b><span data-l="lo">ປັບໄຟຟ້າ ແລະ ຈື່ຕຳແໜ່ງນັ່ງ</span><span data-l="en" lang="en">Power adjustment with memory</span></figcaption></figure>
-    <figure class="pic" data-group="1"><img src="images/models/l03-roof.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ຫຼັງຄາແກ້ວພາໂນຣາມາ</span><span data-l="en" lang="en">Panoramic glass roof</span></b></figcaption></figure>
-    <figure class="pic" data-group="2"><img src="images/models/l03-tailgate.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ປະຕູທ້າຍໄຟຟ້າ</span><span data-l="en" lang="en">Powered tailgate</span></b></figcaption></figure>
-    <figure class="pic" data-group="2"><img src="images/models/l03-fold.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ເບາະຫຼັງພັບແຍກ 40:20:40</span><span data-l="en" lang="en">Rear seats fold 40:20:40</span></b><span data-l="lo">ໃສ່ເຄື່ອງຍາວໄດ້ ໂດຍຍັງນັ່ງຫຼັງໄດ້</span><span data-l="en" lang="en">Carry long items and still seat people</span></figcaption></figure>
-    <figure class="pic" data-group="2"><img src="images/models/l03-drawer.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ລິ້ນຊັກເກັບເຄື່ອງໃຕ້ເບາະ</span><span data-l="en" lang="en">Drawer under the rear seat</span></b></figcaption></figure>
+    <figure class="pic big" data-group="0"><img src="images/models/l03-front.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ໄຟໜ້າ LED ແລະ ໜ້າລົດລຽບແບບລົດສະປອດ</span><span data-l="en" lang="en">LED headlights and a clean, sporty nose</span></figcaption></figure>
+    <figure class="pic tall" data-group="0"><img src="images/models/l03-door.jpg" alt="" width="1000" height="746" loading="lazy" style="object-position:60% 50%"><figcaption><span data-l="lo">ປະຕູບໍ່ມີຂອບແກ້ວ</span><span data-l="en" lang="en">Frameless doors</span></figcaption></figure>
+    <div class="two-up" data-group="0"><figure class="pic"><img src="images/models/l03-side.jpg" alt="" width="1200" height="895" loading="lazy"><figcaption><span data-l="lo">ເສັ້ນຫຼັງຄາລາດລົງແບບ Coupe</span><span data-l="en" lang="en">Sloping coupe roofline</span></figcaption></figure><figure class="pic"><img src="images/models/l03-rear.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ໄຟທ້າຍຍາວເຕັມຄັນ</span><span data-l="en" lang="en">Full-width tail light</span></figcaption></figure></div>
+    <figure class="pic tall" data-group="0"><img src="images/models/l03-wheel.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ລໍ້ 20 ນິ້ວ ແລະ ກ້າມເບຣກສີເຫຼືອງ ໃນລຸ້ນ Long Range Ultra</span><span data-l="en" lang="en">20-inch wheels and yellow calipers on the Long Range Ultra</span></figcaption></figure>
+    <figure class="pic big" data-group="1"><img src="images/models/l03-screen.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຈໍກາງ 15.6 ນິ້ວ, ໃຊ້ Apple CarPlay ແລະ Android Auto ໄດ້</span><span data-l="en" lang="en">15.6-inch centre screen with Apple CarPlay and Android Auto</span></figcaption></figure>
+    <div class="two-up" data-group="1"><figure class="pic"><img src="images/models/l03-hud.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຈໍສະທ້ອນແກ້ວໜ້າ (HUD) 26.8 ນິ້ວ</span><span data-l="en" lang="en">26.8-inch head-up display</span></figcaption></figure><figure class="pic"><img src="images/models/l03-light.jpg" alt="" width="1000" height="667" loading="lazy"><figcaption><span data-l="lo">ໄຟຕົບແຕ່ງພາຍໃນ 256 ສີ</span><span data-l="en" lang="en">256-colour ambient light</span></figcaption></figure></div>
+    <figure class="pic tall" data-group="1"><img src="images/models/l03-vent.jpg" alt="" width="900" height="948" loading="lazy"><figcaption><span data-l="lo">ເບາະໜ້າລົມເຢັນ, ປັບໄຟຟ້າ ແລະ ຈື່ຕຳແໜ່ງນັ່ງ</span><span data-l="en" lang="en">Ventilated front seats with power adjustment and memory</span></figcaption></figure>
+    <figure class="pic tall" data-group="1"><img src="images/models/l03-roof.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ຫຼັງຄາແກ້ວພາໂນຣາມາ</span><span data-l="en" lang="en">Panoramic glass roof</span></figcaption></figure>
+    <figure class="pic big" data-group="2"><img src="images/models/l03-tailgate.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ປະຕູທ້າຍໄຟຟ້າ</span><span data-l="en" lang="en">Powered tailgate</span></figcaption></figure>
+    <figure class="pic big" data-group="2"><img src="images/models/l03-fold.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ເບາະຫຼັງພັບແຍກ 40:20:40, ໃສ່ເຄື່ອງຍາວໄດ້ໂດຍຍັງນັ່ງຫຼັງໄດ້</span><span data-l="en" lang="en">Rear seats fold 40:20:40, so long items and passengers fit together</span></figcaption></figure>
+    <div class="two-up" data-group="2"><figure class="pic"><img src="images/models/l03-frunk.jpg" alt="" width="1000" height="667" loading="lazy"><figcaption><span data-l="lo">ບ່ອນເກັບເຄື່ອງດ້ານໜ້າ 102 ລິດ (ລຸ້ນໄຟຟ້າລ້ວນ)</span><span data-l="en" lang="en">102 L front trunk (fully electric versions)</span></figcaption></figure><figure class="pic"><img src="images/models/l03-drawer.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><span data-l="lo">ລິ້ນຊັກໃຕ້ເບາະຫຼັງ 10 ລິດ</span><span data-l="en" lang="en">10 L drawer under the rear seat</span></figcaption></figure></div>
+    <figure class="pic tall" data-group="2"><img src="images/models/l03-boot.jpg" alt="" width="900" height="948" loading="lazy" style="object-position:50% 70%"><figcaption><span data-l="lo">ບ່ອນໃສ່ເຄື່ອງທ້າຍລົດ 539 ລິດ (ລຸ້ນໄຟຟ້າລ້ວນ)</span><span data-l="en" lang="en">539 L boot (fully electric versions)</span></figcaption></figure>
+    <figure class="pic tall" data-group="2"><img src="images/models/l03-mount.jpg" alt="" width="900" height="948" loading="lazy"><figcaption><span data-l="lo">ຈຸດຍຶດອຸປະກອນເສີມ ຂະໜາດ 1/4 ນິ້ວ</span><span data-l="en" lang="en">1/4-inch mounting points for accessories</span></figcaption></figure>
   </div><button type="button" class="arrow" id="prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="arrow" id="next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
 </section>
 
