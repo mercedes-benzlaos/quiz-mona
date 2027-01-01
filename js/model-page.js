@@ -119,7 +119,7 @@
     if (!seatTouched) seat = (XS.knowsSeats && seatList.find(i => XS.hasSeat(model, version, color, i))) || seatList.find(i => i.name === page.seat) || seatList[0];
     $('seats').hidden = !seat;
     if (seat) {
-      seatPhoto(`images/models/${seat.image}.jpg`);
+      seatPhoto(`images/models/${model.photos}/${seat.image}.jpg`);
       $('seat').alt = t(`ພາຍໃນ XPENG ${model.name}, ເບາະ ${seat.name}`, `XPENG ${model.name} interior, ${seat.name} seats`);
       // The buttons stay in place between colours, so that they can move. A single colour is only named.
       const box = $('seat-colors'), names = seatList.map(i => i.name).join();
@@ -156,7 +156,7 @@
   new IntersectionObserver((seen, eye) => {
     if (!seen.some(s => s.isIntersecting)) return;
     eye.disconnect();
-    [model, ...versions].flatMap(x => x.interiors || []).forEach(i => { new Image().src = `images/models/${i.image}.jpg`; });
+    [model, ...versions].flatMap(x => x.interiors || []).forEach(i => { new Image().src = `images/models/${model.photos}/${i.image}.jpg`; });
   }, { rootMargin: '300px' }).observe($('seats'));
   if ($('day')) TestDrive(() => `XPENG ${model.name.replace('New ', '')}`);
   // Pictures: the buttons jump to a group, and follow along when the visitor swipes.
@@ -239,7 +239,7 @@
     }
     async function load(n) {
       const i = new Image();
-      i.src = `images/models/${model.photos}-spin/${String(n).padStart(2, '0')}.webp`;
+      i.src = `images/models/${model.photos}/spin/${String(n).padStart(2, '0')}.webp`;
       try {
         await i.decode();
         views[n] = self.createImageBitmap ? await createImageBitmap(i, { resizeWidth: spin.width, resizeHeight: spin.height, resizeQuality: 'high' }).catch(() => i) : i;

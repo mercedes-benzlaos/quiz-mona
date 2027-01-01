@@ -106,12 +106,12 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   <img src="images/logo/xpeng-logo-white.svg" alt="XPENG Laos">
   <nav><a class="tel" id="tel"></a><a href="https://www.facebook.com/profile.php?id=61556746001180" target="_blank" rel="noopener">Facebook</a><a href="xpeng-price.html" data-home><span data-l="lo">ລາຄາທຸກລຸ້ນ</span><span data-l="en" lang="en">All prices</span></a></nav>
 </div></footer>
-<script src="js/xpeng-prices.js?v=41"></script>
+<script src="js/xpeng-prices.js?v=42"></script>
 <script src="js/register-config.js"></script>
 <script src="js/register-core.js"></script>
 <script src="js/leads.js" data-brand="xpeng"></script>
 <script src="js/test-drive.js?v=5"></script>
-<script src="js/xpeng-menu.js?v=2"></script>
+<script src="js/xpeng-menu.js?v=3"></script>
 <script>
   // Cars come from xpeng-prices.js: every model with testDrive. ?model=g6 picks one in advance.
   const data = window.XPENG_PRICES, cars = data.models.filter(m => m.testDrive);
@@ -121,7 +121,7 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
     const card = document.createElement('label');
     const pick = Object.assign(document.createElement('input'), { type: 'radio', name: 'car', value: `XPENG ${label(m)}` });
     pick.defaultChecked = m === first;
-    card.append(Object.assign(document.createElement('img'), { src: `images/cars/${m.side}.jpg`, alt: '', width: 700, height: 300 }), label(m), pick);
+    card.append(Object.assign(document.createElement('img'), { src: `images/cars/side/${m.side}.jpg`, alt: '', width: 700, height: 300 }), label(m), pick);
     return card;
   }));
   TestDrive(() => document.querySelector('[name=car]:checked').value);

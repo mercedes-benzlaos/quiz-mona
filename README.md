@@ -33,13 +33,19 @@
 | ໂຟນເດີ | ຂ້າງໃນ |
 |---|---|
 | `js/` | ຂໍ້ມູນລາຄາ ແລະ ໂຄດທີ່ຫຼາຍໜ້າໃຊ້ຮ່ວມກັນ |
-| `images/cars/` | ຮູບລົດ, ເບາະ ແລະ ລໍ້ XPENG |
+| `css/` | ການອອກແບບຂອງໜ້າລົດສະເພາະລຸ້ນ |
+| `images/cars/` | ຮູບລົດ XPENG ແຕ່ລະສີ |
+| `images/cars/side/` | ຮູບລົດດ້ານຂ້າງໃນເມນູ |
+| `images/cars/seats/` | ຮູບເບາະໃນໜ້າລາຄາ |
+| `images/cars/wheels/` | ຮູບລໍ້ |
 | `images/benz/` | ຮູບລົດ ແລະ ຊື່ລຸ້ນ Mercedes-Benz |
-| `images/models/` | ຮູບໃນໜ້າລົດສະເພາະລຸ້ນ |
+| `images/models/<ລຸ້ນ>/` | ຮູບໃນໜ້າລົດຂອງລຸ້ນນັ້ນ: `l03`, `gx`, `g6`, `g9`, `x9`, `m03`, `p7`, `next-p7` |
+| `images/models/<ລຸ້ນ>/spin/` | ຮູບ 360 ຂອງລຸ້ນນັ້ນ (72 ຮູບ) |
+| `images/banners/` | ຮູບໃຫຍ່ໃນໜ້າລາຄາ |
 | `images/quiz/` | ຮູບພື້ນຫຼັງໃນເກມ |
 | `images/thumbs/` | ຮູບນ້ອຍໃນໜ້າຫຼັກ ແລະ ໜ້າເລືອກເກມ |
 | `images/share/` | ຮູບທີ່ຂຶ້ນເວລາແຊຣ໌ລິ້ງ |
-| `images/logo/` | ໂລໂກ້ |
+| `images/logo/` | ໂລໂກ້ ແລະ ປຸ່ມ App Store, Google Play |
 
 ## ຢ່າແຕະ
 

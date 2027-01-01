@@ -66,7 +66,7 @@
   const car = m => {
     const a = m.page ? to(m.page.replace('.html', ''), '') : to('xpeng-price', '', '#' + m.photos);
     a.className = 'car';
-    a.append(el('img', { src: `images/cars/${m.side}.jpg`, alt: '', width: 700, height: 300 }),
+    a.append(el('img', { src: `images/cars/side/${m.side}.jpg`, alt: '', width: 700, height: 300 }),
       el('div', {}, el('b', {}, m.name, ...(m.banner ? [el('sup', {}, 'NEW')] : [])), el('span', {}, t('ລາຍລະອຽດ', 'Learn more'))));
     return a;
   };
