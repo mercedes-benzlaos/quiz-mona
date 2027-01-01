@@ -106,7 +106,6 @@
       if ($('seat').getAttribute('src') !== src) $('seat').src = src;
       $('seat').alt = t(`ພາຍໃນ XPENG ${model.name}, ເບາະ ${seat.name}`, `XPENG ${model.name} interior, ${seat.name} seats`);
       $('seat-name').textContent = seat.name;
-      $('seat-colors').hidden = seatList.length < 2;
       keep($('seat-colors'), seatList.map(i => {
         const b = option({ title: i.name }, i === seat, () => { seat = i; seatTouched = true; });
         b.style.setProperty('--c', i.color); b.setAttribute('aria-label', i.name);
