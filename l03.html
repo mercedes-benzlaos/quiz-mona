@@ -173,14 +173,22 @@ header { position:sticky; top:0; z-index:6; background:#fff; }
 .center { margin-top:22px; text-align:center; }
 @media (min-width:760px) { .card { padding:28px 32px; } .row { grid-template-columns:1.1fr repeat(3,1fr); gap:12px; align-items:center; margin-top:12px; } .row h3 { grid-column:1; margin:0; text-align:left; font-size:1.05rem; font-weight:400; } .top { margin:0 -32px; padding-inline:32px; } .top > :first-child { grid-column:2; } .top b { font-size:1.1rem; } .cell { min-height:52px; border-radius:26px; } }
 
-#air { padding-bottom:0; }
-#air .film { margin-top:28px; background:#120c18; }
-#air .film::after { display:none; }
-#air .film picture img { height:auto; min-height:0; aspect-ratio:16/9; max-height:calc(100vh - 64px); object-fit:cover; object-position:50% 70%; }
-#air .stop { top:14px; bottom:auto; }
+/* A picture or film across the whole screen, with the title on top of it. */
+.full { position:relative; padding:0; background:#0c0a0c; color:#fff; text-align:center; isolation:isolate; overflow:hidden; }
+.full picture { display:block; }
+.full picture img, .full .film picture img { display:block; width:100%; height:auto; min-height:0; aspect-ratio:4/5; max-height:none; object-fit:cover; }
+#air picture img { aspect-ratio:1/1; object-position:50% 70%; }
+.full::after { content:''; position:absolute; inset:0 0 40%; z-index:0; background:linear-gradient(#0a0810cc,#0a081080 50%,#0a081000); pointer-events:none; }
+.full .film { position:static; }
+.full .film::after { display:none; }
+.full .text { position:absolute; z-index:1; top:clamp(28px,11vh,110px); left:16px; right:16px; }
+.full h2 { font-size:clamp(2.2rem,5.6vw,5.5rem); line-height:1.3; letter-spacing:-.01em; }
+.full .sub { margin-top:6px; color:#fff; font-size:clamp(1.05rem,1.5vw,1.35rem); }
+.full .stop { z-index:2; bottom:14px; }
+@media (min-width:760px) { .full picture img, .full .film picture img, #air picture img { aspect-ratio:auto; height:min(calc(100vh - 64px),56vw); } .full .stop { bottom:24px; } }
+@media (max-width:759px) { .full .text { top:30px; } }
 .stack { display:grid; gap:16px; margin-top:28px; }
 .stack .pic { aspect-ratio:8/7; }
-#charge .pic { margin-top:28px; }
 @media (min-width:760px) { .stack { grid-template-columns:1fr 1fr; } .stack .pic { aspect-ratio:4/3; } }
 
 /* Two shortcuts on the edge of the screen; they step aside where they would cover something. */
@@ -214,7 +222,7 @@ footer a { padding:8px 0; color:#fff; text-decoration:none; }
 footer a:hover { text-decoration:underline; text-underline-offset:4px; }
 footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums; }
 :focus-visible { outline:3px solid #6d9427; outline-offset:2px; }
-@media (max-width:374px) { .bar img { height:15px; } .facts dt { font-size:.8rem; } .btn { gap:6px; font-size:.95rem; } .card { padding-inline:8px; } .top { margin-inline:-8px; padding-inline:8px; } .cell, .top b, .top span { font-size:.87rem; } #versions button { font-size:.85rem; } #looks .seg button { padding-inline:14px; } }
+@media (max-width:374px) { .full h2 { font-size:1.9rem; } .bar img { height:15px; } .facts dt { font-size:.8rem; } .btn { gap:6px; font-size:.95rem; } .card { padding-inline:8px; } .top { margin-inline:-8px; padding-inline:8px; } .cell, .top b, .top span { font-size:.87rem; } #versions button { font-size:.85rem; } #looks .seg button { padding-inline:14px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn, #side, #burger i::before, #burger i::after { transition:none; } }
 </style>
 </head>
@@ -257,6 +265,11 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
 
 <figure class="pic wide"><img src="images/models/l03-seats.jpg" alt="" width="1400" height="698" loading="lazy"><figcaption><b><i class="dot"></i><span data-l="lo">ເບາະສີ Gris Graphite</span><span data-l="en" lang="en">Gris Graphite interior</span></b></figcaption></figure>
 
+<section id="air" class="full" data-clear>
+  <div class="film" data-film="9a38d4046d9140609ae26ed51a6a90a6"><picture><img src="images/models/l03-side.jpg" alt="" width="1200" height="895" loading="lazy"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><span data-l="lo">ຫຼິ້ນວິດີໂອ</span><span data-l="en" lang="en">Play film</span></span></button></div>
+  <div class="text"><h2><span data-l="lo">Cd 0.228, ລູ່ລົມ</span><span data-l="en" lang="en">Cd 0.228, low drag</span></h2><p class="sub"><span data-l="lo">ງຽບກວ່າ ແລະ ປະຢັດໄຟກວ່າ</span><span data-l="en" lang="en">Quieter and more efficient</span></p></div>
+</section>
+
 <section id="looks" data-clear>
   <div class="head"><h2><span data-l="lo">ອອກແບບ, ສະບາຍ ແລະ ໃຊ້ງານໄດ້ຫຼາຍແບບ</span><span data-l="en" lang="en">Design, comfort and versatility</span></h2>
   <div class="seg" id="groups"><button type="button"><span data-l="lo">ພາຍນອກ</span><span data-l="en" lang="en">Exterior</span></button><button type="button"><span data-l="lo">ພາຍໃນ</span><span data-l="en" lang="en">Interior</span></button><button type="button"><span data-l="lo">ໃຊ້ງານ</span><span data-l="en" lang="en">Utility</span></button></div></div>
@@ -277,10 +290,10 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   </div><button type="button" class="arrow" id="prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="arrow" id="next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
 </section>
 
-<section id="air">
-  <div class="wrap"><h2><span data-l="lo">ລູ່ລົມ Cd 0.228</span><span data-l="en" lang="en">Slippery shape, Cd 0.228</span></h2>
-  <p class="sub"><span data-l="lo">ລົມໄຫຼຜ່ານໂຕລົດໄດ້ດີ, ຈຶ່ງງຽບກວ່າ ແລະ ປະຢັດໄຟກວ່າ.</span><span data-l="en" lang="en">Air flows past with less resistance, for a quieter drive that uses less energy.</span></p></div>
-  <div class="film" data-film="9a38d4046d9140609ae26ed51a6a90a6"><picture><img src="images/models/l03-side.jpg" alt="" width="1200" height="895" loading="lazy"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" class="stop" hidden><svg class="hold" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span><span data-l="lo">ຫຼິ້ນວິດີໂອ</span><span data-l="en" lang="en">Play film</span></span></button></div>
+
+<section id="cabin" class="full">
+  <picture><source media="(min-width:760px)" srcset="images/models/l03-cabin-wide.jpg"><img src="images/models/l03-cabin-tall.jpg" alt="" width="970" height="1203" loading="lazy"></picture>
+  <div class="text"><h2><span data-l="lo">ຫ້ອງໂດຍສານໂອບອ້ອມ</span><span data-l="en" lang="en">Wraparound cabin</span></h2><p class="sub"><span data-l="lo">ຈໍກາງ 15.6 ນິ້ວ ແລະ ໄຟຕົບແຕ່ງ 256 ສີ</span><span data-l="en" lang="en">15.6-inch screen, 256 light colours</span></p></div>
 </section>
 
 <section id="specs" class="grey" data-clear><div class="wrap">
@@ -290,13 +303,12 @@ footer .tel { color:#beff55; font-weight:600; font-variant-numeric:tabular-nums;
   <p class="center"><a class="btn" id="versus"><span data-l="lo">ທຽບກັບລຸ້ນອື່ນ</span><span data-l="en" lang="en">Compare with other models</span></a></p>
 </div></section>
 
-<section id="charge"><div class="wrap">
-  <h2><span data-l="lo">ສາກໄວ 20 ນາທີ</span><span data-l="en" lang="en">Fast charging in 20 minutes</span></h2>
-  <p class="sub"><span data-l="lo">Standard Range ແລະ Long Range Ultra ສາກ 10-80% ໃນ 20 ນາທີ ດ້ວຍຫົວສາກ CCS2.</span><span data-l="en" lang="en">Standard Range and Long Range Ultra charge from 10 to 80% in 20 minutes through a CCS2 port.</span></p>
-  <figure class="pic wide"><img src="images/models/l03-charge.jpg" alt="" width="1000" height="746" loading="lazy" style="object-position:50% 70%"></figure>
-</div></section>
+<section id="charge" class="full">
+  <picture><source media="(min-width:760px)" srcset="images/models/l03-charge-wide.jpg"><img src="images/models/l03-charge.jpg" alt="" width="1000" height="746" loading="lazy" style="object-position:50% 70%"></picture>
+  <div class="text"><h2><span data-l="lo">ສາກໄວ 20 ນາທີ</span><span data-l="en" lang="en">Fast charging in 20 minutes</span></h2><p class="sub"><span data-l="lo">Standard Range ແລະ Long Range Ultra ສາກ 10-80% ດ້ວຍຫົວສາກ CCS2</span><span data-l="en" lang="en">Standard Range and Long Range Ultra, 10 to 80% through CCS2</span></p></div>
+</section>
 
-<section id="safety" style="padding-top:0"><div class="wrap">
+<section id="safety" data-clear><div class="wrap">
   <h2><span data-l="lo">ປອດໄພທຸກການເດີນທາງ</span><span data-l="en" lang="en">Safety on every trip</span></h2>
   <div class="stack">
     <figure class="pic"><img src="images/models/l03-body.jpg" alt="" width="1000" height="746" loading="lazy"><figcaption><b><span data-l="lo">ໂຄງລົດເຫຼັກກ້າຄວາມແຂງສູງ</span><span data-l="en" lang="en">High-strength steel body</span></b></figcaption></figure>
