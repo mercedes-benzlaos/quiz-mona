@@ -261,10 +261,10 @@ window.XPENG_PRICES = {
     'ຄວບຄຸມຄວາມໄວຕາມລົດຄັນໜ້າ ແລະ ຊ່ວຍປ່ຽນເລນ': 'Adaptive cruise control and lane change assist',
     'ແບັດເຕີຣີ 66 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ': '66 kWh battery, fast charging 10-80% in 20 minutes',
     'ແບັດເຕີຣີ 87.5 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ': '87.5 kWh battery, fast charging 10-80% in 20 minutes',
-    'ແບັດເຕີຣີ 98 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ': '98 kWh battery, fast charging 10-80% in 20 minutes',
+    'ແບັດເຕີຣີ 92.2 kWh, ສາກໄວ 10-80% ໃນ 12 ນາທີ': '92.2 kWh battery, fast charging 10-80% in 12 minutes',
     'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.2 ວິນາທີ': '0-100 km/h in 6.2 seconds',
     'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 4.0 ວິນາທີ': 'All-wheel drive, 0-100 km/h in 4.0 seconds',
-    'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 3.9 ວິນາທີ': 'All-wheel drive, 0-100 km/h in 3.9 seconds',
+    'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 4.2 ວິນາທີ': 'All-wheel drive, 0-100 km/h in 4.2 seconds',
     'ລໍ້ 20 ນິ້ວ': '20-inch wheels',
     'ລໍ້ 21 ນິ້ວ': '21-inch wheels',
     'ເບາະໜ້າລົມເຢັນ, ເບາະໜ້າ ແລະ ຫຼັງມີລະບົບອຸ່ນ': 'Ventilated front seats, heated front and rear seats',
@@ -317,7 +317,7 @@ window.XPENG_PRICES = {
         includes: ['ແບັດເຕີຣີ 58.2 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 7.5 ວິນາທີ', 'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)', 'ລໍ້ 18 ນິ້ວ', 'ລຳໂພງ 11 ໜ່ວຍ', ...L03_INCLUDES] },
       { name: 'REEV Long Range', stock: 'L03|REEV Long Range', photos: 'l03-aero', price: 38800, range: 1017, test: 'WLTP', plug: 'CCS2', erev: true, colors: ['Arctic White', 'Polar Black', 'Rock Gray'],
         includes: ['ໄລຍະທາງໄຟຟ້າລ້ວນ 215 km (WLTP)', 'ເຄື່ອງປັ່ນໄຟ 1.5 L, ແບັດເຕີຣີ 37.2 kWh', 'ລໍ້ 18 ນິ້ວ', 'ລຳໂພງ 11 ໜ່ວຍ', ...L03_INCLUDES] },
-      { name: 'Long Range Ultra', stock: 'L03|Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'],
+      { name: 'Long Range Ultra', stock: 'L03|Long Range Ultra', photos: 'l03-ultra', price: 43800, range: 480, test: 'WLTP', plug: 'CCS2', colors: ['Arctic White', 'Polar Black', 'Rock Gray', 'Phantom Purple'],
         includes: ['ແບັດເຕີຣີ 71.1 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ອັດຕາເລັ່ງ 0-100 km/h ໃນ 6.6 ວິນາທີ', 'ຈ່າຍໄຟອອກໃຊ້ນອກລົດໄດ້ (V2L)', 'ລໍ້ 20 ນິ້ວ, ກ້າມເບຣກສີເຫຼືອງ', 'ລຳໂພງ XOPERA 20 ໜ່ວຍ', 'ເບາະໜ້າມີລະບົບນວດ', 'ຊິບ Turing AI 3 ໂຕ', 'ປ່ຽນເລນອັດຕະໂນມັດ', 'ລະບົບຫຼຸດສຽງລົບກວນ', ...L03_INCLUDES] }
     ] },
     { name: 'GX', type: 'SUV', stockColors: { 'Mount Everest White': ['Moon White'], 'Danxiahong': ['Red Cloud Glow'], 'Cloud Desert Gold (Matte)': ['Yunmo Gold Matte'] }, interiors: [{ name: 'Lin Wuzi', image: 'seat-gx-lin-wuzi', color: '#5e424d' }, { name: 'Dawn White', image: 'seat-gx-dawn-white', color: '#d3d2cf' }, { name: 'Platinum Brown', image: 'seat-gx-platinum-brown', color: '#ad8559' }], photos: 'gx', side: 'side-gx', banner: 'cars/new-gx.jpg', compare: [
@@ -401,10 +401,10 @@ window.XPENG_PRICES = {
         includes: ['ແບັດເຕີຣີ 87.5 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ', 'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 4.0 ວິນາທີ', ...G6_INCLUDES] }
     ] },
     { name: 'G9', type: 'SUV', ready: true, stockColors: { 'Black Edition': ['Midnight Black'] }, interiors: [{ name: 'Black Nappa Leather', image: 'seat-g9-black-nappa', color: '#2b2b2e' }], photos: 'g9', side: 'side-g9', versions: [
-      { name: 'Performance', stock: 'G9|680 AWD Max', price: 74300, range: 520, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'],
+      { name: 'Performance', stock: 'G9|680 AWD Max', price: 74300, range: 540, test: 'WLTP', plug: 'CCS2', colors: ['Black Edition'],
         includes: [
-          'ແບັດເຕີຣີ 98 kWh, ສາກໄວ 10-80% ໃນ 20 ນາທີ',
-          'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 3.9 ວິນາທີ',
+          'ແບັດເຕີຣີ 92.2 kWh, ສາກໄວ 10-80% ໃນ 12 ນາທີ',
+          'ຂັບເຄື່ອນ 4 ລໍ້, 0-100 km/h ໃນ 4.2 ວິນາທີ',
           'ລະບົບຮອງຮັບແບບຖົງລົມ',
           'ລໍ້ 21 ນິ້ວ',
           'ເບາະໜັງ Nappa ສີດຳ',
